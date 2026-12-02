@@ -323,6 +323,26 @@ h1{font-size:clamp(40px,4.6vw,58px);font-weight:750;margin:22px 0 0}
 .case .r .phone{position:absolute;width:232px}
 .case .r .a{left:40px;top:70px;transform:rotate(-5deg)}
 .case .r .b{right:40px;top:30px}
+.race{display:grid;gap:12px;margin-top:26px}
+.race div{display:grid;grid-template-columns:150px 1fr 150px;gap:14px;align-items:center;font-size:14px;color:var(--mute);font-weight:600}
+.race i{display:block;height:14px;border-radius:7px;background:#d9dfe7}
+.race .hl{color:var(--navy)}
+.race .hl i{background:var(--g)}
+.race em{font-style:normal;font-family:"Inter Tight","Inter",sans-serif;font-weight:600;font-size:16px;color:var(--navy);text-align:right;letter-spacing:-.01em;white-space:nowrap}
+.race .hl em{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rcap{font-size:12.5px;color:#8a93ad;margin-top:12px}
+.case .l>p.rcap{font-size:12.5px;color:#8a93ad}
+.case .l>p.punch{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:15.5px;color:var(--mute)}
+.punch b{color:var(--navy);font-weight:600}
+.cchip{position:absolute;z-index:3;background:#fff;border-radius:999px;padding:9px 16px 9px 10px;font-size:13px;font-weight:600;color:var(--navy);box-shadow:0 12px 30px -8px rgba(16,24,40,0.24);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.cchip i{flex:none;width:20px;height:20px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/11px no-repeat,var(--g)}
+.cchip.c1{left:22px;top:34px}
+.cchip.c2{right:22px;bottom:34px}
+.cres{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.cres .pr b{font-size:56px}
+.cres .pr .pcmp div{grid-template-columns:104px 1fr auto}
+.cnote{font-size:12.5px;color:#8a93ad;margin-top:14px}
+@media(max-width:900px){.cres{grid-template-columns:minmax(0,1fr)}.cres .pr b{font-size:46px}.case .l{padding:28px 24px}.race div{grid-template-columns:1fr auto;row-gap:6px}.race i{grid-column:1/-1;grid-row:2}.case .r .a{display:none}.case .r .b{left:50%;right:auto;transform:translateX(-50%)}.cchip.c1{left:14px;top:14px}.cchip.c2{right:14px;bottom:20px}}
 
 .ph{display:inline-block;padding:0 10px;border:2px dashed #9fb2ff;border-radius:10px;color:#2a5ff2;background:#f2f5ff;line-height:1.15}
 /* PRICING */
@@ -922,22 +942,33 @@ section.cvsec{margin-top:28px;padding:92px 0 100px}
   <div class="eyebrow">Historie klientów</div>
   <h2>Sklepy, w których klient płaci, zanim zdąży się rozmyślić.</h2>
   <div class="case">
-    <div class="l"><span class="badge soon">Case study wkrótce</span>
+    <div class="l"><span class="badge new">Case study</span>
       <img class="surf" src="assets/logos/surf.svg" alt="Surf Inc.">
-      <h3>Klient z kontem Simply.IN płaci o <span class="ph">XX s</span> szybciej niż gość.</h3>
-      <p>Polska marka streetwear na PrestaShop 8. Simply.IN stoi w checkoucie jako pierwsza metoda płatności, a pieniądze idą przez Paynow mBanku, który Surf już miał.</p>
-      <ul>
-        <li>Ile zamówień zostaje nieopłaconych na tle innych metod<span>wkrótce</span></li>
-        <li>Ile trwa droga do kliknięcia „Złóż zamówienie”<span>wkrótce</span></li>
-        <li>Jak często klienci z kontem Simply.IN wracają po drugi zakup<span>wkrótce</span></li>
-      </ul>
-      <a class="btn b1">Powiadom mnie o wynikach</a>
+      <h3>Wracające klientki kupują w Surfie prawie dwa razy szybciej.</h3>
+      <p>Polska marka streetwear na PrestaShop 8. Simply.IN stoi w kasie na pierwszym miejscu, a płatności dalej obsługuje operator, którego Surf miał wcześniej.</p>
+      <div class="race">
+        <div class="hl"><span>Z kontem Simply.IN</span><i style="width:53%"></i><em>prawie 2× szybciej</em></div>
+        <div><span>Jako gość</span><i style="width:100%"></i><em></em></div>
+      </div>
+      <p class="rcap">Cała kasa, od wejścia do kliknięcia „Złóż zamówienie”. Klientki, które kupowały już w Surfie.</p>
+      <p class="punch"><b>Jeden kod zamiast formularza.</b> Dane, adres i dostawa uzupełniają się same, a klientka nie zakłada konta w sklepie i nie wymyśla hasła.</p>
     </div>
     <div class="r"><div class="glow"></div>
-      <div class="phone a"><img src="assets/site/surf-pdp-kup-teraz.png" alt="Karta produktu surf.inc z przyciskiem Kup teraz z Simply.IN"></div>
-      <div class="phone b"><img src="assets/site/flow-surf-3.png" alt="Okienko Simply.IN Potwierdź, że to Ty na surf.inc"></div>
+      <div class="phone a"><img src="assets/site/flow-surf-kod.png" alt="Okienko Simply.IN z kodem jednorazowym w kasie surf.inc"></div>
+      <div class="phone b"><img src="assets/site/flow-surf-4.png" alt="Okienko Simply.IN z adresem i dostawą w kasie surf.inc"></div>
+      <div class="cchip c1"><i></i>Logowanie jednym kodem</div>
+      <div class="cchip c2"><i></i>Adres i dostawa uzupełnione same</div>
     </div>
   </div>
+  <div class="cres">
+    <div class="pr"><b class="gt">3 razy</b><span>mniej nieopłaconych zamówień niż przy płatności z przekierowaniem na stronę operatora.</span>
+      <div class="pcmp"><div>Simply.IN<i style="width:32%"></i><em>0,7%</em></div><div>Przekierowanie<i class="mk" style="width:100%"></i><em>2,2%</em></div></div></div>
+    <div class="pr"><b class="gt">97 na 100</b><span>zakupów BLIK-iem trafia do analityki i reklam razem ze źródłem wejścia. Klientka płaci w kasie i zostaje w tej samej karcie.</span>
+      <div class="pcmp"><div>Simply.IN<i style="width:97%"></i><em>97</em></div><div>Przekierowanie<i class="mk" style="width:60%"></i><em>60</em></div></div></div>
+    <div class="pr"><b class="gt">Nr 1</b><span>Najczęstszy wybór w kasie. Klientki wybierają Simply.IN częściej niż każdą inną płatność, odkąd stoi na pierwszym miejscu.</span>
+      <div class="pcmp"><div>Simply.IN<i style="width:100%"></i><em>35%</em></div><div>Druga opcja<i class="mk" style="width:76%"></i><em>26%</em></div><div>Trzecia opcja<i class="mk" style="width:52%"></i><em>18%</em></div><div>Czwarta opcja<i class="mk" style="width:27%"></i><em>9%</em></div></div></div>
+  </div>
+  <p class="cnote">Surf Inc., polska wersja sklepu. Nieopłacone zamówienia: Simply.IN wobec płatności u tego samego operatora z przekierowaniem na jego stronę. Analityka: BLIK w kasie z Simply.IN wobec BLIK-a z przekierowaniem na stronę płatności. Wybór w kasie: wszystkie zamówienia, odkąd Simply.IN stoi na pierwszym miejscu.</p>
 </div></section>
 
 <section class="soft" id="s-price"><div class="w">
