@@ -483,18 +483,23 @@ a{color:inherit;text-decoration:none}
 .btn.inv2{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
 
 /* WIDOK INTEGRACJE */
-.hub{position:relative;height:540px;width:600px;margin-left:auto}
+.hub{position:relative;height:600px;width:600px;margin-left:auto}
+.hpan{position:absolute;display:grid;gap:8px;padding:12px;background:#fff;border-radius:18px;box-shadow:0 14px 30px -14px rgba(16,24,40,0.33)}
+.hpan span{display:grid;place-items:center;height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.hpan img{width:auto;max-width:none}
+.hpan.hp-op{left:372px;top:121px;width:228px;grid-template-columns:1fr 1fr}
+.hpan.hp-dl{left:0;top:440px;width:600px;grid-template-columns:repeat(5,1fr)}
 .hubl{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .hubl path{fill:none;stroke:rgba(255,255,255,.9);stroke-width:2;stroke-dasharray:5 7;animation:flow 1.4s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-24}}
 .ht{position:absolute;display:grid;place-items:center;width:150px;height:60px;background:#fff;border-radius:14px;box-shadow:0 14px 30px -14px rgba(16,24,40,0.33)}
 .ht.sm{width:110px}
 .ht img{width:auto;max-width:76%}
-.hubc{position:absolute;left:226px;top:210px;width:148px;height:80px;display:grid;place-items:center;align-content:center;gap:4px;border-radius:18px;border:2px solid transparent;background:linear-gradient(var(--navy),var(--navy)) padding-box,var(--g) border-box;box-shadow:0 0 60px rgba(16,24,40,0.18)}
+.hubc{position:absolute;left:190px;top:214px;width:148px;height:80px;display:grid;place-items:center;align-content:center;gap:4px;border-radius:18px;border:2px solid transparent;background:linear-gradient(var(--navy),var(--navy)) padding-box,var(--g) border-box;box-shadow:0 0 60px rgba(16,24,40,0.18)}
 .hubc img{height:24px}
 .hubc span{font-size:11px;font-weight:650;color:#9fb0e0;letter-spacing:.03em}
 .hub small{position:absolute;white-space:nowrap;font-size:12.5px;font-weight:750;letter-spacing:0;text-transform:none;color:var(--navy);background:rgba(255,255,255,.85);border-radius:999px;padding:4px 10px}
-.hub .hl1{left:0;top:80px}.hub .hl2{right:0;top:40px}.hub .hl3{left:250px;top:512px}
+.hub .hl1{left:0;top:104px}.hub .hl2{left:372px;top:88px}.hub .hl3{left:258px;top:566px}
 .pcards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
 .pcard{border:1px solid var(--line);border-radius:20px;padding:28px;background:#fff;display:flex;flex-direction:column;box-shadow:0 18px 40px -34px rgba(16,24,40,0.3)}
 .pch{display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px}
@@ -569,7 +574,7 @@ a{color:inherit;text-decoration:none}
 .inl li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--ink);line-height:1.4}
 .inl i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--g);color:#fff;font-style:normal;font-size:11.5px;font-weight:800;display:grid;place-items:center}
 
-@media(max-width:900px){.nl{display:none}.hub{transform:scale(.6);transform-origin:0 0;height:330px}.pflow{width:auto;margin:0}.pcards,.calc,.incl{grid-template-columns:1fr}.opg{grid-template-columns:repeat(3,1fr)}.dlv,.steps3,.soonrow{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.nl{display:none}.hub{transform:scale(.6);transform-origin:0 0;height:360px}.pflow{width:auto;margin:0}.pcards,.calc,.incl{grid-template-columns:1fr}.opg{grid-template-columns:repeat(3,1fr)}.dlv,.steps3,.soonrow{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.bar{grid-template-columns:auto 1fr;height:auto;padding:12px 0;gap:12px}.seg{grid-column:1/-1;grid-row:2;justify-self:center}.navr .btn{display:none}.hero{padding-top:130px}.safe,.faqg{grid-template-columns:1fr}.bapp,.revs,.qa{grid-template-columns:1fr 1fr}.shops{grid-template-columns:repeat(3,1fr)}.push,.saved{display:none}.xlink{flex-direction:column;align-items:flex-start}}
 @media(max-width:900px){.hgrid,.ngrid,.case,.layer,.buyers{grid-template-columns:1fr}.bento,.pgrid,.stats,.int,.keep,.feat ul{grid-template-columns:1fr 1fr}.stats>div{border-left:0}.flow{grid-template-columns:repeat(2,1fr)}.fs{padding:20px 16px 0}.fs .phone{padding:6px 6px 0;border-radius:30px 30px 0 0}.fs .phone img{border-radius:25px 25px 0 0}.links{display:none}.video{grid-template-columns:1fr}.methods{flex-direction:column;align-items:flex-start}.mrow{flex-wrap:wrap}}
 
@@ -1233,8 +1238,8 @@ main.view *{min-width:0}
       <div class="conn"><span>dane wpisane w Twój checkout</span></div>
       <div class="ly ly3"><div class="lyh"><span class="lyb">Pod spodem</span><b>Twój sklep, bez zmian</b></div>
         <div class="cols3b">
-          <div class="cpay"><small>Płatności</small><div class="lgs"><img src="assets/logos/psp-paynow.svg" alt="Paynow" style="max-height:16px"><img src="assets/logos/psp-p24.png" alt="Przelewy24" style="max-height:17px"><img src="assets/logos/psp-tpay-1-1.png" alt="Tpay" style="max-height:15px"><img src="assets/logos/psp-payu.svg" alt="PayU" style="max-height:15px"></div></div>
-          <div><small>Dostawy</small><div class="lgs"><img src="assets/logos/psp-inpost.svg" alt="InPost" style="max-height:20px"><img src="assets/logos/psp-DHL-1.png" alt="DHL" style="max-height:15px"><img src="assets/logos/psp-apaczka.png" alt="Apaczka" style="max-height:19px"></div></div>
+          <div class="cpay"><small>Płatności</small><div class="lgs"><img src="assets/logos/psp-paynow.svg" alt="Paynow" style="max-height:16px"><img src="assets/logos/psp-p24.png" alt="Przelewy24" style="max-height:17px"><img src="assets/logos/psp-tpay.png" alt="Tpay" style="max-height:14px"><img src="assets/logos/psp-payu.svg" alt="PayU" style="max-height:15px"></div></div>
+          <div><small>Dostawy</small><div class="lgs"><img src="assets/logos/psp-inpost.svg" alt="InPost" style="max-height:20px"><img src="assets/logos/dlv-dhl.svg" alt="DHL" style="max-height:13px"><img src="assets/logos/dlv-apaczka.png" alt="Apaczka" style="max-height:16px"></div></div>
           <div><small>Platforma</small><div class="lgs"><img src="assets/logos/pf-woo.svg" alt="WooCommerce" style="max-height:18px"><img src="assets/logos/pf-magento.svg" alt="Magento" style="max-height:17px"><img src="assets/logos/pf-prestashop.svg" alt="PrestaShop" style="max-height:9px;grid-column:span 2"></div></div>
         </div></div>
     </div>
@@ -1333,7 +1338,7 @@ main.view *{min-width:0}
       <div class="irow"><img src="assets/logos/pf-idosell.svg" alt="IdoSell" style="height:22px"><span class="badge plan">W planach</span></div>
     </div>
     <div class="ibox"><h3>Operatorzy płatności</h3><p class="isub">15 operatorów. Wybierasz tego, z którym masz umowę.</p>
-      <div class="ops"><span><img src="assets/logos/psp-paynow.svg" alt="Paynow" style="max-height:24px"></span><span><img src="assets/logos/psp-p24.png" alt="Przelewy24" style="max-height:24px"></span><span><img src="assets/logos/psp-tpay-1-1.png" alt="Tpay" style="max-height:20px"></span><span><img src="assets/logos/psp-payu.svg" alt="PayU" style="max-height:20px"></span><span><img src="assets/logos/psp-ingpay.svg" alt="ING Pay" style="max-height:24px"></span><span><img src="assets/logos/psp-autopay.svg" alt="Autopay" style="max-height:19px"></span><span><img src="assets/logos/pay-elavon.svg" alt="Elavon" style="max-height:22px"></span><span><img src="assets/logos/psp-paytel.svg" alt="PayTel" style="max-height:18px"></span><span><img src="assets/logos/psp-adyen.svg" alt="Adyen" style="max-height:48px;height:48px"></span><span>ZEN</span><span><img src="assets/logos/psp-montonio.svg" alt="Montonio" style="max-height:17px"></span><span>PaymentsOS</span><span><img src="assets/logos/psp-paymenterio.svg" alt="Paymenterio" style="max-height:18px"></span><span><img src="assets/logos/psp-coinbase.svg" alt="Coinbase" style="max-height:17px"></span><span><img src="assets/logos/psp-coingate.svg" alt="CoinGate" style="max-height:18px"></span></div>
+      <div class="ops"><span><img src="assets/logos/psp-paynow.svg" alt="Paynow" style="max-height:24px"></span><span><img src="assets/logos/psp-p24.png" alt="Przelewy24" style="max-height:24px"></span><span><img src="assets/logos/psp-tpay.png" alt="Tpay" style="max-height:18px"></span><span><img src="assets/logos/psp-payu.svg" alt="PayU" style="max-height:20px"></span><span><img src="assets/logos/psp-ingpay.svg" alt="ING Pay" style="max-height:24px"></span><span><img src="assets/logos/psp-autopay.svg" alt="Autopay" style="max-height:19px"></span><span><img src="assets/logos/pay-elavon.svg" alt="Elavon" style="max-height:22px"></span><span><img src="assets/logos/psp-paytel.svg" alt="PayTel" style="max-height:18px"></span><span><img src="assets/logos/psp-adyen.svg" alt="Adyen" style="max-height:48px;height:48px"></span><span><img src="assets/logos/psp-zen.png" alt="ZEN" style="max-height:15px"></span><span><img src="assets/logos/psp-montonio.svg" alt="Montonio" style="max-height:17px"></span><span>PaymentsOS</span><span><img src="assets/logos/psp-paymenterio.svg" alt="Paymenterio" style="max-height:18px"></span><span><img src="assets/logos/psp-coinbase.svg" alt="Coinbase" style="max-height:17px"></span><span><img src="assets/logos/psp-coingate.svg" alt="CoinGate" style="max-height:18px"></span></div>
     </div>
     <div class="ibox"><h3>Dostawy</h3>
       <div class="dgrid">
@@ -1341,7 +1346,7 @@ main.view *{min-width:0}
         <span><img src="assets/logos/dlv-orlen-paczka.svg" alt="Orlen Paczka" style="max-height:40px"></span>
         <span><img src="assets/logos/dlv-poczta-polska.svg" alt="Poczta Polska" style="max-height:30px"></span>
         <span><img src="assets/logos/dlv-dpd.svg" alt="DPD"></span>
-        <span><img src="assets/logos/partner-DHL-1.png" alt="DHL" style="max-height:44px"></span>
+        <span><img src="assets/logos/dlv-dhl.svg" alt="DHL" style="max-height:18px"></span>
         <span><img src="assets/logos/dlv-ups.svg" alt="UPS" style="max-height:30px"></span>
         <span><img src="assets/logos/dlv-gls.svg" alt="GLS" style="max-height:20px"></span>
         <span><img src="assets/logos/dlv-fedex.svg" alt="FedEx" style="max-height:20px"></span>
@@ -1627,22 +1632,17 @@ main.view *{min-width:0}
     <div class="ctas"><a class="btn b1" href="https://merchant.simply.in/register/" target="_blank" rel="noopener">Załóż konto sprzedawcy →</a><a class="btn b2" href="https://docs.simply.in" target="_blank" rel="noopener">Dokumentacja API</a></div>
   </div>
   <div class="hub">
-    <svg class="hubl" viewBox="0 0 600 540" preserveAspectRatio="none">
-      <path d="M150 145 C190 145,190 250,226 250"/><path d="M150 235 C190 235,190 250,226 250"/><path d="M150 325 C190 325,190 250,226 250"/>
-      <path d="M450 105 C410 105,410 250,374 250"/><path d="M450 195 C410 195,410 250,374 250"/><path d="M450 285 C410 285,410 250,374 250"/><path d="M450 375 C410 375,410 250,374 250"/>
-      <path d="M180 440 C180 370,300 360,300 290"/><path d="M300 440 C300 380,300 340,300 290"/><path d="M420 440 C420 370,300 360,300 290"/>
+    <svg class="hubl" viewBox="0 0 600 600" preserveAspectRatio="none">
+      <path d="M150 168 C175 168,170 254,190 254"/><path d="M150 254 C165 254,175 254,190 254"/><path d="M150 340 C175 340,170 254,190 254"/>
+      <path d="M372 170 C352 170,358 254,338 254"/><path d="M372 254 C357 254,353 254,338 254"/><path d="M372 338 C352 338,358 254,338 254"/>
+      <path d="M120 440 C120 370,264 364,264 294"/><path d="M264 440 C264 390,264 344,264 294"/><path d="M420 440 C420 370,264 364,264 294"/>
     </svg>
     <small class="hl1">Platforma</small><small class="hl2">Operator płatności</small><small class="hl3">Dostawy</small>
-    <span class="ht" style="left:0;top:115px"><img src="assets/logos/pf-woo.svg" alt="WooCommerce" style="height:30px"></span>
-    <span class="ht" style="left:0;top:205px"><img src="assets/logos/pf-prestashop.svg" alt="PrestaShop" style="height:12px"></span>
-    <span class="ht" style="left:0;top:295px"><img src="assets/logos/pf-magento.svg" alt="Magento" style="height:26px"></span>
-    <span class="ht" style="left:450px;top:75px"><img src="assets/logos/psp-paynow.svg" alt="Paynow" style="height:20px"></span>
-    <span class="ht" style="left:450px;top:165px"><img src="assets/logos/psp-p24.png" alt="Przelewy24" style="height:22px"></span>
-    <span class="ht" style="left:450px;top:255px"><img src="assets/logos/psp-payu.svg" alt="PayU" style="height:20px"></span>
-    <span class="ht" style="left:450px;top:345px"><img src="assets/logos/psp-tpay-1-1.png" alt="Tpay" style="height:20px"></span>
-    <span class="ht sm" style="left:125px;top:440px"><img src="assets/logos/psp-inpost.svg" alt="InPost" style="height:30px"></span>
-    <span class="ht sm" style="left:245px;top:440px"><img src="assets/logos/psp-DHL-1.png" alt="DHL" style="height:16px"></span>
-    <span class="ht sm" style="left:365px;top:440px"><img src="assets/logos/psp-apaczka.png" alt="Apaczka" style="height:20px"></span>
+    <span class="ht" style="left:0;top:138px"><img src="assets/logos/pf-woo.svg" alt="WooCommerce" style="height:30px"></span>
+    <span class="ht" style="left:0;top:224px"><img src="assets/logos/pf-prestashop.svg" alt="PrestaShop" style="height:12px"></span>
+    <span class="ht" style="left:0;top:310px"><img src="assets/logos/pf-magento.svg" alt="Magento" style="height:26px"></span>
+    <div class="hpan hp-op"><span><img src="assets/logos/psp-paynow.svg" alt="Paynow" style="height:17px"></span><span><img src="assets/logos/psp-p24.png" alt="Przelewy24" style="height:20px"></span><span><img src="assets/logos/psp-payu.svg" alt="PayU" style="height:19px"></span><span><img src="assets/logos/psp-tpay.png" alt="Tpay" style="height:18px"></span><span><img src="assets/logos/psp-ingpay.svg" alt="ING Pay" style="height:20px"></span><span><img src="assets/logos/psp-autopay.svg" alt="Autopay" style="height:13px"></span><span><img src="assets/logos/psp-adyen.svg" alt="Adyen" style="height:40px"></span><span><img src="assets/logos/pay-elavon.svg" alt="Elavon" style="height:14px"></span><span><img src="assets/logos/psp-paytel.svg" alt="PayTel" style="height:12px"></span><span><img src="assets/logos/psp-zen.png" alt="ZEN" style="height:14px"></span></div>
+    <div class="hpan hp-dl"><span><img src="assets/logos/psp-inpost.svg" alt="InPost" style="height:28px"></span><span><img src="assets/logos/dlv-dpd.svg" alt="DPD" style="height:22px"></span><span><img src="assets/logos/dlv-dhl.svg" alt="DHL" style="height:15px"></span><span><img src="assets/logos/dlv-orlen-paczka.svg" alt="Orlen Paczka" style="height:32px"></span><span><img src="assets/logos/dlv-poczta-polska.svg" alt="Poczta Polska" style="height:24px"></span><span><img src="assets/logos/dlv-ups.svg" alt="UPS" style="height:28px"></span><span><img src="assets/logos/dlv-gls.svg" alt="GLS" style="height:15px"></span><span><img src="assets/logos/dlv-fedex.svg" alt="FedEx" style="height:16px"></span><span><img src="assets/logos/dlv-apaczka.png" alt="Apaczka" style="height:22px"></span><span><img src="assets/logos/dlv-furgonetka.svg" alt="Furgonetka" style="height:16px"></span></div>
     <div class="hubc"><img src="assets/logos/simply-logo-white.svg" alt="Simply.IN"><span>jedno kliknięcie</span></div>
   </div>
 </div></div></div>
@@ -1684,8 +1684,8 @@ main.view *{min-width:0}
   <h2>15 operatorów. Zostajesz przy swoim.</h2>
   <p class="lead">Simply.IN działa z operatorem, z którym masz umowę. Płatność idzie przez niego i na Twoich stawkach, a Simply.IN tylko podstawia metodę zapisaną przez klienta.</p>
   <div class="opg">
-    <span><img src="assets/logos/psp-paynow.svg" alt="Paynow" style="max-height:30px"></span><span><img src="assets/logos/psp-p24.png" alt="Przelewy24" style="max-height:30px"></span><span><img src="assets/logos/psp-tpay-1-1.png" alt="Tpay" style="max-height:26px"></span><span><img src="assets/logos/psp-payu.svg" alt="PayU" style="max-height:26px"></span><span><img src="assets/logos/psp-ingpay.svg" alt="ING Pay" style="max-height:30px"></span>
-    <span><img src="assets/logos/psp-autopay.svg" alt="Autopay" style="max-height:24px"></span><span><img src="assets/logos/pay-elavon.svg" alt="Elavon" style="max-height:28px"></span><span><img src="assets/logos/psp-paytel.svg" alt="PayTel" style="max-height:24px"></span><span><img src="assets/logos/psp-adyen.svg" alt="Adyen" style="max-height:60px;height:60px"></span><span>ZEN</span>
+    <span><img src="assets/logos/psp-paynow.svg" alt="Paynow" style="max-height:30px"></span><span><img src="assets/logos/psp-p24.png" alt="Przelewy24" style="max-height:30px"></span><span><img src="assets/logos/psp-tpay.png" alt="Tpay" style="max-height:26px"></span><span><img src="assets/logos/psp-payu.svg" alt="PayU" style="max-height:26px"></span><span><img src="assets/logos/psp-ingpay.svg" alt="ING Pay" style="max-height:30px"></span>
+    <span><img src="assets/logos/psp-autopay.svg" alt="Autopay" style="max-height:24px"></span><span><img src="assets/logos/pay-elavon.svg" alt="Elavon" style="max-height:28px"></span><span><img src="assets/logos/psp-paytel.svg" alt="PayTel" style="max-height:24px"></span><span><img src="assets/logos/psp-adyen.svg" alt="Adyen" style="max-height:60px;height:60px"></span><span><img src="assets/logos/psp-zen.png" alt="ZEN" style="max-height:21px"></span>
     <span><img src="assets/logos/psp-montonio.svg" alt="Montonio" style="max-height:22px"></span><span>PaymentsOS</span><span><img src="assets/logos/psp-paymenterio.svg" alt="Paymenterio" style="max-height:24px"></span><span><img src="assets/logos/psp-coinbase.svg" alt="Coinbase" style="max-height:22px"></span><span><img src="assets/logos/psp-coingate.svg" alt="CoinGate" style="max-height:24px"></span>
   </div>
   <div class="methods">
@@ -1711,12 +1711,12 @@ main.view *{min-width:0}
     <span><img src="assets/logos/dlv-orlen-paczka.svg" alt="Orlen Paczka" style="max-height:56px"></span>
     <span><img src="assets/logos/dlv-poczta-polska.svg" alt="Poczta Polska" style="max-height:40px"></span>
     <span><img src="assets/logos/dlv-dpd.svg" alt="DPD" style="max-height:36px"></span>
-    <span><img src="assets/logos/partner-DHL-1.png" alt="DHL" style="max-height:64px"></span>
+    <span><img src="assets/logos/dlv-dhl.svg" alt="DHL" style="max-height:27px"></span>
     <span><img src="assets/logos/dlv-ups.svg" alt="UPS" style="max-height:46px"></span>
     <span><img src="assets/logos/dlv-gls.svg" alt="GLS" style="max-height:30px"></span>
     <span><img src="assets/logos/dlv-fedex.svg" alt="FedEx" style="max-height:30px"></span>
     <span><img src="assets/logos/dlv-meest.svg" alt="Meest" style="max-height:30px"></span>
-    <span><img src="assets/logos/partner-apaczka.png" alt="Apaczka" style="max-height:66px"></span>
+    <span><img src="assets/logos/dlv-apaczka.png" alt="Apaczka" style="max-height:38px"></span>
     <span><img src="assets/logos/dlv-furgonetka.svg" alt="Furgonetka" style="max-height:30px"></span>
     <span class="add"><b>+ Twoja wtyczka</b><small>Napisz, a dodamy ją</small></span>
   </div>
@@ -1736,8 +1736,8 @@ main.view *{min-width:0}
     <span><img src="assets/logos/partner-justidea-gray.svg" alt="JustIdea"></span>
     <span><img src="assets/logos/partner-tebim-1-1.png" alt="tebim"></span>
     <span><img src="assets/logos/partner-po-prostu.png" alt="Po Prostu WP"></span>
-    <span><img src="assets/logos/partner-apaczka.png" alt="apaczka"></span>
-    <span><img src="assets/logos/partner-DHL-1.png" alt="DHL"></span>
+    <span><img src="assets/logos/partner-apaczka-color.png" alt="apaczka"></span>
+    <span><img src="assets/logos/partner-DHL-color.png" alt="DHL"></span>
     <span><img src="assets/logos/partner-paynow-1-1.png" alt="Paynow"></span>
     <span><img src="assets/logos/partner-przelewy-1.png" alt="Przelewy24"></span>
     <span><img src="assets/logos/partner-tpay-1-1.png" alt="tpay"></span>
