@@ -723,13 +723,14 @@ section.cvsec{margin-top:28px;padding:92px 0 100px}
 .cvsec .cvs .rc.nw .crace b{filter:drop-shadow(0 0 18px rgba(42,95,242,.45))}
 .cvsec .cvs .mk{box-shadow:0 22px 44px -22px rgba(0,0,0,.6)}
 .cvsec .cvs .rc:not(.nw) .mk{opacity:.94}
-/* wizuale po bokach: telefon i powiadomienie obok naglowka, kafelki z ikonami wystaja zza krawedzi tabeli */
-.cvsec .w{max-width:1200px}
-.kv{position:absolute;inset:0;z-index:0;pointer-events:none}
+/* wizuale po bokach: siedza w .w pod tabela (z-index -1), pozycje liczone od krawedzi tresci (--pad) */
+.cvsec .w{--pad:clamp(32px,7vw,160px);max-width:2240px;padding:0 var(--pad)}
+.cvsec .cvs .mk,.cvsec .cvs .rc .crace{max-width:620px;width:100%}
+.kv{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .kv>*{position:absolute;transform:rotate(var(--r));animation:kvf 7s ease-in-out infinite}
 @keyframes kvf{0%,100%{transform:rotate(var(--r)) translateY(0)}50%{transform:rotate(var(--r)) translateY(-10px)}}
-.kv .kvphone{width:236px;top:56px;right:calc(50% - 724px);--r:11deg;-webkit-mask-image:linear-gradient(180deg,#000 36%,transparent 58%);mask-image:linear-gradient(180deg,#000 36%,transparent 58%)}
-.kvpush{display:flex;gap:11px;align-items:flex-start;width:268px;background:rgba(255,255,255,.96);border-radius:18px;padding:12px 14px;box-shadow:0 26px 50px -18px rgba(0,0,0,.6);top:232px;right:calc(50% - 548px);--r:-6deg;animation-delay:-2s}
+.kv .kvphone{width:236px;top:-36px;right:calc(var(--pad) - 118px);--r:11deg;-webkit-mask-image:linear-gradient(180deg,#000 36%,transparent 58%);mask-image:linear-gradient(180deg,#000 36%,transparent 58%)}
+.kvpush{display:flex;gap:11px;align-items:flex-start;width:268px;background:rgba(255,255,255,.96);border-radius:18px;padding:12px 14px;box-shadow:0 26px 50px -18px rgba(0,0,0,.6);top:140px;right:calc(var(--pad) + 58px);--r:-6deg;animation-delay:-2s}
 .kvpush img{width:34px;height:34px;flex:none;border-radius:9px;border:1px solid var(--line);padding:5px;background:#fff}
 .kvpush b{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.06em;color:#8a93ad;font-weight:700}
 .kvpush b span{letter-spacing:0;font-weight:500}
@@ -738,13 +739,13 @@ section.cvsec{margin-top:28px;padding:92px 0 100px}
 .kvt{display:grid;place-items:center;width:64px;height:64px;border-radius:19px;background:rgba(255,255,255,.96);box-shadow:0 22px 44px -16px rgba(0,0,0,.6)}
 .kvt svg{width:28px;height:28px;fill:none;stroke:#2a5ff2;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .kvt img{width:30px;height:30px}
-.kv .t1{top:470px;left:calc(50% - 632px);--r:-10deg;animation-delay:-1s}
-.kv .t2{top:850px;left:calc(50% - 648px);width:56px;height:56px;border-radius:17px;--r:8deg;animation-delay:-4s}
-.kv .t3{top:720px;right:calc(50% - 636px);--r:9deg;animation-delay:-3s}
-.kv .t4{top:990px;right:calc(50% - 650px);width:56px;height:56px;border-radius:17px;--r:-8deg;animation-delay:-5s}
+.kv .t1{top:378px;left:calc(var(--pad) - 50px);--r:-10deg;animation-delay:-1s}
+.kv .t2{top:758px;left:calc(var(--pad) - 62px);width:56px;height:56px;border-radius:17px;--r:8deg;animation-delay:-4s}
+.kv .t3{top:628px;right:calc(var(--pad) - 54px);--r:9deg;animation-delay:-3s}
+.kv .t4{top:898px;right:calc(var(--pad) - 64px);width:56px;height:56px;border-radius:17px;--r:-8deg;animation-delay:-5s}
 .kv .t4 svg{stroke:#1f8a4c;stroke-width:2.8}
 @media(prefers-reduced-motion:reduce){.kv>*{animation:none}}
-@media(max-width:1239px){.kv{display:none}}
+@media(max-width:1239px){.kv{display:none}.cvsec .w{--pad:32px}}
 @media(max-width:900px){.kv{display:none}section.cvsec{padding:56px 0 64px;margin-left:10px;margin-right:10px;border-radius:32px}.cvsec .w{padding:0 14px}.cvsec .cvs{margin-top:32px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cvsec .cvs .mk{min-width:0}}
 /* .cvsec telefon: karty pelnej szerokosci jedna pod druga zamiast dwoch waskich kolumn */
 @media(max-width:640px){
@@ -1089,6 +1090,7 @@ section.cvsec{margin-top:28px;padding:92px 0 100px}
 </div></div></div>
 
 <section class="net cvsec" id="b-stats">
+<div class="w">
   <div class="kv" aria-hidden="true">
     <div class="kvphone phone"><img src="assets/app/app_5.jpg" alt=""></div>
     <div class="kvpush"><img src="assets/logos/simply-sygnet.svg" alt=""><div><b>SIMPLY.IN <span>teraz</span></b><strong>Potwierdź zakup</strong><span>Twój Sklep · Kask szosowy Aero<br>249,90 zł</span></div></div>
@@ -1097,7 +1099,6 @@ section.cvsec{margin-top:28px;padding:92px 0 100px}
     <div class="kvt t3"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
     <div class="kvt t4"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17 19 7.5"/></svg></div>
   </div>
-<div class="w">
   <div class="eyebrow">Zwykły checkout a Simply.IN</div>
   <h2>Kolejny zakup w 13 sekund.<br><span class="gt">Bez przepisywania danych.</span></h2>
   <p class="lead">Ten sam koszyk, dwa checkouty. W zwykłym wpisujesz wszystko od nowa, z Simply.IN tylko e-mail, a zakup potwierdzasz w telefonie.</p>
