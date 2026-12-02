@@ -1017,6 +1017,23 @@ main.view *{min-width:0}
 }
 @media(max-width:900px){section.net{overflow:hidden}.layer2{grid-template-columns:minmax(0,1fr);gap:44px}.cols3b{grid-template-columns:repeat(3,minmax(0,1fr))}.mini{grid-template-columns:minmax(0,1fr) auto}.fnotes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.fnotes{grid-template-columns:minmax(0,1fr)}.ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 20px}.ft>*:first-child{grid-column:1/-1}.navr .lgn{display:none}.seg{width:100%;justify-self:stretch}.seg button{padding:10px 8px;font-size:14px;gap:6px}.seg button svg{width:16px;height:16px}.stats b{font-size:34px}.pr b{font-size:52px}.dots i{width:18px;height:18px}.zl{grid-template-columns:minmax(0,1fr)}}
+
+/* V2 runda 2 */
+.mh-trust{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px;margin-top:18px;font-size:14px;font-weight:500;color:var(--ink)}
+.mh-trust span{display:inline-flex;align-items:center;gap:8px}
+.mh-trust span:before{content:"✓";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(45,64,246,.1);color:var(--blue);font-size:11px;font-weight:700}
+.p2h{margin-top:56px;font-size:14px;font-weight:600;color:var(--blue)}
+.proof.p2{grid-template-columns:1fr 1fr;margin-top:14px}
+.scale{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:30px}
+.scale b{display:block;font-family:"Inter Tight","Inter",sans-serif;font-size:34px;font-weight:500;letter-spacing:-.03em;line-height:1.05;color:#fff}
+.scale span{display:block;font-size:13.5px;color:#a9b6ff;margin-top:4px}
+.fromck{display:flex;align-items:center;gap:16px;max-width:880px;margin:28px auto 0;padding:16px 22px;border:1px solid var(--line);border-radius:18px;background:#f7f9fb;text-align:left}
+.fromck img{width:34px;height:34px;flex:none}
+.fromck p{font-size:15px;line-height:1.45;color:#5e7286}
+.fromck b{color:var(--navy);font-weight:600}
+.shmore{margin-top:22px;font-size:15px;color:#5e7286;text-align:center}
+.mh-new b{white-space:nowrap;flex:none}
+@media(max-width:900px){.proof.p2{grid-template-columns:minmax(0,1fr)}.scale b{font-size:28px}}
 </style>
 </head>
 <body data-view="shop">
@@ -1038,6 +1055,7 @@ main.view *{min-width:0}
     <h1>Jedno kliknięcie z&nbsp;przodu.<br><span class="mh-2">Twoja bramka pod&nbsp;spodem.</span></h1>
     <p class="mh-sub">Simply.IN rozpoznaje kupującego po e-mailu i podstawia adres, dostawę i zapisaną płatność, nawet jeśli konto założył w innym sklepie. Pieniądze idą przez Twojego operatora, a klient nie wychodzi z Twojej strony.</p>
     <div class="mh-ctas"><a class="btn b1" href="https://merchant.simply.in/register/" target="_blank" rel="noopener">Załóż konto sprzedawcy</a><a class="btn mh-b2">Umów 15 minut z zespołem</a></div>
+    <div class="mh-trust"><span>Na start bez prowizji Simply.IN</span><span>Za nowe konta płacimy Tobie</span><span>Wyłączasz jednym kliknięciem</span></div>
     <div class="mh-plat"><small>Wtyczka do</small><img src="assets/logos/pf-woo.svg" alt="WooCommerce"><img src="assets/logos/pf-prestashop.svg" alt="PrestaShop" style="height:12px"><img src="assets/logos/pf-magento.svg" alt="Magento" style="height:22px"><span>+ API</span><em>Wdrożenie do 10 minut</em></div>
   </div>
 </div>
@@ -1050,7 +1068,7 @@ main.view *{min-width:0}
 </div>
 
 <div class="w" id="s-stores">
-  <p class="scap">Sklepy, w których klienci już płacą przez Simply.IN</p>
+  <p class="scap">Ponad 20 sklepów, w których klienci już płacą przez Simply.IN</p>
   <div class="logos">
     <img class="surf" src="assets/logos/surf.svg" alt="Surf Inc.">
     <img src="assets/logos/store-lasieste-1.webp" alt="La Sieste" style="height:20px">
@@ -1061,22 +1079,7 @@ main.view *{min-width:0}
     <img src="assets/logos/store-logo_wino-si.webp" alt="wino Sì">
     <img src="assets/logos/store-venus-1.avif" alt="Venus">
   </div>
-  <div class="stats"><div><b class="gt">5&nbsp;900+</b><span>kupujących z kontem Simply.IN</span></div><div><b class="gt">6&nbsp;600+</b><span>zamówień</span></div><div><b class="gt">5,2&nbsp;mln&nbsp;zł</b><span>wartości zamówień</span></div><div><b class="gt">20+</b><span>sklepów z Simply.IN</span></div></div>
 </div>
-
-<!-- 1b. ZMIERZONE U NAS -->
-<section id="s-proof"><div class="w">
-  <div class="eyebrow">Zmierzone u nas</div>
-  <h2 style="max-width:none">Nasze liczby znasz.<br>Swoje zmierzysz przed i po.</h2>
-  <div class="proof">
-    <div class="pr"><b class="gt">97%</b><span>kupujących z kontem Simply.IN dochodzi do opłaconego zamówienia.</span>
-      <div class="pcmp"><div>Simply.IN<i style="width:97%"></i><em>97%</em></div><div>Rynek<i class="mk" style="width:70%"></i><em>ok. 70%</em></div></div></div>
-    <div class="pr"><b class="gt">50%</b><span>kupujących zakłada konto Simply.IN przy zakupie w Twoim sklepie.</span><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="pr"><b class="gt">13 s</b><span>trwa checkout z Simply.IN.</span>
-      <div class="pcmp"><div>Simply.IN<i style="width:14%"></i><em>13 s</em></div><div>Typowy<i class="mk" style="width:100%"></i><em>ok. 90 s</em></div></div></div>
-  </div>
-  <p class="honest"><b>To nasze liczby, nie obietnica wzrostu u Ciebie.</b> Po instalacji mierzysz konwersję przed i po.</p>
-</div></section>
 
 <!-- 2. LAYER -->
 <section id="s-layer"><div class="w">
@@ -1090,7 +1093,7 @@ main.view *{min-width:0}
         <div class="mini"><div class="mfield">anna.kowalska@gmail.com<em><img src="assets/logos/simply-sygnet.svg" alt="">simply.in</em></div><div class="mbtn">ZAPŁAĆ</div></div></div>
       <div class="conn"><span>e-mail rozpoznany</span></div>
       <div class="ly ly2"><div class="lyh"><img src="assets/logos/simply-logo-white.svg" alt="Simply.IN"><span class="lyb">warstwa Simply.IN</span></div>
-        <div class="pills"><span><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Adres</span><span><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>Paczkomat</span><span><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Zapisana karta</span></div></div>
+        <div class="pills"><span><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Adres</span><span><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>Paczkomaszyna</span><span><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Zapisana karta</span></div></div>
       <div class="conn"><span>dane wpisane w Twój checkout</span></div>
       <div class="ly ly3"><div class="lyh"><span class="lyb">Pod spodem</span><b>Twój sklep, bez zmian</b></div>
         <div class="cols3b">
@@ -1103,6 +1106,7 @@ main.view *{min-width:0}
       <div class="krow"><i><svg viewBox="0 0 24 24"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></i><div><b>Twoje prowizje</b><span>Płacisz operatorowi tyle, ile wynegocjowałeś. Simply.IN nie dokłada procentu od obrotu.</span></div></div>
       <div class="krow"><i><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></i><div><b>Twoja wtyczka płatności</b><span>Bez nowej umowy z bramką i bez przepinania płatności.</span></div></div>
       <div class="krow"><i><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></i><div><b>Twój klient</b><span>Zakup kończy się w Twoim checkoucie. Zamówienie, dane i zgody trafiają do Ciebie.</span></div></div>
+      <div class="krow"><i><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></i><div><b>Twoja analityka</b><span>Klient płaci bez przekierowania i zostaje w tej samej karcie, więc zakup trafia do analityki razem ze źródłem wejścia.</span></div></div>
       <div class="krow"><i><svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="7"/><circle cx="8" cy="12" r="3"/></svg></i><div><b>Wyłączasz jednym kliknięciem</b><span>Bez umowy na start. Checkout wraca do stanu sprzed instalacji.</span></div></div>
     </div>
   </div>
@@ -1116,13 +1120,20 @@ main.view *{min-width:0}
     <div class="fs"><div class="h"><span>1</span><h3>Wpisuje e-mail</h3></div><p>Pole z logo Simply.IN rozpoznaje konto.</p><div class="phone"><img src="assets/site/flow4-1-h1x.png" srcset="assets/site/flow4-1-h1x.png 1x, assets/site/flow4-1-h2x.png 2x, assets/site/flow4-1.png 3x" alt="Checkout z polem e-mail Simply.IN" loading="lazy"></div></div>
     <div class="fs"><div class="h"><span>2</span><h3>Potwierdza w aplikacji</h3></div><p>Dotyka powiadomienia w telefonie albo wpisuje kod z SMS-a.</p><div class="phone"><img src="assets/site/flow4-2-h1x.png" srcset="assets/site/flow4-2-h1x.png 1x, assets/site/flow4-2-h2x.png 2x, assets/site/flow4-2.png 3x" alt="Okienko Simply.IN Potwierdź, że to Ty" loading="lazy"></div></div>
     <div class="fs"><div class="h"><span>3</span><h3>Dane są już wpisane</h3></div><p>Adres i paczkomaszyna z konta, jednym dotknięciem.</p><div class="phone"><img src="assets/site/flow4-3-h1x.png" srcset="assets/site/flow4-3-h1x.png 1x, assets/site/flow4-3-h2x.png 2x, assets/site/flow4-3.png 3x" alt="Okienko Simply.IN z adresem i paczkomaszyną" loading="lazy"></div></div>
-    <div class="fs"><div class="h"><span>4</span><h3>Płaci jednym kliknięciem</h3></div><p>BLIK albo zapisana karta przez Twoją bramkę.</p><div class="phone"><img src="assets/site/flow4-4-h1x.png" srcset="assets/site/flow4-4-h1x.png 1x, assets/site/flow4-4-h2x.png 2x, assets/site/flow4-4.png 3x" alt="Płatność z Simply.IN w checkoucie" loading="lazy"></div></div>
+    <div class="fs"><div class="h"><span>4</span><h3>Płaci jednym kliknięciem</h3></div><p>Zapisaną kartą albo BLIK-iem, przez Twojego operatora płatności.</p><div class="phone"><img src="assets/site/flow4-4-h1x.png" srcset="assets/site/flow4-4-h1x.png 1x, assets/site/flow4-4-h2x.png 2x, assets/site/flow4-4.png 3x" alt="Płatność z Simply.IN w checkoucie" loading="lazy"></div></div>
   </div>
   <ul class="fnotes"><li><b>Pierwszy zakup bez konta</b>Klient może kupić jak dziś, jako gość.</li><li><b>Konto jednym zaznaczeniem</b>Klient zaznacza „Zapamiętaj dane” i przy następnym zakupie nic nie wpisuje.</li><li><b>Zalogowani też</b>Zalogowany klient Twojego sklepu też kupuje jednym kliknięciem.</li><li><b>Adres bez wychodzenia</b>Klient wybiera, dodaje albo zmienia adres w Twoim checkoucie.</li></ul>
   <div class="v13">
     <div class="v13-film"><video autoplay muted loop playsinline preload="auto" poster="assets/v2/kup-teraz-poster.jpg"><source src="assets/v2/kup-teraz-petla.webm" type="video/webm"><source src="assets/v2/kup-teraz-petla.mp4" type="video/mp4"></video></div>
-    <div class="v13-t"><b>13 sekund</b><p>od wejścia do koszyka do opłaconego zamówienia. Typowy checkout trwa ok. 90 sekund.</p><a class="btn b1">Obejrzyj pełne demo</a></div>
+    <div class="v13-t"><b>13 sekund</b><p>od wejścia do koszyka do opłaconego zamówienia. Typowy checkout trwa ok. 90 sekund.</p><a class="btn b1" href="assets/v2/kup-teraz-lektor.mp4" target="_blank" rel="noopener">Obejrzyj z dźwiękiem</a></div>
   </div>
+  <div class="p2h">Zmierzone u nas</div>
+  <div class="proof p2">
+    <div class="pr"><b class="gt">97%</b><span>kupujących z kontem Simply.IN dochodzi do opłaconego zamówienia.</span>
+      <div class="pcmp"><div>Simply.IN<i style="width:97%"></i><em>97%</em></div><div>Rynek<i class="mk" style="width:70%"></i><em>ok. 70%</em></div></div></div>
+    <div class="pr"><b class="gt">50%</b><span>kupujących zakłada konto Simply.IN przy zakupie w Twoim sklepie.</span><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  </div>
+  <p class="honest"><b>To nasze liczby, nie obietnica wzrostu u Ciebie.</b> Po instalacji mierzysz konwersję przed i po.</p>
 </div></section>
 
 <!-- 4. BENTO -->
@@ -1152,6 +1163,7 @@ main.view *{min-width:0}
     <p class="lead">Shop Pay pokazał, że jedno konto kupującego w wielu sklepach działa: klient raz zapisuje dane i potem kupuje jednym kliknięciem.</p>
     <p class="lead"><b>Simply.IN robi to dla sklepów na WooCommerce, PrestaShop i Magento, z bramką, którą już masz,</b> i bez wyprowadzania klienta do cudzej aplikacji.</p>
     <p class="claim">Wygodę klient nosi ze sobą. <span class="gt">Klient zostaje u Ciebie.</span></p>
+    <div class="scale"><div><b>5&nbsp;900+</b><span>kupujących z kontem</span></div><div><b>6&nbsp;600+</b><span>zamówień</span></div><div><b>5,2&nbsp;mln&nbsp;zł</b><span>wartości zamówień</span></div></div>
     <div class="nine"><b class="gt">Ponad 9 na 10</b><span>kont Simply.IN powstaje w checkoutach sklepów, a nie z reklam. Sieć rośnie razem ze sklepami, które ją włączają.</span></div>
   </div>
   <div class="orbit"><div class="ring"></div><div class="ring r2"></div><div class="core">Jedno konto kupującego<small>adres, dostawa, płatność</small></div>
@@ -1168,21 +1180,7 @@ main.view *{min-width:0}
     <tr><td class="who"><b>Shop Pay</b><div class="lg2"><img src="assets/logos/cmp-shopify.svg" alt="Shopify" style="height:18px"></div></td><td><span class="st n">Tylko Shopify</span></td><td><span class="st n">Tylko Shopify</span></td><td><span class="st n">Nie</span></td><td><span class="chip">procent, tylko Shopify</span></td></tr>
   </table></div>
   <div class="legend"><span class="st y">tak</span><span class="st p">częściowo</span><span class="st n">nie</span></div>
-  <div class="bench"><b>Benchmark kategorii, to nie są wyniki Simply.IN.</b> Shopify podaje, że Shop Pay podnosi konwersję o 50%, a na telefonie o 91%. U nas 97% kupujących z kontem dochodzi do opłaconego zamówienia.</div>
-  <div class="feat"><h3>12 funkcji w jednej wtyczce</h3><ul>
-    <li><i>✓</i>Pierwszy zakup bez zakładania konta</li>
-    <li><i>✓</i>Płatność jednym kliknięciem</li>
-    <li><i>✓</i>Dowolna platforma sklepu</li>
-    <li><i>✓</i>Dowolny operator płatności</li>
-    <li><i>✓</i>Dowolny kurier i punkt odbioru</li>
-    <li><i>✓</i>Szeroki wybór metod płatności</li>
-    <li><i>✓</i>Niezależnie od telefonu i przeglądarki kupującego</li>
-    <li><i>✓</i>Potwierdzenie biometrią</li>
-    <li><i>✓</i>Historia zakupów kupującego</li>
-    <li><i>✓</i>Wszystkie zamówienia w jednej aplikacji</li>
-    <li><i>✓</i>Zgody marketingowe kupującego</li>
-    <li><i>✓</i><span>Obsługa zwrotów<span class="badge soon">Wkrótce</span></span></li>
-  </ul></div>
+  <div class="bench"><b>Benchmark kategorii, to nie są wyniki Simply.IN.</b> Shopify podaje, że Shop Pay podnosi konwersję o 50%, a na telefonie o 91%.</div>
 </div></section>
 
 <!-- 6. INTEGRATIONS -->
@@ -1278,20 +1276,18 @@ main.view *{min-width:0}
   <a class="link" data-go="price">Pełny cennik i kalkulator →</a>
 </div></section>
 
-<!-- 8. BUYERS + CTA -->
-<section id="s-buyers"><div class="w buyers">
-  <div>
-    <div class="eyebrow">Druga strona sieci</div>
-    <h2>Twoi klienci dostają aplikację, która przyprowadza ich z powrotem.</h2>
-    <p class="lead">Zamówienia ze wszystkich sklepów z Simply.IN, śledzenie paczek, ulubione punkty odbioru i lista sklepów, w których kupią jednym kliknięciem. Twój sklep jest na tej liście.</p>
-    <div class="apps"><a href="https://apps.apple.com/pl/app/simply-in/id6476778468" target="_blank" rel="noopener"><img src="assets/logos/badge-apple.svg" alt="App Store"></a><a href="https://play.google.com/store/apps/details?id=simplyin.app" target="_blank" rel="noopener"><img src="assets/logos/badge-gplay.png" alt="Google Play"></a></div>
-    <p class="cap">4,9 na 5 w App Store</p>
-    <a class="link" data-go="buyer">Zobacz stronę dla kupujących →</a>
-  </div>
-  <div class="trio">
-    <div class="phone"><img src="assets/app/app_3.jpg" alt=""></div>
-    <div class="phone"><img src="assets/app/app_2.jpg" alt=""></div>
-    <div class="phone"><img src="assets/app/app_6.jpg" alt=""></div>
+<!-- 8. PYTANIA SKLEPÓW -->
+<section id="s-faq"><div class="w faqg">
+  <div><div class="eyebrow">Pytania sklepów</div><h2>Zanim włączysz Simply.IN.</h2></div>
+  <div class="qa">
+    <div><b>Co się stanie, gdy wyłączę Simply.IN?</b><p>Checkout wraca do stanu sprzed instalacji. Simply.IN włączasz i wyłączasz jednym przełącznikiem, a na start nie podpisujesz umowy.</p></div>
+    <div><b>Czy zmieniam operatora płatności?</b><p>Nie. Simply.IN nie przetwarza płatności. Pieniądze idą przez operatora, którego już masz, na Twoich stawkach i z Twoją wtyczką płatności.</p></div>
+    <div><b>Kto ma dane klienta?</b><p>Ty, tak jak dziś. Zakup kończy się w Twoim checkoucie, a zamówienie, dane i zgody trafiają do Ciebie.</p></div>
+    <div><b>Co, jeśli klient nie ma konta Simply.IN?</b><p>Kupuje jak dziś, jako gość. Może przy tym zaznaczyć „Zapamiętaj dane” i założyć konto, a za każde nowe konto w Twoim sklepie Simply.IN płaci Tobie.</p></div>
+    <div><b>Ile trwa wdrożenie?</b><p>Do 10 minut. Zakładasz konto sprzedawcy, instalujesz wtyczkę z kluczem API i w panelu podłączasz swojego operatora płatności, najpierw w trybie testowym.</p></div>
+    <div><b>Jak zmierzę efekt?</b><p>W panelu sprzedawcy widzisz bieżący miesiąc: kupujących w checkoucie, nowe konta, powracających klientów i sprzedaż przez Simply.IN. Porównujesz to z konwersją sprzed instalacji.</p></div>
+    <div><b>Ile za to zapłacę?</b><p>0,49-0,99 zł za zakup jednym kliknięciem powracającego klienta, a przy koszyku poniżej 150 zł stawka jest niższa. Bez abonamentu, opłaty wdrożeniowej i procentu od obrotu. Na start bez prowizji Simply.IN.</p></div>
+    <div><b>Czy to bezpieczne dla moich klientów?</b><p>Tak. Dane kart chroni standard PCI DSS z corocznym audytem, a dane klientów przetwarzamy zgodnie z RODO.</p></div>
   </div>
 </div></section>
 
@@ -1313,10 +1309,11 @@ main.view *{min-width:0}
     <h1>Zakupy jednym kliknięciem.<br><span class="mh-2">W każdym sklepie z&nbsp;Simply.IN.</span></h1>
     <p class="mh-sub">Adres, ulubiona paczkomaszyna i karta czekają w Simply.IN. W sklepie wpisujesz tylko e-mail i potwierdzasz zakup w telefonie. Bez haseł i bez zakładania kolejnych kont.</p>
     <div class="badges"><a href="https://apps.apple.com/pl/app/simply-in/id6476778468" target="_blank" rel="noopener"><img src="assets/logos/badge-apple.svg" alt="Pobierz w App Store"></a><a href="https://play.google.com/store/apps/details?id=simplyin.app" target="_blank" rel="noopener"><img class="gp" src="assets/logos/badge-gplay.png" alt="Pobierz z Google Play"></a></div>
-    <div class="rate"><span class="stars">★★★★★</span><b>4,9</b><span>w App Store</span><i></i><span>ponad 5 900 kupujących ma już konto</span></div>
+    <div class="rate"><span>Ponad 5 900 kupujących ma już konto Simply.IN</span></div>
   </div>
 </div>
 <div class="mh-film"><video id="b-video" autoplay muted loop playsinline preload="auto" poster="assets/v2/kup-teraz-poster.jpg"><source src="assets/v2/kup-teraz-petla.webm" type="video/webm"><source src="assets/v2/kup-teraz-petla.mp4" type="video/mp4"></video></div>
+<div class="w"><div class="fromck"><img src="assets/logos/simply-sygnet.svg" alt=""><p><b>Widzisz Simply.IN przy polu e-mail w sklepie?</b> Nic nie musisz instalować. Przy zakupie zaznacz „Zapamiętaj dane”, a następnym razem wystarczy e-mail.</p></div></div>
 </div>
 
 <section class="net cvsec" id="b-stats">
@@ -1362,9 +1359,6 @@ main.view *{min-width:0}
       </div>
       <div class="crace"><i></i><b class="gt" data-tm data-fin="13 s">13 s</b></div>
     </div>
-    <div class="lb"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="10" x2="6.01" y2="10"/><line x1="10" y1="10" x2="10.01" y2="10"/><line x1="14" y1="10" x2="14.01" y2="10"/><line x1="18" y1="10" x2="18.01" y2="10"/><line x1="7" y1="14" x2="17" y2="14"/></svg><span>Co wpisujesz</span></div><div>Imię, adres, telefon i kartę, w każdym sklepie od nowa.</div><div class="nw"><span><b>Tylko e-mail.</b> Adres, paczkomaszyna i karta podstawiają się same.</span></div>
-    <div class="lb"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Logowanie</span></div><div>Osobne konto i hasło w każdym sklepie.</div><div class="nw"><span><b>Bez hasła.</b> Zakup potwierdzasz w telefonie.</span></div>
-    <div class="lb"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg><span>Płatność</span></div><div>Przepisujesz numer karty.</div><div class="nw ls"><span><b>Zapisana karta</b> jednym kliknięciem.</span></div>
   </div>
 </div></section>
 </div>
@@ -1373,25 +1367,40 @@ main.view *{min-width:0}
 <section id="b-flow"><div class="w">
   <div class="eyebrow">Jak kupujesz z Simply.IN</div>
   <h2>Tak wygląda zakup z kontem Simply.IN.</h2>
-  <p class="lead">Konto zakładasz w jednym kroku, przy pierwszym zakupie albo w aplikacji. Potem w każdym sklepie z Simply.IN <b>wystarczy e-mail</b>.</p>
+  <p class="lead">Konto zakładasz przy pierwszym zakupie, jednym zaznaczeniem, albo w aplikacji. Już przy następnym zakupie <b>wystarczy e-mail</b>, w tym samym sklepie i w innych sklepach z Simply.IN.</p>
   <div class="flow">
     <div class="fs"><div class="h"><span>1</span><h3>Wpisujesz e-mail</h3></div><p>Logo Simply.IN w polu znaczy, że sklep Cię rozpozna.</p><div class="phone"><img src="assets/site/flow4-1-h1x.png" srcset="assets/site/flow4-1-h1x.png 1x, assets/site/flow4-1-h2x.png 2x, assets/site/flow4-1.png 3x" alt="Pole e-mail z logo Simply.IN" loading="lazy"></div></div>
     <div class="fs"><div class="h"><span>2</span><h3>Potwierdzasz w telefonie</h3></div><p>Dotykasz powiadomienia albo wpisujesz kod z SMS-a.</p><div class="phone"><img src="assets/site/flow4-2-h1x.png" srcset="assets/site/flow4-2-h1x.png 1x, assets/site/flow4-2-h2x.png 2x, assets/site/flow4-2.png 3x" alt="Okienko Potwierdź, że to Ty" loading="lazy"></div></div>
     <div class="fs"><div class="h"><span>3</span><h3>Dane są już wpisane</h3></div><p>Adres i paczkomaszyna z Twojego konta, nic nie przepisujesz.</p><div class="phone"><img src="assets/site/flow4-3-h1x.png" srcset="assets/site/flow4-3-h1x.png 1x, assets/site/flow4-3-h2x.png 2x, assets/site/flow4-3.png 3x" alt="Adres i paczkomaszyna z konta Simply.IN" loading="lazy"></div></div>
-    <div class="fs"><div class="h"><span>4</span><h3>Płacisz jednym kliknięciem</h3></div><p>BLIK albo zapisana karta, tak jak lubisz.</p><div class="phone"><img src="assets/site/flow4-4-h1x.png" srcset="assets/site/flow4-4-h1x.png 1x, assets/site/flow4-4-h2x.png 2x, assets/site/flow4-4.png 3x" alt="Płatność z Simply.IN" loading="lazy"></div></div>
-  </div>
-  <div class="video">
-    <div class="th"><img src="assets/v2/kup-teraz-poster.jpg" alt="Kadr z filmu: zakup z kontem Simply.IN"></div>
-    <div><b class="gt">13 sekund</b><p>od wejścia do koszyka do opłaconego zamówienia. Zobacz prawdziwy zakup z kontem Simply.IN.</p></div>
-    <a class="btn b1">Obejrzyj film</a>
+    <div class="fs"><div class="h"><span>4</span><h3>Płacisz jednym kliknięciem</h3></div><p>Zapisaną kartą jednym kliknięciem albo BLIK-iem, jak zawsze.</p><div class="phone"><img src="assets/site/flow4-4-h1x.png" srcset="assets/site/flow4-4-h1x.png 1x, assets/site/flow4-4-h2x.png 2x, assets/site/flow4-4.png 3x" alt="Płatność z Simply.IN" loading="lazy"></div></div>
   </div>
 </div></section>
+
+<section class="net" id="b-safe"><div class="w"><div class="safe">
+  <div>
+    <div class="eyebrow" style="color:#0ad0cc">Bezpieczeństwo</div>
+    <h2>Zanim podstawimy Twoje dane, sprawdzamy, że to Ty.</h2>
+    <p class="lead">Potwierdzasz to dotknięciem powiadomienia w aplikacji albo kodem z <span style="white-space:nowrap">SMS-a</span>.</p>
+    <ul class="safel">
+      <li><i><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></i><div><b>Sklep nie widzi numeru Twojej karty</b><span>Karta jest zapisana jako token, chroniony standardem PCI DSS z corocznym audytem.</span></div></li>
+      <li><i><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></i><div><b>Bez haseł do zapamiętania</b><span>Logujesz się e-mailem i potwierdzeniem w telefonie.</span></div></li>
+      <li><i><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></i><div><b>Twoje dane, Twoje zgody</b><span>Dane chronimy zgodnie z RODO, a zgody marketingowe ustawiasz sam.</span></div></li>
+      <li><i><svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></i><div><b>Płacisz sklepowi, nie nam</b><span>Pieniądze idą przez operatora płatności sklepu. Simply.IN tylko podstawia Twoje dane.</span></div></li>
+    </ul>
+    <div class="pmeth"><em>Płacisz tym, czego używasz:</em><span><img src="assets/logos/pay-blik.svg" alt="BLIK" style="height:22px"></span><span><img src="assets/logos/pay-visa.svg" alt="Visa" style="height:14px"></span><span><img src="assets/logos/pay-mastercard2.svg" alt="Mastercard" style="height:24px"></span></div>
+  </div>
+  <div class="safev"><div class="glow"></div>
+    <div class="push"><img src="assets/logos/simply-sygnet.svg" alt=""><div><b>Simply.IN <span>teraz</span></b><strong>Potwierdź, że to Ty</strong><span>Logowanie do Simply.IN przy zakupie w sklepie</span></div></div>
+    <div class="tcard"><div class="chip"></div><div class="num">•••• •••• •••• 0747</div><div class="row"><span>TOKEN</span><img src="assets/logos/pay-mastercard.svg" alt="Mastercard"></div></div>
+    <div class="phone"><img src="assets/site/sklep-3.png" alt="Okienko Simply.IN Potwierdź, że to Ty"></div>
+  </div>
+</div></div></section>
 
 <!-- B3. APLIKACJA -->
 <section class="soft" id="b-app"><div class="w">
   <div class="eyebrow">Aplikacja Simply.IN</div>
   <h2>Wszystko po zakupie masz w jednym miejscu.</h2>
-  <p class="lead">Zamówienia ze wszystkich sklepów z Simply.IN, paczki, punkty odbioru i zwroty. Bez szukania maili z potwierdzeniem.</p>
+  <p class="lead">Zamówienia ze wszystkich sklepów z Simply.IN, paczki i punkty odbioru. Bez szukania maili z potwierdzeniem.</p>
   <div class="bapp">
     <div class="tile sit"><span class="badge ok">Dostępne</span><h3>Wszystkie zamówienia</h3><p>Wszystko, co kupiłeś przez Simply.IN, na jednym ekranie.</p><div class="phone"><img src="assets/app/app-home.png" alt="Ekran główny aplikacji Simply.IN"></div></div>
     <div class="tile sit"><span class="badge ok">Dostępne</span><h3>Paczka śledzona do końca</h3><p>Status od przygotowania do odbioru, bez szukania numeru przesyłki w mailach.</p><div class="phone"><img src="assets/app/app_5.jpg" alt="Status zamówienia w aplikacji Simply.IN"></div></div>
@@ -1402,24 +1411,7 @@ main.view *{min-width:0}
 </div></section>
 
 <!-- B4. BEZPIECZEŃSTWO -->
-<section class="net" id="b-safe"><div class="w"><div class="safe">
-  <div>
-    <div class="eyebrow" style="color:#0ad0cc">Bezpieczeństwo</div>
-    <h2>Każdy zakup potwierdzasz w swoim telefonie.</h2>
-    <p class="lead">Zanim Simply.IN podstawi Twoje dane, potwierdzasz, że to Ty: dotknięciem powiadomienia w aplikacji albo kodem z SMS-a.</p>
-    <ul class="safel">
-      <li><i><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></i><div><b>Sklep nie widzi numeru Twojej karty</b><span>Karta jest zapisana jako token, chroniony standardem PCI DSS z corocznym audytem.</span></div></li>
-      <li><i><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></i><div><b>Bez haseł do zapamiętania</b><span>Logujesz się e-mailem i potwierdzeniem w telefonie.</span></div></li>
-      <li><i><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></i><div><b>Twoje dane, Twoje zgody</b><span>Dane chronimy zgodnie z RODO, a zgody marketingowe ustawiasz sam.</span></div></li>
-    </ul>
-    <div class="pmeth"><em>Płacisz tym, czego używasz:</em><span><img src="assets/logos/pay-blik.svg" alt="BLIK" style="height:22px"></span><span><img src="assets/logos/pay-visa.svg" alt="Visa" style="height:14px"></span><span><img src="assets/logos/pay-mastercard2.svg" alt="Mastercard" style="height:24px"></span><span><img src="assets/logos/pay-applepay.svg" alt="Apple Pay" style="height:20px"></span></div>
-  </div>
-  <div class="safev"><div class="glow"></div>
-    <div class="push"><img src="assets/logos/simply-sygnet.svg" alt=""><div><b>Simply.IN <span>teraz</span></b><strong>Potwierdź, że to Ty</strong><span>Logowanie do Simply.IN przy zakupie w sklepie</span></div></div>
-    <div class="tcard"><div class="chip"></div><div class="num">•••• •••• •••• 0747</div><div class="row"><span>TOKEN</span><img src="assets/logos/pay-mastercard.svg" alt="Mastercard"></div></div>
-    <div class="phone"><img src="assets/site/sklep-3.png" alt="Okienko Simply.IN Potwierdź, że to Ty"></div>
-  </div>
-</div></div></section>
+
 
 <!-- B5. SKLEPY -->
 <section id="b-shops"><div class="w">
@@ -1450,11 +1442,12 @@ main.view *{min-width:0}
     <span><img src="assets/logos/store-stalker.avif" alt="Stalker"></span>
     <span><img src="assets/logos/store-vtec-1.avif" alt="VTEC Cup Poland"></span>
   </div>
+  <p class="shmore">Sklepu nie ma na liście? Kupujesz jak zwykle, a konto czeka na następny sklep z Simply.IN.</p>
 </div></section>
 
 <!-- B6. OPINIE -->
 <section class="soft" id="b-reviews"><div class="w">
-  <div class="revh"><div><div class="eyebrow">Opinie</div><h2>Tak oceniają nas użytkownicy.</h2></div><div class="score"><b class="gt">4,9</b><div><span class="stars">★★★★★</span><small>średnia ocen w App Store</small></div></div></div>
+  <div class="revh"><div><div class="eyebrow">Opinie</div><h2>Tak oceniają nas użytkownicy.</h2></div></div>
   <div class="revs">
     <div class="rev"><span class="stars">★★★★★</span><p>Simply.IN to absolutny game changer. Zakupy z różnych sklepów robię dosłownie w kilka kliknięć. Działa intuicyjnie i wygląda świetnie.</p><div class="au"><i>K</i><div><b>Karolina</b>App Store</div></div></div>
     <div class="rev"><span class="stars">★★★★★</span><p>Najlepsze rozwiązanie na rynku, jeśli robisz zakupy w wielu sklepach. Wszystkie moje ulubione marki w jednej aplikacji, a finalizacja zamówienia trwa kilka kliknięć.</p><div class="au"><i>K</i><div><b>Kuba</b>App Store</div></div></div>
@@ -1465,18 +1458,22 @@ main.view *{min-width:0}
 
 <!-- B7. PYTANIA -->
 <section id="b-faq"><div class="w faqg">
-  <div><div class="eyebrow">Pytania</div><h2>Zanim pobierzesz aplikację.</h2></div>
+  <div><div class="eyebrow">Pytania</div><h2>Pytania przed pierwszym zakupem.</h2></div>
   <div class="qa">
     <div><b>Ile kosztuje Simply.IN?</b><p>Nic. Aplikacja i konto są za darmo, a zakup z Simply.IN kosztuje Cię tyle samo, co zwykły zakup w sklepie.</p></div>
+    <div><b>Czy muszę zakładać konto?</b><p>Nie. Możesz kupić jako gość. Konto powstaje dopiero wtedy, gdy przy zakupie zaznaczysz „Zapamiętaj dane”.</p></div>
     <div><b>Czy muszę mieć aplikację?</b><p>Nie. Zakup potwierdzisz też kodem z SMS-a. Aplikacja przydaje się, gdy chcesz śledzić paczki i mieć zamówienia w jednym miejscu.</p></div>
     <div><b>Czy sklep widzi numer mojej karty?</b><p>Nie. Karta jest zapisana jako token chroniony standardem PCI DSS, a płatność idzie przez operatora płatności sklepu.</p></div>
     <div><b>Gdzie zapłacę z Simply.IN?</b><p>W każdym sklepie z logo Simply.IN przy polu e-mail albo z przyciskiem „Kup teraz z Simply.IN”. Listę sklepów masz w aplikacji.</p></div>
+    <div><b>Zwrot albo reklamacja?</b><p>Rozpatruje je sklep, na swoich zasadach, tak jak przy każdym zakupie. Reklamację zgłosisz też w aplikacji.</p></div>
+    <div><b>Czy dostanę reklamy?</b><p>Zgody marketingowe ustawiasz sam i wyłączysz je w każdej chwili w aplikacji albo w panelu w przeglądarce.</p></div>
+    <div><b>Jak usunąć konto?</b><p>W ustawieniach aplikacji albo panelu w przeglądarce. Tam też zmienisz e-mail i numer telefonu.</p></div>
   </div>
 </div></section>
 
 <div class="w" id="b-final">
-  <div class="final"><h2>Zakupy w 13 sekund masz w kieszeni.</h2>
-    <p>Pobierz Simply.IN za darmo. Dane wpisujesz raz, a potem płacisz jednym kliknięciem.</p>
+  <div class="final"><h2>Następny zakup zrób bez przepisywania danych.</h2>
+    <p>Konto założysz przy zakupie w sklepie. Darmowa aplikacja pokaże potem zamówienia i paczki w jednym miejscu.</p>
     <div class="badges"><a href="https://apps.apple.com/pl/app/simply-in/id6476778468" target="_blank" rel="noopener"><img src="assets/logos/badge-apple.svg" alt="Pobierz w App Store"></a><a href="https://play.google.com/store/apps/details?id=simplyin.app" target="_blank" rel="noopener"><img class="gp" src="assets/logos/badge-gplay.png" alt="Pobierz z Google Play"></a></div>
   </div>
   <a class="xlink" data-go="shop"><div><small>Prowadzisz sklep internetowy?</small><b>Dołóż jedno kliknięcie do checkoutu, który już masz.</b></div><span class="btn b2">Simply.IN dla biznesu →</span></a>
