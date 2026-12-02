@@ -147,14 +147,15 @@ h1{font-size:clamp(40px,4.6vw,58px);font-weight:750;margin:22px 0 0}
 .krow b{display:block;font-size:16.5px;color:var(--navy);letter-spacing:-.01em}
 .krow span{display:block;font-size:14.5px;color:var(--mute);margin-top:3px}
 /* FLOW */
-.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:46px}
-.fs{background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 10px 16px}
-.fs .shot{aspect-ratio:390/844;border-radius:12px;overflow:hidden;background:var(--soft);border:1px solid var(--line)}
-.fs .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
-.fs .h{display:flex;gap:9px;align-items:center;margin:14px 6px 0}
-.fs .h span{flex:none;width:24px;height:24px;border-radius:50%;background:var(--g);color:#fff;font-size:12px;font-weight:750;display:grid;place-items:center}
-.fs h3{font-size:15px;letter-spacing:-.01em}
-.fs p{font-size:13px;color:var(--mute);margin:6px 6px 0}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
+.fs{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:24px 22px 0;display:flex;flex-direction:column;overflow:hidden}
+.soft .fs{background:#fff}
+.fs .h{display:flex;gap:10px;align-items:center}
+.fs .h span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;font-size:12.5px;font-weight:750;display:grid;place-items:center}
+.fs h3{font-size:18px;letter-spacing:-.015em}
+.fs p{font-size:14.5px;color:var(--mute);margin:8px 0 26px}
+.fs .phone{margin-top:auto;padding:9px 9px 0;border-radius:44px 44px 0 0}
+.fs .phone img{display:block;border-radius:36px 36px 0 0}
 .video{display:grid;grid-template-columns:280px 1fr auto;gap:30px;align-items:center;margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:18px;background:#fff}
 .video .th{position:relative;border-radius:12px;overflow:hidden}
 .video .th img{width:100%;aspect-ratio:16/9;object-fit:cover;transform:scale(1.02)}
@@ -570,7 +571,7 @@ a{color:inherit;text-decoration:none}
 
 @media(max-width:900px){.nl{display:none}.hub{transform:scale(.6);transform-origin:0 0;height:330px}.pflow{width:auto;margin:0}.pcards,.calc,.incl{grid-template-columns:1fr}.opg{grid-template-columns:repeat(3,1fr)}.dlv,.steps3,.soonrow{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.bar{grid-template-columns:auto 1fr;height:auto;padding:12px 0;gap:12px}.seg{grid-column:1/-1;grid-row:2;justify-self:center}.navr .btn{display:none}.hero{padding-top:130px}.safe,.faqg{grid-template-columns:1fr}.bapp,.revs,.qa{grid-template-columns:1fr 1fr}.shops{grid-template-columns:repeat(3,1fr)}.push,.saved{display:none}.xlink{flex-direction:column;align-items:flex-start}}
-@media(max-width:900px){.hgrid,.ngrid,.case,.layer,.buyers{grid-template-columns:1fr}.bento,.pgrid,.stats,.int,.keep,.feat ul{grid-template-columns:1fr 1fr}.stats>div{border-left:0}.flow{grid-template-columns:repeat(2,1fr)}.links{display:none}.video{grid-template-columns:1fr}.methods{flex-direction:column;align-items:flex-start}.mrow{flex-wrap:wrap}}
+@media(max-width:900px){.hgrid,.ngrid,.case,.layer,.buyers{grid-template-columns:1fr}.bento,.pgrid,.stats,.int,.keep,.feat ul{grid-template-columns:1fr 1fr}.stats>div{border-left:0}.flow{grid-template-columns:repeat(2,1fr)}.fs{padding:20px 16px 0}.fs .phone{padding:6px 6px 0;border-radius:30px 30px 0 0}.fs .phone img{border-radius:25px 25px 0 0}.links{display:none}.video{grid-template-columns:1fr}.methods{flex-direction:column;align-items:flex-start}.mrow{flex-wrap:wrap}}
 
 /* ===== TOKENY I ZASADY DESIGN SYSTEMU SIMPLY.IN ===== */
 body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -657,6 +658,7 @@ section.soft,section.net{border-radius:56px;margin-left:24px;margin-right:24px}
 /* kafel Kup teraz: zrzut nie rozciaga sie ponad swoja wysokosc, na telefonie jedna kolumna */
 .tile.tall{container-type:inline-size}.tile.tall .ktshot{max-height:calc(100cqw * 2.1641)}
 @media(max-width:900px){.tile.wide{grid-column:1/-1}}
+@media(max-width:600px){.flow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none}.flow::-webkit-scrollbar{display:none}.flow .fs{flex:0 0 80%;scroll-snap-align:start}.fs h3{font-size:17px}}
 @media(max-width:600px){.bento{grid-template-columns:1fr}.tile.tall{grid-row:auto}.tile.tall .ktshot{flex:none;min-height:0;aspect-ratio:390/547}.tile.wide{grid-template-columns:1fr;gap:20px}}
 /* .cvs = porownanie zwykly checkout vs Simply.IN (widok kupujacego) */
 .cvs{margin-top:72px;display:grid;grid-template-columns:190px 1fr 1fr;background:#fff;border:1px solid var(--line);border-radius:24px;padding:10px 10px 10px 0;box-shadow:0 24px 60px -40px rgba(16,24,40,.25)}
@@ -873,11 +875,10 @@ section.cvsec{margin-top:28px;padding:92px 0 100px}
   <div class="eyebrow">Zakup krok po kroku</div>
   <h2>Tak wygląda zakup powracającego klienta.</h2>
   <div class="flow">
-    <div class="fs"><div class="shot"><img src="assets/site/sklep-flow-sm-1.png" alt="Karta produktu z przyciskiem Kup teraz z Simply.IN"></div><div class="h"><span>1</span><h3>Wybiera produkt</h3></div><p>Klika „Kup teraz z Simply.IN” na karcie produktu albo dodaje do koszyka.</p></div>
-    <div class="fs"><div class="shot"><img src="assets/site/sklep-flow-sm-2.png" alt="Checkout z polem e-mail Simply.IN"></div><div class="h"><span>2</span><h3>Wpisuje e-mail</h3></div><p>Pole z logo Simply.IN rozpoznaje konto.</p></div>
-    <div class="fs"><div class="shot"><img src="assets/site/sklep-flow-sm-3.png" alt="Okienko Simply.IN Potwierdź, że to Ty"></div><div class="h"><span>3</span><h3>Potwierdza w aplikacji</h3></div><p>Dotyka powiadomienia w telefonie albo wpisuje kod z SMS-a.</p></div>
-    <div class="fs"><div class="shot"><img src="assets/site/sklep-flow-sm-4.png" alt="Okienko Simply.IN z adresem i paczkomaszyną"></div><div class="h"><span>4</span><h3>Dane są już wpisane</h3></div><p>Adres i paczkomaszyna z konta, jednym dotknięciem.</p></div>
-    <div class="fs"><div class="shot"><img src="assets/site/sklep-flow-sm-5.png" alt="Płatność z Simply.IN w checkoucie"></div><div class="h"><span>5</span><h3>Płaci jednym kliknięciem</h3></div><p>BLIK albo zapisana karta przez Twoją bramkę.</p></div>
+    <div class="fs"><div class="h"><span>1</span><h3>Wpisuje e-mail</h3></div><p>Pole z logo Simply.IN rozpoznaje konto.</p><div class="phone"><img src="assets/site/flow4-1-h1x.png" srcset="assets/site/flow4-1-h1x.png 1x, assets/site/flow4-1-h2x.png 2x, assets/site/flow4-1.png 3x" alt="Checkout z polem e-mail Simply.IN" loading="lazy"></div></div>
+    <div class="fs"><div class="h"><span>2</span><h3>Potwierdza w aplikacji</h3></div><p>Dotyka powiadomienia w telefonie albo wpisuje kod z SMS-a.</p><div class="phone"><img src="assets/site/flow4-2-h1x.png" srcset="assets/site/flow4-2-h1x.png 1x, assets/site/flow4-2-h2x.png 2x, assets/site/flow4-2.png 3x" alt="Okienko Simply.IN Potwierdź, że to Ty" loading="lazy"></div></div>
+    <div class="fs"><div class="h"><span>3</span><h3>Dane są już wpisane</h3></div><p>Adres i paczkomaszyna z konta, jednym dotknięciem.</p><div class="phone"><img src="assets/site/flow4-3-h1x.png" srcset="assets/site/flow4-3-h1x.png 1x, assets/site/flow4-3-h2x.png 2x, assets/site/flow4-3.png 3x" alt="Okienko Simply.IN z adresem i paczkomaszyną" loading="lazy"></div></div>
+    <div class="fs"><div class="h"><span>4</span><h3>Płaci jednym kliknięciem</h3></div><p>BLIK albo zapisana karta przez Twoją bramkę.</p><div class="phone"><img src="assets/site/flow4-4-h1x.png" srcset="assets/site/flow4-4-h1x.png 1x, assets/site/flow4-4-h2x.png 2x, assets/site/flow4-4.png 3x" alt="Płatność z Simply.IN w checkoucie" loading="lazy"></div></div>
   </div>
   <ul class="fnotes"><li><b>Pierwszy zakup bez konta</b>Klient może kupić jak dziś, jako gość.</li><li><b>Konto jednym zaznaczeniem</b>Klient zaznacza „Zapamiętaj dane” i przy następnym zakupie nic nie wpisuje.</li><li><b>Zalogowani też</b>Zalogowany klient Twojego sklepu też kupuje jednym kliknięciem.</li><li><b>Adres bez wychodzenia</b>Klient wybiera, dodaje albo zmienia adres w Twoim checkoucie.</li></ul>
   <div class="video">
@@ -1145,11 +1146,10 @@ section.cvsec{margin-top:28px;padding:92px 0 100px}
   <h2>Tak wygląda zakup z kontem Simply.IN.</h2>
   <p class="lead">Konto zakładasz w jednym kroku, przy pierwszym zakupie albo w aplikacji. Potem w każdym sklepie z Simply.IN <b>wystarczy e-mail</b>.</p>
   <div class="flow">
-    <div class="fs"><div class="shot"><img src="assets/site/sklep-flow-sm-1.png" alt="Karta produktu z przyciskiem Kup teraz z Simply.IN"></div><div class="h"><span>1</span><h3>Wybierasz produkt</h3></div><p>Klikasz „Kup teraz z Simply.IN” albo idziesz do koszyka.</p></div>
-    <div class="fs"><div class="shot"><img src="assets/site/sklep-flow-sm-2.png" alt="Pole e-mail z logo Simply.IN"></div><div class="h"><span>2</span><h3>Wpisujesz e-mail</h3></div><p>Logo Simply.IN w polu znaczy, że sklep Cię rozpozna.</p></div>
-    <div class="fs"><div class="shot"><img src="assets/site/sklep-flow-sm-3.png" alt="Okienko Potwierdź, że to Ty"></div><div class="h"><span>3</span><h3>Potwierdzasz w telefonie</h3></div><p>Dotykasz powiadomienia albo wpisujesz kod z SMS-a.</p></div>
-    <div class="fs"><div class="shot"><img src="assets/site/sklep-flow-sm-4.png" alt="Adres i paczkomaszyna z konta Simply.IN"></div><div class="h"><span>4</span><h3>Dane są już wpisane</h3></div><p>Adres i paczkomaszyna z Twojego konta, nic nie przepisujesz.</p></div>
-    <div class="fs"><div class="shot"><img src="assets/site/sklep-flow-sm-5.png" alt="Płatność z Simply.IN"></div><div class="h"><span>5</span><h3>Płacisz jednym kliknięciem</h3></div><p>BLIK albo zapisana karta, tak jak lubisz.</p></div>
+    <div class="fs"><div class="h"><span>1</span><h3>Wpisujesz e-mail</h3></div><p>Logo Simply.IN w polu znaczy, że sklep Cię rozpozna.</p><div class="phone"><img src="assets/site/flow4-1-h1x.png" srcset="assets/site/flow4-1-h1x.png 1x, assets/site/flow4-1-h2x.png 2x, assets/site/flow4-1.png 3x" alt="Pole e-mail z logo Simply.IN" loading="lazy"></div></div>
+    <div class="fs"><div class="h"><span>2</span><h3>Potwierdzasz w telefonie</h3></div><p>Dotykasz powiadomienia albo wpisujesz kod z SMS-a.</p><div class="phone"><img src="assets/site/flow4-2-h1x.png" srcset="assets/site/flow4-2-h1x.png 1x, assets/site/flow4-2-h2x.png 2x, assets/site/flow4-2.png 3x" alt="Okienko Potwierdź, że to Ty" loading="lazy"></div></div>
+    <div class="fs"><div class="h"><span>3</span><h3>Dane są już wpisane</h3></div><p>Adres i paczkomaszyna z Twojego konta, nic nie przepisujesz.</p><div class="phone"><img src="assets/site/flow4-3-h1x.png" srcset="assets/site/flow4-3-h1x.png 1x, assets/site/flow4-3-h2x.png 2x, assets/site/flow4-3.png 3x" alt="Adres i paczkomaszyna z konta Simply.IN" loading="lazy"></div></div>
+    <div class="fs"><div class="h"><span>4</span><h3>Płacisz jednym kliknięciem</h3></div><p>BLIK albo zapisana karta, tak jak lubisz.</p><div class="phone"><img src="assets/site/flow4-4-h1x.png" srcset="assets/site/flow4-4-h1x.png 1x, assets/site/flow4-4-h2x.png 2x, assets/site/flow4-4.png 3x" alt="Płatność z Simply.IN" loading="lazy"></div></div>
   </div>
   <div class="video">
     <div class="th"><img src="assets/site/yt-demo.jpg" alt="Demo Simply.IN"></div>
