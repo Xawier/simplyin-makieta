@@ -612,6 +612,11 @@ section.soft,section.net{border-radius:56px;margin-left:24px;margin-right:24px}
 .fnotes{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
 .fnotes li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:14px;color:var(--mute);line-height:1.45}
 .fnotes b{display:block;color:var(--navy);font-size:15px;margin-bottom:2px}
+.fnotes li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.fnotes i{width:34px;height:34px;border-radius:10px;background:var(--g);display:grid;place-items:center;box-shadow:0 8px 18px -12px rgba(16,24,40,0.26)}
+.fnotes svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:900px){.fnotes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.fnotes{grid-template-columns:minmax(0,1fr)}}
 /* bento: NIP */
 .tile.wide{grid-column:span 3;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .nipf{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 40px -26px rgba(16,24,40,0.27)}
@@ -1026,7 +1031,7 @@ section.cvsec{margin-top:28px;padding:92px 0 100px}
     <div class="fs"><div class="h"><span>3</span><h3>Dane są już wpisane</h3></div><p>Adres i paczkomaszyna z konta, jednym dotknięciem.</p><div class="phone"><img src="assets/site/flow4-3-h1x.png" srcset="assets/site/flow4-3-h1x.png 1x, assets/site/flow4-3-h2x.png 2x, assets/site/flow4-3.png 3x" alt="Okienko Simply.IN z adresem i paczkomaszyną" loading="lazy"></div></div>
     <div class="fs"><div class="h"><span>4</span><h3>Płaci jednym kliknięciem</h3></div><p>BLIK albo zapisana karta przez Twoją bramkę.</p><div class="phone"><img src="assets/site/flow4-4-h1x.png" srcset="assets/site/flow4-4-h1x.png 1x, assets/site/flow4-4-h2x.png 2x, assets/site/flow4-4.png 3x" alt="Płatność z Simply.IN w checkoucie" loading="lazy"></div></div>
   </div>
-  <ul class="fnotes"><li><b>Pierwszy zakup bez konta</b>Klient może kupić jak dziś, jako gość.</li><li><b>Konto jednym zaznaczeniem</b>Klient zaznacza „Zapamiętaj dane” i przy następnym zakupie nic nie wpisuje.</li><li><b>Zalogowani też</b>Zalogowany klient Twojego sklepu też kupuje jednym kliknięciem.</li><li><b>Adres bez wychodzenia</b>Klient wybiera, dodaje albo zmienia adres w Twoim checkoucie.</li></ul>
+  <ul class="fnotes"><li><i><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></i><div><b>Klient nie ma konta</b>Kupuje jak dziś, jako gość.</div></li><li><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><polyline points="8 12.5 11 15.5 16.5 9"/></svg></i><div><b>Chce zapisać dane</b>Zaznacza „Zapamiętaj dane”, a następnym razem podaje tylko <span style="white-space:nowrap">e-mail</span>.</div></li><li><i><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg></i><div><b>Jest zalogowany w Twoim sklepie</b>Też kupuje jednym kliknięciem.</div></li><li><i><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></i><div><b>Chce inny adres dostawy</b>Wybiera, dodaje albo zmienia adres w Twoim checkoucie.</div></li></ul>
   <div class="vid13">
     <div class="vbox"><video autoplay muted loop playsinline preload="metadata" poster="assets/video/kup-teraz-poster.jpg" aria-label="Zakup przez Kup teraz z Simply.IN: produkt, potwierdzenie w telefonie, adres i karta, zapłacone">
       <source src="assets/video/kup-teraz-petla-720p.mp4" type="video/mp4" media="(max-width: 760px)">
