@@ -654,6 +654,34 @@ section.soft,section.net{border-radius:56px;margin-left:24px;margin-right:24px}
 .cvs .race b{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1;white-space:nowrap}
 .cvs .race.old b{color:#8a97a8}.cvs>.nw b.gt{color:transparent}
 @media(max-width:900px){.cvs{grid-template-columns:1fr 1fr;padding:10px}.cvs>.lb{grid-column:1/-1;padding:18px 18px 0;border-top:1px solid var(--line)}.cvs>.lb+div,.cvs>.lb+div+div{border-top:0;padding:10px 18px 18px}.cvs>.hd.lb{display:none}.cvs>.hd{padding:14px 18px}.cvs .race{flex-direction:column;align-items:flex-start;gap:8px}.cvs .race i{width:calc(100% * var(--w))}.cvs .race b{font-size:26px}.cvs>div{font-size:14.5px}.cvs>.nw.hd{border-radius:14px 14px 0 0}}
+/* .cvs wyscig: animowane formularze w wierszu Kolejny zakup */
+.cvs>.lb{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}
+.cvs>.lb svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cvs>.lb small{display:block;font-size:11.5px;font-weight:500;color:var(--mute);margin-top:4px}
+.cvs>.rl{align-items:flex-start;padding-top:30px}
+.cvs>.rc{justify-content:flex-start;gap:16px;padding-top:24px;padding-bottom:24px}
+.cvs .mk{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;height:318px;overflow:hidden;box-shadow:0 14px 30px -22px rgba(16,24,40,.3)}
+.cvs .mkh{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px;letter-spacing:.01em}
+.cvs .ff{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:10px;margin-bottom:6px}
+.cvs .ff small{font-size:11.5px;color:var(--mute)}
+.cvs .ff i{display:flex;align-items:center;gap:6px;height:24px;border:1px solid #d6dce4;border-radius:6px;padding:0 8px;font-style:normal;font-size:12px;color:var(--ink);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.cvs .ff i span{display:inline-block;overflow:hidden;white-space:nowrap;max-width:0}
+.cvs .ff.on i span{max-width:100%;transition:max-width .7s steps(18,end)}
+.cvs .ff.act i{border-color:var(--blue);box-shadow:0 0 0 3px rgba(45,64,246,.12)}
+.cvs .ff.em i img{width:15px;height:15px;margin-left:auto;opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s}
+.cvs .rc.nw .ff.on i span{transition-duration:.3s}
+.cvs .ff.em.on i img{opacity:1;transform:none;transition-delay:.25s}
+.cvs .sv,.cvs .cph,.cvs .dn{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--ink);border-radius:8px;padding:7px 10px;margin-top:7px;opacity:0;transform:translateY(8px)}
+.cvs .sv{background:#f3f6fb}
+.cvs .sv svg,.cvs .cph svg,.cvs .dn svg{flex:none;width:15px;height:15px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cvs .cph{background:rgba(45,64,246,.08);font-weight:600;color:var(--navy)}
+.cvs .dn{background:#e8f7ee;color:#14753c;font-weight:700;font-size:14px;padding:10px 12px;margin-top:12px}
+.cvs .dn svg{stroke:#1f8a4c;width:18px;height:18px;stroke-width:2.6}
+.cvs .sv.on,.cvs .cph.on,.cvs .dn.on{opacity:1;transform:none;transition:opacity .25s,transform .25s}
+.cvs .rc .race i{width:calc((100% - 130px) * var(--p,1))}
+.cvs .rc.nw .race i{width:calc((100% - 130px) * var(--p,.1444))}
+.cvs .rc .race b{font-variant-numeric:tabular-nums}
+@media(max-width:900px){.cvs>.rl{padding-top:18px}.cvs>.rc{padding:10px 12px 18px}.cvs .mk{height:auto;padding:10px}.cvs .ff{grid-template-columns:1fr;gap:2px;margin-bottom:5px}.cvs .ff small{font-size:10px}.cvs .ff i{height:20px;font-size:10px;padding:0 5px}.cvs .sv,.cvs .cph,.cvs .dn{font-size:10.5px;padding:5px 6px;gap:5px}.cvs .dn{font-size:11.5px}.cvs .rc .race i,.cvs .rc.nw .race i{width:calc(100% * var(--p,1))}.cvs .rc.nw .race i{width:calc(100% * var(--p,.1444))}}
 </style>
 </head>
 <body data-view="shop">
@@ -961,10 +989,37 @@ section.soft,section.net{border-radius:56px;margin-left:24px;margin-right:24px}
 <div class="w" id="b-stats">
   <div class="cvs">
     <div class="hd lb"></div><div class="hd">Zwykły checkout</div><div class="hd nw"><img src="assets/logos/simply-logo.svg" alt="Simply.IN"></div>
-    <div class="lb">Kolejny zakup</div><div><div class="race old"><i style="--w:1"></i><b>ok. 90 s</b></div></div><div class="nw"><div class="race"><i style="--w:.1444"></i><b class="gt">13 s</b></div></div>
-    <div class="lb">Co wpisujesz</div><div>Imię, adres, telefon i kartę, w każdym sklepie od nowa.</div><div class="nw"><span><b>Tylko e-mail.</b> Adres, paczkomaszyna i karta podstawiają się same.</span></div>
-    <div class="lb">Logowanie</div><div>Osobne konto i hasło w każdym sklepie.</div><div class="nw"><span><b>Bez hasła.</b> Zakup potwierdzasz w telefonie.</span></div>
-    <div class="lb">Płatność</div><div>Przepisujesz numer karty.</div><div class="nw ls"><span><b>Zapisana karta</b> jednym kliknięciem.</span></div>
+    <div class="lb rl"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><polyline points="12 9 12 13 15 15"/><line x1="10" y1="2.5" x2="14" y2="2.5"/></svg><span>Kolejny zakup<small>Animacja przyspieszona 10&nbsp;razy</small></span></div>
+    <div class="rc" data-end="90">
+      <div class="mk">
+        <div class="mkh">Dane do zamówienia</div>
+        <div class="ff" data-t="5"><small>E-mail</small><i><span>anna.kowalska@gmail.com</span></i></div>
+        <div class="ff" data-t="15"><small>Imię i nazwisko</small><i><span>Anna Kowalska</span></i></div>
+        <div class="ff" data-t="24"><small>Telefon</small><i><span>600 123 456</span></i></div>
+        <div class="ff" data-t="35"><small>Ulica i numer</small><i><span>Hoża 43/5</span></i></div>
+        <div class="ff" data-t="44"><small>Kod pocztowy</small><i><span>00-681</span></i></div>
+        <div class="ff" data-t="52"><small>Miasto</small><i><span>Warszawa</span></i></div>
+        <div class="ff" data-t="67"><small>Numer karty</small><i><span>5375 4411 2398 0747</span></i></div>
+        <div class="ff" data-t="77"><small>Ważna do</small><i><span>08/28</span></i></div>
+        <div class="ff" data-t="85"><small>CVC</small><i><span>•••</span></i></div>
+      </div>
+      <div class="race old"><i></i><b data-tm data-fin="ok. 90 s">ok. 90 s</b></div>
+    </div>
+    <div class="rc nw" data-end="13">
+      <div class="mk">
+        <div class="mkh">Dane do zamówienia</div>
+        <div class="ff em" data-t="1"><small>E-mail</small><i><span>anna.kowalska@gmail.com</span><img src="assets/logos/simply-sygnet.svg" alt=""></i></div>
+        <div class="sv" data-t="4"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>ul. Hoża 43/5, Warszawa</div>
+        <div class="sv" data-t="5.5"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/></svg>Paczkomaszyna WAW53AP</div>
+        <div class="sv" data-t="7"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Mastercard •••• 0747</div>
+        <div class="cph" data-t="9.5"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg>Zakup potwierdzony w telefonie</div>
+        <div class="dn" data-t="13"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17 19 7.5"/></svg>Zamówione i opłacone</div>
+      </div>
+      <div class="race"><i></i><b class="gt" data-tm data-fin="13 s">13 s</b></div>
+    </div>
+    <div class="lb"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="10" x2="6.01" y2="10"/><line x1="10" y1="10" x2="10.01" y2="10"/><line x1="14" y1="10" x2="14.01" y2="10"/><line x1="18" y1="10" x2="18.01" y2="10"/><line x1="7" y1="14" x2="17" y2="14"/></svg><span>Co wpisujesz</span></div><div>Imię, adres, telefon i kartę, w każdym sklepie od nowa.</div><div class="nw"><span><b>Tylko e-mail.</b> Adres, paczkomaszyna i karta podstawiają się same.</span></div>
+    <div class="lb"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Logowanie</span></div><div>Osobne konto i hasło w każdym sklepie.</div><div class="nw"><span><b>Bez hasła.</b> Zakup potwierdzasz w telefonie.</span></div>
+    <div class="lb"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg><span>Płatność</span></div><div>Przepisujesz numer karty.</div><div class="nw ls"><span><b>Zapisana karta</b> jednym kliknięciem.</span></div>
   </div>
 </div>
 </div>
@@ -1357,6 +1412,39 @@ section.soft,section.net{border-radius:56px;margin-left:24px;margin-right:24px}
     var mx=Math.max(m2,1); g('b-si').style.width=(c2/mx*100)+'%'; g('b-mk').style.width='100%';
   }
   if(g('c-n')){['c-n','c-a','c-v'].forEach(function(id){g(id).addEventListener('input',calc)}); calc();}
+})();
+</script>
+<script>
+/* wyscig w porownaniu dla kupujacych: 1 s animacji = 10 s zakupu */
+(function(){
+  var root=document.querySelector('.cvs'); if(!root||!root.querySelector('.rc')) return;
+  var cells=[].slice.call(root.querySelectorAll('.rc'));
+  function fmt(t){t=Math.floor(t);var s=t%60;return Math.floor(t/60)+':'+(s<10?'0':'')+s}
+  function paint(T){
+    cells.forEach(function(c){
+      var end=+c.getAttribute('data-end'), t=Math.min(T,end);
+      [].forEach.call(c.querySelectorAll('[data-t]'),function(e){e.classList.toggle('on',t>=+e.getAttribute('data-t'))});
+      var ff=[].slice.call(c.querySelectorAll('.ff')), a=null;
+      for(var i=0;i<ff.length;i++){if(!ff[i].classList.contains('on')){a=ff[i];break}}
+      ff.forEach(function(e){e.classList.toggle('act',e===a&&T<end)});
+      c.querySelector('.race i').style.setProperty('--p',(t/90).toFixed(4));
+      var b=c.querySelector('[data-tm]'); b.textContent=T>=end?b.getAttribute('data-fin'):fmt(t);
+    });
+  }
+  paint(999);
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SPEED=10, HOLD=4, start=null, run=false, raf=0;
+  function loop(ts){
+    if(start===null) start=ts;
+    var T=(ts-start)/1000*SPEED;
+    if(T>90+HOLD*SPEED){start=ts;T=0}
+    paint(T); if(run) raf=requestAnimationFrame(loop);
+  }
+  if(!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting&&!run){run=true;start=null;raf=requestAnimationFrame(loop)}
+    else if(!e.isIntersecting&&run){run=false;cancelAnimationFrame(raf);paint(999)}
+  })},{threshold:.35}).observe(root);
 })();
 </script>
 </body>
