@@ -156,6 +156,13 @@ h1{font-size:clamp(40px,4.6vw,58px);font-weight:750;margin:22px 0 0}
 .fs p{font-size:14.5px;color:var(--mute);margin:8px 0 26px}
 .fs .phone{margin-top:auto;padding:9px 9px 0;border-radius:44px 44px 0 0}
 .fs .phone img{display:block;border-radius:36px 36px 0 0}
+.vid13{margin-top:28px}
+.vid13 .vbox{border-radius:22px;overflow:hidden;background:#140F2E;box-shadow:0 24px 60px -24px rgba(16,24,40,.35);aspect-ratio:16/9}
+.vid13 video{display:block;width:100%;height:100%;object-fit:cover}
+.vid13 .vcap{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:18px;flex-wrap:wrap}
+.vid13 .vcap p{font-size:18px;color:var(--mute);margin:0}
+.vid13 .vcap p b{color:var(--ink,#1C274C);font-weight:600}
+@media(max-width:760px){.vid13 .vbox{border-radius:16px}.vid13 .vcap p{font-size:16px}}
 .video{display:grid;grid-template-columns:280px 1fr auto;gap:30px;align-items:center;margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:18px;background:#fff}
 .video .th{position:relative;border-radius:12px;overflow:hidden}
 .video .th img{width:100%;aspect-ratio:16/9;object-fit:cover;transform:scale(1.02)}
@@ -880,10 +887,12 @@ section.cvsec{margin-top:28px;padding:92px 0 100px}
     <div class="fs"><div class="h"><span>4</span><h3>Płaci jednym kliknięciem</h3></div><p>BLIK albo zapisana karta przez Twoją bramkę.</p><div class="phone"><img src="assets/site/flow4-4-h1x.png" srcset="assets/site/flow4-4-h1x.png 1x, assets/site/flow4-4-h2x.png 2x, assets/site/flow4-4.png 3x" alt="Płatność z Simply.IN w checkoucie" loading="lazy"></div></div>
   </div>
   <ul class="fnotes"><li><b>Pierwszy zakup bez konta</b>Klient może kupić jak dziś, jako gość.</li><li><b>Konto jednym zaznaczeniem</b>Klient zaznacza „Zapamiętaj dane” i przy następnym zakupie nic nie wpisuje.</li><li><b>Zalogowani też</b>Zalogowany klient Twojego sklepu też kupuje jednym kliknięciem.</li><li><b>Adres bez wychodzenia</b>Klient wybiera, dodaje albo zmienia adres w Twoim checkoucie.</li></ul>
-  <div class="video">
-    <div class="th"><img src="assets/site/yt-demo.jpg" alt="Demo Simply.IN"></div>
-    <div><b class="gt">13 sekund</b><p>od wejścia do koszyka do opłaconego zamówienia. Typowy checkout trwa ok. 90 sekund. Prawdziwy zakup powracającego klienta, bez montażu.</p></div>
-    <a class="btn b1">Obejrzyj demo</a>
+  <div class="vid13">
+    <div class="vbox"><video autoplay muted loop playsinline preload="metadata" poster="assets/video/kup-teraz-poster.jpg" aria-label="Zakup przez Kup teraz z Simply.IN: produkt, potwierdzenie w telefonie, adres i karta, zapłacone">
+      <source src="assets/video/kup-teraz-petla-720p.mp4" type="video/mp4" media="(max-width: 760px)">
+      <source src="assets/video/kup-teraz-petla.mp4" type="video/mp4">
+    </video></div>
+    <div class="vcap"><p><b>Checkout w 13 sekund.</b> Typowy trwa ok. 90 sekund.</p><a class="btn b2" href="assets/video/kup-teraz-lektor.mp4" target="_blank" rel="noopener"><i class="play"></i>Obejrzyj z dźwiękiem</a></div>
   </div>
 </div></section>
 
@@ -1150,10 +1159,12 @@ section.cvsec{margin-top:28px;padding:92px 0 100px}
     <div class="fs"><div class="h"><span>3</span><h3>Dane są już wpisane</h3></div><p>Adres i paczkomaszyna z Twojego konta, nic nie przepisujesz.</p><div class="phone"><img src="assets/site/flow4-3-h1x.png" srcset="assets/site/flow4-3-h1x.png 1x, assets/site/flow4-3-h2x.png 2x, assets/site/flow4-3.png 3x" alt="Adres i paczkomaszyna z konta Simply.IN" loading="lazy"></div></div>
     <div class="fs"><div class="h"><span>4</span><h3>Płacisz jednym kliknięciem</h3></div><p>BLIK albo zapisana karta, tak jak lubisz.</p><div class="phone"><img src="assets/site/flow4-4-h1x.png" srcset="assets/site/flow4-4-h1x.png 1x, assets/site/flow4-4-h2x.png 2x, assets/site/flow4-4.png 3x" alt="Płatność z Simply.IN" loading="lazy"></div></div>
   </div>
-  <div class="video">
-    <div class="th"><img src="assets/site/yt-demo.jpg" alt="Demo Simply.IN"></div>
-    <div><b class="gt">13 sekund</b><p>od wejścia do koszyka do opłaconego zamówienia. Zobacz prawdziwy zakup z kontem Simply.IN.</p></div>
-    <a class="btn b1">Obejrzyj film</a>
+  <div class="vid13">
+    <div class="vbox"><video autoplay muted loop playsinline preload="metadata" poster="assets/video/kup-teraz-poster.jpg" aria-label="Zakup przez Kup teraz z Simply.IN: produkt, potwierdzenie w telefonie, adres i karta, zapłacone">
+      <source src="assets/video/kup-teraz-petla-720p.mp4" type="video/mp4" media="(max-width: 760px)">
+      <source src="assets/video/kup-teraz-petla.mp4" type="video/mp4">
+    </video></div>
+    <div class="vcap"><p><b>Checkout w 13 sekund.</b> Typowy trwa ok. 90 sekund.</p><a class="btn b2" href="assets/video/kup-teraz-lektor.mp4" target="_blank" rel="noopener"><i class="play"></i>Obejrzyj z dźwiękiem</a></div>
   </div>
 </div></section>
 
