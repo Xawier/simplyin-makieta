@@ -783,6 +783,97 @@ section.cvsec{margin-top:28px;padding:92px 0 100px}
 .cvsec .cvs>div.nw:not(.rc){margin-top:6px}
 .cvsec .cvs>div.nw:not(.hd):not(.lb):not(.rc):before{content:"✓";background:var(--g);color:#fff;font-size:11px}
 }
+/* hk:start */
+/* sekcja: szybki zakup bez haczyka (#s-hook) */
+#s-hook h2{max-width:900px}
+#s-hook .lead{max-width:760px}
+.hk{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+.hk-c{background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.hk-v{position:relative;height:300px;background:linear-gradient(160deg,#eef2ff 0%,#f6f8fb 55%,#effafa 100%);border-bottom:1px solid var(--line);overflow:hidden}
+.hk-t{padding:30px 34px 34px}
+.hk-t h3{font-size:25px;font-weight:600;letter-spacing:-.025em;line-height:1.2;color:var(--navy)}
+.hk-row{display:grid;grid-template-columns:28px 1fr;gap:14px;margin-top:20px}
+.hk-row i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;margin-top:1px}
+.hk-row i svg{width:14px;height:14px;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hk-row small{display:block;font-family:"Inter Tight","Inter",sans-serif;font-size:13.5px;font-weight:600;margin-bottom:3px}
+.hk-row p{font-size:15.5px;line-height:1.55}
+.hk-was i{background:#eef1f4}.hk-was i svg{stroke:#93a1b0}
+.hk-was small{color:#8b99a7}.hk-was p{color:#7a8998}
+.hk-now{padding-top:20px;border-top:1px solid var(--line)}
+.hk-now i{background:var(--g)}.hk-now i svg{stroke:#fff}
+.hk-now small{color:var(--blue)}.hk-now p{color:var(--ink)}
+.hk-now p a{color:var(--blue);font-weight:600;text-decoration:none}
+
+.hk-box{position:absolute;background:#fff;border-radius:18px;box-shadow:0 24px 50px -22px rgba(16,24,40,.32),0 0 0 1px rgba(16,24,40,.05);text-align:left}
+.hk-kup{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;height:44px;border-radius:11px;background:#16181d;color:#fff;font-family:"Inter",sans-serif;font-weight:700;font-size:14px;white-space:nowrap}
+.hk-kup img{width:19px;height:19px}
+.hk-btn{display:flex;align-items:center;justify-content:center;height:42px;border-radius:11px;background:#16181d;color:#fff;font-weight:700;font-size:14px;margin-top:14px}
+.hk-h{display:flex;align-items:center;gap:8px;font-family:"Inter Tight","Inter",sans-serif;font-size:15px;font-weight:600;color:var(--navy)}
+.hk-h img{width:22px;height:22px}
+.hk-h em{margin-left:auto;font-style:normal;font-family:"Inter",sans-serif;font-size:11.5px;font-weight:600;color:var(--mute);background:#f1f3f6;border-radius:999px;padding:3px 9px}
+.hk-opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13.5px;color:var(--ink)}
+.hk-opt.on{border:1.5px solid #16181d}
+.hk-opt b{font-weight:600}
+.hk-opt span{display:block;font-size:12px;color:var(--mute);line-height:1.3}
+.hk-opt .rd{margin-left:auto;width:18px;height:18px;border-radius:50%;border:1.5px solid #c5cdd6;flex:none}
+.hk-opt.on .rd{border:5.5px solid #16181d}
+.hk-opt .lg{width:52px;display:flex;justify-content:center;flex:none}
+.hk-opt .lg img{max-height:20px;max-width:44px}
+
+/* 1: karta produktu + płatność */
+.hk-pdp{left:36px;top:40px;width:266px;padding:14px}
+.hk-pdp .pi{display:flex;gap:12px;align-items:center}
+.hk-pdp .pi img{width:78px;height:78px;border-radius:12px;object-fit:cover;background:#f3f4f6}
+.hk-pdp .pi b{display:block;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.3}
+.hk-pdp .pi span{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.hk-pdp .pi em{display:block;font-style:normal;font-size:16px;font-weight:700;color:var(--ink);margin-top:6px}
+.hk-pdp .sz{display:flex;gap:6px;margin:14px 0 12px}
+.hk-pdp .sz i{font-style:normal;flex:1;text-align:center;font-size:12.5px;font-weight:600;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 0}
+.hk-pdp .sz i.on{border:1.5px solid #16181d}
+.hk-pdp .tap{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.32);box-shadow:0 0 0 7px rgba(255,255,255,.13)}
+.hk-paybox{right:34px;top:58px;width:238px;padding:16px}
+.hk-link{position:absolute;left:310px;top:var(--ly,214px);width:calc(100% - 310px - 280px);border-top:2px dashed #aab5f7}
+.hk-link:after{content:"";position:absolute;right:-2px;top:-6px;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+
+/* 2: dostawa */
+.hk-dlv{left:36px;top:46px;width:330px;padding:16px}
+.hk-cour{position:absolute;right:34px;top:52px;width:200px}
+.hk-cour small{display:block;font-size:12.5px;font-weight:600;color:var(--mute);margin-bottom:10px}
+.hk-cour .cg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hk-cour .cg span{height:64px;background:#fff;border-radius:12px;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(16,24,40,.06),0 10px 20px -14px rgba(16,24,40,.25)}
+.hk-cour .cg img{max-width:74px;max-height:30px}
+.hk-cour .more{font-size:12.5px;color:var(--mute);margin-top:10px;text-align:center}
+.hk-sum{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.hk-sum img{height:16px;margin-left:auto}
+.hk-sum b{color:var(--ink);font-weight:600}
+
+/* 3: analityka */
+.hk-an{position:absolute;inset:34px 40px 30px;display:flex;flex-direction:column}
+.hk-an .big{font-family:"Inter Tight","Inter",sans-serif;font-size:60px;font-weight:500;letter-spacing:-.04em;line-height:1}
+.hk-an .cap{font-size:14px;color:var(--mute);margin-top:8px;max-width:420px}
+.hk-an .bars{display:grid;gap:12px;margin-top:auto}
+.hk-an .bars div{display:grid;grid-template-columns:150px 1fr 60px;gap:14px;align-items:center;font-size:13px;font-weight:600;color:var(--mute)}
+.hk-an .bars i{display:block;height:14px;border-radius:7px;background:var(--g)}
+.hk-an .bars i.mk{background:#d6dde6}
+.hk-an .bars em{font-style:normal;font-family:"Inter Tight","Inter",sans-serif;font-size:16px;font-weight:600;color:var(--navy);text-align:right;white-space:nowrap}
+.hk-an .src{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:13px;font-weight:600;color:var(--blue)}
+.hk-an .src img{height:15px}
+
+/* 4: operator pod spodem */
+.hk-sw{position:absolute;inset:0}
+.hk-sw .hk-kup{position:absolute;left:50%;top:36px;width:262px;margin-left:-131px;box-shadow:0 18px 36px -18px rgba(16,24,40,.5)}
+.hk-sw svg.wire{position:absolute;inset:0;width:100%;height:100%}
+.hk-sw .op{position:absolute;top:176px;width:72px;height:52px;margin-left:-36px;background:#fff;border-radius:12px;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(16,24,40,.06);opacity:.5}
+.hk-sw .op img{max-width:54px;max-height:20px}
+.hk-sw .op.on{opacity:1;box-shadow:0 0 0 1px rgba(16,24,40,.06),0 16px 30px -14px rgba(16,24,40,.35)}
+.hk-sw .op.on:after{content:"";position:absolute;right:-6px;top:-6px;width:18px;height:18px;border-radius:50%;background:#1f8a4c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 12.5 10 16.5 18 8'/%3E%3C/svg%3E") center/12px no-repeat;box-shadow:0 0 0 2px #fff}
+.hk-sw .op.n{font-family:"Inter Tight","Inter",sans-serif;font-size:15px;font-weight:600;color:var(--mute);opacity:1;background:transparent;box-shadow:0 0 0 1px #d6dde6 inset}
+.hk-sw .lbl{position:absolute;left:0;right:0;top:248px;text-align:center;font-size:12.5px;font-weight:600;color:var(--mute)}
+
+.hk-wl{display:inline-flex;gap:6px;margin-left:10px;vertical-align:middle}
+.hk-wl img{height:22px;width:auto;border:1px solid var(--line);border-radius:6px;padding:3px 6px;background:#fff}
+@media(max-width:1000px){.hk{grid-template-columns:1fr}}
+/* hk:end */
 </style>
 </head>
 <body data-view="shop">
@@ -832,6 +923,51 @@ section.cvsec{margin-top:28px;padding:92px 0 100px}
   <div class="stats"><div><b class="gt">5&nbsp;900+</b><span>kupujących z kontem Simply.IN</span></div><div><b class="gt">6&nbsp;600+</b><span>zamówień</span></div><div><b class="gt">5,2&nbsp;mln&nbsp;zł</b><span>wartości zamówień</span></div><div><b class="gt">20+</b><span>sklepów z Simply.IN</span></div></div>
 </div>
 
+<!-- hk:start -->
+<!-- 1a. BEZ HACZYKA: czego dotąd nie dało się mieć naraz -->
+<section class="soft" id="s-hook"><div class="w">
+  <div class="eyebrow">Czego dotąd nie dało się mieć naraz</div>
+  <h2>Szybki zakup zawsze miał haczyk.<br>U nas go nie ma.</h2>
+  <p class="lead">Dotąd jedno kliknięcie oznaczało kompromis: klient kończył zakup w cudzej aplikacji, sklep musiał zmienić platformę albo szybka płatność działała tylko dla kart. <b>Simply.IN działa w Twoim checkoucie, z Twoim operatorem płatności i Twoimi kurierami.</b></p>
+  <div class="hk">
+    <article class="hk-c"><div class="hk-v">
+<div class="hk-box hk-pdp">
+  <div class="pi"><img src="assets/site/kask-mini.jpg" alt=""><div><b>Kask szosowy Aero</b><span>Twój Sklep</span><em>249,90 zł</em></div></div>
+  <div class="sz"><i>S</i><i class="on">M</i><i>L</i><i>XL</i></div>
+  <div class="hk-kup"><img src="assets/logos/simply-sygnet.svg" alt="">Kup teraz z Simply.IN</div>
+</div>
+<div class="hk-link"></div>
+<div class="hk-box hk-paybox">
+  <div class="hk-h"><img src="assets/logos/simply-sygnet.svg" alt="">Płatność<em>z konta</em></div>
+  <div class="hk-opt on"><span class="lg"><img src="assets/logos/pay-blik.svg" alt="BLIK"></span><b>BLIK</b><i class="rd"></i></div>
+  <div class="hk-opt"><span class="lg"><img src="assets/logos/pay-mastercard2.svg" alt="Mastercard" style="max-height:24px"></span><b>•••• 0747</b><i class="rd"></i></div>
+  <div class="hk-btn">Zapłać 249,90 zł</div>
+</div></div><div class="hk-t"><h3>BLIK wreszcie na karcie produktu</h3><div class="hk-row hk-was"><i><svg viewBox="0 0 24 24"><line x1="7" y1="7" x2="17" y2="17"/><line x1="17" y1="7" x2="7" y2="17"/></svg></i><div><small>Dotąd</small><p>BLIK pojawia się dopiero na ostatnim kroku kasy. Przycisk szybkiego zakupu na karcie produktu przenosi klienta do aplikacji przewoźnika albo obsługuje tylko karty i portfele.</p></div></div><div class="hk-row hk-now"><i><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7.5"/></svg></i><div><small>Z Simply.IN</small><p>Klient klika „Kup teraz” na karcie produktu, potwierdza w telefonie i płaci BLIK-iem albo zapisaną kartą. Bez koszyka i bez wychodzenia ze sklepu.</p></div></div></div></article>
+    <article class="hk-c"><div class="hk-v">
+<div class="hk-box hk-dlv">
+  <div class="hk-h"><img src="assets/logos/simply-sygnet.svg" alt="">Dostawa<em>zapisana w koncie</em></div>
+  <div class="hk-opt on"><span class="lg"><img src="assets/logos/psp-inpost.svg" alt="InPost" style="max-height:34px;max-width:52px"></span><div><b>Paczkomaszyna WAW53AP</b><span>ul. Hoża 43, Warszawa</span></div><i class="rd"></i></div>
+  <div class="hk-sum">Płatność<b>BLIK</b><img src="assets/logos/pay-blik.svg" alt="BLIK"></div>
+  <div class="hk-btn">Zapłać 249,90 zł</div>
+</div>
+<div class="hk-cour"><small>Przewoźnicy z Twojego sklepu</small>
+  <div class="cg"><span><img src="assets/logos/psp-inpost.svg" alt="InPost" style="max-height:46px;max-width:78px"></span><span><img src="assets/logos/dlv-orlen-paczka.svg" alt="Orlen Paczka" style="max-height:42px"></span><span><img src="assets/logos/dlv-dpd.svg" alt="DPD"></span><span><img src="assets/logos/dlv-dhl.svg" alt="DHL" style="max-height:none;max-width:none;width:76px"></span></div>
+  <div class="more">i inni</div>
+</div></div><div class="hk-t"><h3>Apple Pay i Google Pay nie znają paczkomaszyn. Simply.IN tak.</h3><div class="hk-row hk-was"><i><svg viewBox="0 0 24 24"><line x1="7" y1="7" x2="17" y2="17"/><line x1="17" y1="7" x2="7" y2="17"/></svg></i><div><small>Dotąd<span class="hk-wl"><img src="assets/logos/pay-applepay.svg" alt="Apple Pay"><img src="assets/logos/pay-googlepay.svg" alt="Google Pay"></span></small><p>Okienko Apple Pay i Google Pay pyta tylko o adres dostawy. Klient, który chce odebrać paczkę z automatu, wraca do formularza i szuka punktu na mapie.</p></div></div><div class="hk-row hk-now"><i><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7.5"/></svg></i><div><small>Z Simply.IN</small><p>Zapisana paczkomaszyna podstawia się sama, a klient płaci jednym kliknięciem BLIK-iem albo zapisaną kartą. Działa z InPostem, Orlen Paczką, DPD, DHL i innymi przewoźnikami, których już masz w sklepie.</p></div></div></div></article>
+    <article class="hk-c"><div class="hk-v">
+<div class="hk-an">
+  <div class="big gt">97 na 100</div>
+  <div class="cap">zakupów BLIK-iem trafia do analityki i reklam razem ze źródłem wejścia.</div>
+  <div class="bars">
+    <div><span>Z Simply.IN</span><i style="width:97%"></i><em>97</em></div>
+    <div><span>Z przekierowaniem</span><i class="mk" style="width:60%"></i><em>60</em></div>
+  </div>
+  <a class="src" href="#s-case"><img src="assets/logos/surf.svg" alt="Surf Inc.">Case study Surf Inc. ›</a>
+</div></div><div class="hk-t"><h3>Każdy zakup widzisz w analityce</h3><div class="hk-row hk-was"><i><svg viewBox="0 0 24 24"><line x1="7" y1="7" x2="17" y2="17"/><line x1="17" y1="7" x2="7" y2="17"/></svg></i><div><small>Dotąd</small><p>Przekierowanie do bramki albo aplikacji urywa sesję. Część sprzedaży wpada do analityki bez źródła albo nie wpada wcale, a kampanie wyglądają gorzej, niż działają.</p></div></div><div class="hk-row hk-now"><i><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7.5"/></svg></i><div><small>Z Simply.IN</small><p>Klient płaci w kasie i zostaje na Twojej stronie, więc zakup trafia do analityki i reklam razem ze źródłem wejścia. W Surf Inc. tak jest z 97 na 100 zakupów BLIK-iem, a przy BLIK-u z przekierowaniem z 60 na 100.</p></div></div></div></article>
+    <article class="hk-c"><div class="hk-v"><div class="hk-sw"><svg class="wire" aria-hidden="true"><line x1="50%" y1="80" x2="50%" y2="128" stroke="#cfd6df" stroke-width="1.6"/><line x1="10%" y1="128" x2="90%" y2="128" stroke="#cfd6df" stroke-width="1.6" stroke-dasharray="4 4"/><line x1="10%" y1="128" x2="10%" y2="176" stroke="#cfd6df" stroke-width="1.6" stroke-dasharray="4 4"/><line x1="23.33%" y1="128" x2="23.33%" y2="176" stroke="#cfd6df" stroke-width="1.6" stroke-dasharray="4 4"/><line x1="36.67%" y1="128" x2="36.67%" y2="176" stroke="#cfd6df" stroke-width="1.6" stroke-dasharray="4 4"/><line x1="50%" y1="128" x2="50%" y2="176" stroke="#cfd6df" stroke-width="1.6" stroke-dasharray="4 4"/><line x1="63.33%" y1="128" x2="63.33%" y2="176" stroke="#cfd6df" stroke-width="1.6" stroke-dasharray="4 4"/><line x1="76.67%" y1="128" x2="76.67%" y2="176" stroke="#cfd6df" stroke-width="1.6" stroke-dasharray="4 4"/><line x1="90%" y1="128" x2="90%" y2="176" stroke="#cfd6df" stroke-width="1.6" stroke-dasharray="4 4"/><line x1="50%" y1="80" x2="50%" y2="128" stroke="#2d40f6" stroke-width="2.4"/><line x1="23.33%" y1="128" x2="50%" y2="128" stroke="#2d40f6" stroke-width="2.4"/><line x1="23.33%" y1="128" x2="23.33%" y2="176" stroke="#2d40f6" stroke-width="2.4"/><circle cx="23.33%" cy="128" r="4" fill="#2d40f6"/><circle cx="50%" cy="128" r="4" fill="#2d40f6"/></svg><div class="hk-kup"><img src="assets/logos/simply-sygnet.svg" alt="">Kup teraz z Simply.IN</div><span class="op" style="left:10%"><img src="assets/logos/psp-paynow.svg" alt="Paynow" style="max-height:18px"></span><span class="op on" style="left:23.33%"><img src="assets/logos/psp-p24.png" alt="Przelewy24" style="max-height:18px"></span><span class="op" style="left:36.67%"><img src="assets/logos/psp-payu.svg" alt="PayU" style="max-height:17px"></span><span class="op" style="left:50%"><img src="assets/logos/psp-tpay.png" alt="Tpay" style="max-height:13px"></span><span class="op" style="left:63.33%"><img src="assets/logos/psp-autopay.svg" alt="Autopay" style="max-height:15px"></span><span class="op" style="left:76.67%"><img src="assets/logos/psp-ingpay.svg" alt="ING Pay" style="max-height:20px"></span><span class="op n" style="left:90%">+5</span><div class="lbl">Operator płatności, z którym masz umowę</div></div></div><div class="hk-t"><h3>Zmieniasz operatora, klienci zostają</h3><div class="hk-row hk-was"><i><svg viewBox="0 0 24 24"><line x1="7" y1="7" x2="17" y2="17"/><line x1="17" y1="7" x2="7" y2="17"/></svg></i><div><small>Dotąd</small><p>Szybki checkout był częścią umowy z jedną bramką. Zmiana operatora oznaczała nową wtyczkę i klientów od zera.</p></div></div><div class="hk-row hk-now"><i><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7.5"/></svg></i><div><small>Z Simply.IN</small><p>Jedna wtyczka działa z 11 operatorami płatności. Przechodzisz tam, gdzie dostaniesz lepszą stawkę, a klient dalej kupuje jednym kliknięciem.</p></div></div></div></article>
+  </div>
+</div></section>
+<!-- hk:end -->
 <!-- 1b. ZMIERZONE U NAS -->
 <section id="s-proof"><div class="w">
   <div class="eyebrow">Zmierzone u nas</div>
