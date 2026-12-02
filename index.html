@@ -666,10 +666,10 @@ section.soft,section.net{border-radius:56px;margin-left:24px;margin-right:24px}
 .cvs .ff small{font-size:11.5px;color:var(--mute)}
 .cvs .ff i{display:flex;align-items:center;gap:6px;height:24px;border:1px solid #d6dce4;border-radius:6px;padding:0 8px;font-style:normal;font-size:12px;color:var(--ink);overflow:hidden;transition:border-color .2s,box-shadow .2s}
 .cvs .ff i span{display:inline-block;overflow:hidden;white-space:nowrap;max-width:0}
-.cvs .ff.on i span{max-width:100%;transition:max-width .7s steps(18,end)}
+.cvs .ff.on i span{max-width:100%;transition:max-width 1.1s steps(18,end)}
 .cvs .ff.act i{border-color:var(--blue);box-shadow:0 0 0 3px rgba(45,64,246,.12)}
 .cvs .ff.em i img{width:15px;height:15px;margin-left:auto;opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s}
-.cvs .rc.nw .ff.on i span{transition-duration:.3s}
+.cvs .rc.nw .ff.on i span{transition-duration:.5s}
 .cvs .ff.em.on i img{opacity:1;transform:none;transition-delay:.25s}
 .cvs .sv,.cvs .cph,.cvs .dn{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--ink);border-radius:8px;padding:7px 10px;margin-top:7px;opacity:0;transform:translateY(8px)}
 .cvs .sv{background:#f3f6fb}
@@ -989,7 +989,7 @@ section.soft,section.net{border-radius:56px;margin-left:24px;margin-right:24px}
 <div class="w" id="b-stats">
   <div class="cvs">
     <div class="hd lb"></div><div class="hd">Zwykły checkout</div><div class="hd nw"><img src="assets/logos/simply-logo.svg" alt="Simply.IN"></div>
-    <div class="lb rl"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><polyline points="12 9 12 13 15 15"/><line x1="10" y1="2.5" x2="14" y2="2.5"/></svg><span>Kolejny zakup<small>Animacja przyspieszona 10&nbsp;razy</small></span></div>
+    <div class="lb rl"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><polyline points="12 9 12 13 15 15"/><line x1="10" y1="2.5" x2="14" y2="2.5"/></svg><span>Kolejny zakup<small>Animacja przyspieszona 5&nbsp;razy</small></span></div>
     <div class="rc" data-end="90">
       <div class="mk">
         <div class="mkh">Dane do zamówienia</div>
@@ -1415,7 +1415,7 @@ section.soft,section.net{border-radius:56px;margin-left:24px;margin-right:24px}
 })();
 </script>
 <script>
-/* wyscig w porownaniu dla kupujacych: 1 s animacji = 10 s zakupu */
+/* wyscig w porownaniu dla kupujacych: 1 s animacji = 5 s zakupu */
 (function(){
   var root=document.querySelector('.cvs'); if(!root||!root.querySelector('.rc')) return;
   var cells=[].slice.call(root.querySelectorAll('.rc'));
@@ -1433,7 +1433,7 @@ section.soft,section.net{border-radius:56px;margin-left:24px;margin-right:24px}
   }
   paint(999);
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var SPEED=10, HOLD=4, start=null, run=false, raf=0;
+  var SPEED=5, HOLD=4, start=null, run=false, raf=0;
   function loop(ts){
     if(start===null) start=ts;
     var T=(ts-start)/1000*SPEED;
