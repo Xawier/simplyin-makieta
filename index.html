@@ -962,6 +962,21 @@ section.soft>.w,section.net>.w{padding:0 16px}
 }
 @media(max-width:380px){.hub{zoom:.5}}
 
+@media(max-width:900px){
+/* pasek sklepów pod hero: równa siatka, logotypy w tej samej wadze */
+.logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 24px;justify-items:center;align-items:center}
+.logos img{width:auto;max-width:100%;height:28px}
+.logos img.surf{height:24px}
+.logos img[src*="lasieste"]{height:19px!important}
+.logos img[src*="motosport"]{height:38px}
+.logos img[src*="idetails"]{height:29px}
+.logos img[src*="1001"]{height:42px;filter:grayscale(1) contrast(1.6) brightness(.75)}
+.logos img[src*="selva"]{height:31px}
+.logos img[src*="wino"]{height:27px}
+.logos img[src*="venus"]{height:28px}
+}
+@media(max-width:600px){.logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px;max-width:380px;margin-left:auto;margin-right:auto}}
+
 @media(max-width:600px){
 /* hero z telefonami (V1) */
 .stage{zoom:.72;width:460px;max-width:none;height:640px;margin:0 auto}
