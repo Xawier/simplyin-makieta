@@ -1139,6 +1139,68 @@ main.view *{min-width:0}
 .kv .t4{top:auto;bottom:64px}
 section.soft + .w > .final{margin-top:72px}
 @media(max-width:900px){#s-stores{padding-bottom:64px}section.soft + .w > .final{margin-top:48px}}
+/* MOBILE-03.12:start */
+@media(max-width:600px){
+.w{padding:0 20px}
+section.soft,section.net{margin-left:8px;margin-right:8px;border-radius:28px}
+section.soft>.w,section.net>.w{padding:0 16px}
+/* siatki z wąskim tekstem: jedna kolumna */
+.int,.pgrid,.bapp,.revs,.qa,.steps3,.feat ul{grid-template-columns:minmax(0,1fr)}
+.stats b{font-size:28px}
+/* sekcja „haczyk” */
+.hk-t{padding:24px 20px 26px}
+.hk-t h3{font-size:22px}
+.hk-row{grid-template-columns:24px minmax(0,1fr);gap:12px}
+.hk-row i{width:24px;height:24px}
+/* schemat warstw */
+.stack2{padding-left:44px}
+.money{left:12px}
+.ly{padding:16px}
+.mini{grid-template-columns:minmax(0,1fr);gap:8px}
+.mbtn{text-align:center}
+.cols3b{gap:6px}
+.cols3b>div{padding:9px 8px 10px}
+.cols3b small{font-size:11.5px}
+/* sieć sklepów */
+.nine{flex-direction:column;gap:6px}
+.orbit{height:330px}
+.core{font-size:12.5px;padding:10px 12px;width:150px;white-space:normal}
+.core small{font-size:10.5px}
+.node{font-size:11.5px;padding:5px 9px}
+/* porównanie: karty zamiast tabeli */
+.vs table,.vs tbody,.vs tr,.vs td{display:block;width:auto}
+.vs colgroup,.vs tr:first-child,.vs tr:has(th){display:none}
+.vs tr{padding:14px 16px 10px;border-bottom:1px solid rgba(255,255,255,.1)}
+.vs tr:last-child{border-bottom:0}
+.vs td,.vs tr.me td{border:0;padding:6px 0;display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;align-items:center;font-size:13.5px}
+.vs td:before{font-size:12px;font-weight:600;color:#8ea0d6;line-height:1.3}
+.vs tr.me td:before{color:#e6ebfa}
+.vs td:nth-child(2):before{content:"W Twoim checkoucie"}
+.vs td:nth-child(3):before{content:"Platforma, płatności, dostawy"}
+.vs td:nth-child(4):before{content:"Wyłączasz, kiedy chcesz"}
+.vs td:nth-child(5):before{content:"Ile płacisz"}
+.vs td.pay small{grid-column:2;margin-top:-8px}
+.vs td.who,.vs tr.me td.who{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 8px}
+.vs td.who:before{content:none}
+.vs .lg2{margin-top:0}
+.vs .chip{white-space:normal}
+.legend{flex-wrap:wrap;gap:10px 18px}
+/* logotypy: partnerzy i sklepy */
+.partners{grid-template-columns:repeat(3,minmax(0,1fr))}
+.partners span{height:72px}
+.shops span{width:calc((100% - 28px)/3);height:76px}
+/* kalkulator w cenniku */
+.cbar div{grid-template-columns:minmax(0,1fr)}
+.cbar em{grid-column:1}
+/* oferta na start */
+.offer{grid-template-columns:minmax(0,1fr)}
+.offer .btn{justify-self:start;white-space:normal}
+/* schemat w hero Integracji: skalowanie bez ucinania */
+#i-hero .hgrid{grid-template-columns:minmax(0,1fr)}
+.hub{transform:none;height:600px;zoom:.56;margin:0 auto}
+}
+@media(max-width:380px){.hub{zoom:.5}}
+/* MOBILE-03.12:end */
 </style>
 </head>
 <body data-view="shop">
@@ -1933,5 +1995,7 @@ section.soft + .w > .final{margin-top:72px}
   })},{threshold:.35}).observe(root);
 })();
 </script>
+<!-- MOBILE-03.12:js:start --><script>/* grafiki w sekcji „haczyk” skalowane do szerokości karty na telefonie */
+(function(){if(!('ResizeObserver' in window))return;var ro=new ResizeObserver(function(es){es.forEach(function(e){var c=e.target,v=c.querySelector('.hk-v');if(!v)return;var w=c.clientWidth;v.style.zoom=(w&&w<600)?(w/600).toFixed(3):'';});});document.querySelectorAll('.hk-c').forEach(function(c){ro.observe(c);});})();</script><!-- MOBILE-03.12:js:end -->
 </body>
 </html>
