@@ -513,7 +513,7 @@ a{color:inherit;text-decoration:none}
 .sooncard{display:flex;align-items:center;gap:14px;border:1px dashed #c9d2ea;border-radius:16px;padding:16px 18px;background:#fff}
 .sooncard img{width:auto}
 .sooncard .btn{margin-left:auto}
-.opg{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:40px}
+.opg{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:40px}
 .opg span{display:grid;place-items:center;height:86px;border:1px solid var(--line);border-radius:14px;background:#fff;font-weight:750;color:var(--navy);font-size:17px;letter-spacing:-.01em}
 .opg img{max-width:62%;width:auto}
 .dlv{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
@@ -913,6 +913,7 @@ section{padding:128px 0}
 .v13-t{padding:40px}
 .v13-t b{display:block;font-family:"Inter Tight","Inter",sans-serif;font-size:56px;font-weight:500;letter-spacing:-.04em;line-height:1;color:var(--navy)}
 .v13-t p{font-size:16px;color:var(--mute);margin:14px 0 24px;max-width:340px}
+.v13-n{display:block;margin-top:14px;font-size:13px;color:var(--mute);max-width:340px}
 @media(max-width:1100px){.mh-c1,.mh-c2{right:auto;left:24px}.mh-c1:before,.mh-c1:after{display:none}.mh-c3{left:auto;right:24px}}
 @media(max-width:800px){.mh-stage{height:auto;padding:24px 16px;display:flex;flex-direction:column;align-items:center;gap:18px;overflow:visible}.mh-ph{display:none}.mh-c1,.mh-c2,.mh-c3{position:static}.v13{grid-template-columns:1fr}.ntf,.rcp{width:100%}}
 
@@ -1240,10 +1241,10 @@ section.soft>.w,section.net>.w{padding:0 16px}
 <div class="hero mh" id="s-hero">
 <div class="w">
   <div class="mh-top">
-    <a class="mh-new"><b>Nowość</b>Kup teraz z Simply.IN prosto z karty produktu<i>›</i></a>
+    <a class="mh-new" href="#s-kupteraz" data-scroll="s-kupteraz"><b>Nowość</b>Kup teraz z Simply.IN prosto z karty produktu<i>›</i></a>
     <h1>Jedno kliknięcie z&nbsp;przodu.<br><span class="mh-2">Twoja bramka pod&nbsp;spodem.</span></h1>
     <p class="mh-sub">Simply.IN rozpoznaje kupującego po e-mailu i podstawia adres, dostawę i zapisaną płatność, nawet jeśli konto założył w innym sklepie. Pieniądze idą przez Twojego operatora, a klient nie wychodzi z Twojej strony.</p>
-    <div class="mh-ctas"><a class="btn b1" href="https://merchant.simply.in/register/" target="_blank" rel="noopener">Załóż konto sprzedawcy</a><a class="btn mh-b2">Umów 15 minut z zespołem</a></div>
+    <div class="mh-ctas"><a class="btn b1" href="https://merchant.simply.in/register/" target="_blank" rel="noopener">Załóż konto sprzedawcy</a><a class="btn mh-b2" href="#s-contact" data-scroll="s-contact">Umów 15 minut z zespołem</a></div>
     <div class="mh-trust"><span>Na start bez prowizji Simply.IN</span><span>Za nowe konta płacimy Tobie</span><span>Wyłączasz jednym kliknięciem</span></div>
     <div class="mh-plat"><small>Wtyczka do</small><img src="assets/logos/pf-woo.svg" alt="WooCommerce"><img src="assets/logos/pf-prestashop.svg" alt="PrestaShop" style="height:12px"><img src="assets/logos/pf-magento.svg" alt="Magento" style="height:22px"><span>+ API</span><em>Wdrożenie do 10 minut</em></div>
   </div>
@@ -1359,13 +1360,13 @@ section.soft>.w,section.net>.w{padding:0 16px}
   <ul class="fnotes"><li><i><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></i><div><b>Klient nie ma konta</b>Kupuje jak dziś, jako gość.</div></li><li><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><polyline points="8 12.5 11 15.5 16.5 9"/></svg></i><div><b>Chce zapisać dane</b>Zaznacza „Zapamiętaj dane”, a następnym razem podaje tylko <span style="white-space:nowrap">e-mail</span>.</div></li><li><i><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg></i><div><b>Jest zalogowany w Twoim sklepie</b>Też kupuje jednym kliknięciem.</div></li><li><i><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></i><div><b>Chce inny adres dostawy</b>Wybiera, dodaje albo zmienia adres w Twoim checkoucie.</div></li></ul>
   <div class="v13">
     <div class="v13-film"><video autoplay muted loop playsinline preload="auto" poster="assets/v2/kup-teraz-poster.jpg"><source src="assets/v2/kup-teraz-petla.webm" type="video/webm"><source src="assets/v2/kup-teraz-petla.mp4" type="video/mp4"></video></div>
-    <div class="v13-t"><b>13 sekund</b><p>od wejścia do koszyka do opłaconego zamówienia. Typowy checkout trwa ok. 90 sekund.</p><a class="btn b1" href="assets/v2/kup-teraz-lektor.mp4" target="_blank" rel="noopener">Obejrzyj z dźwiękiem</a></div>
+    <div class="v13-t"><b>13 sekund</b><p>Tyle wystarczy klientowi z kontem Simply.IN, żeby przejść od koszyka do opłaconego zamówienia. Typowy checkout trwa ok. 90 sekund.</p><a class="btn b1" href="assets/v2/kup-teraz-lektor.mp4" target="_blank" rel="noopener">Obejrzyj z dźwiękiem</a><small class="v13-n">Na filmie: zakup przyciskiem „Kup teraz” prosto z karty produktu.</small></div>
   </div>
   <div class="p2h">Zmierzone u nas</div>
   <div class="proof p2">
     <div class="pr"><b class="gt">97%</b><span>kupujących z kontem Simply.IN dochodzi do opłaconego zamówienia.</span>
       <div class="pcmp"><div>Simply.IN<i style="width:97%"></i><em>97%</em></div><div>Rynek<i class="mk" style="width:70%"></i><em>ok. 70%</em></div></div></div>
-    <div class="pr"><b class="gt">50%</b><span>kupujących zakłada konto Simply.IN przy zakupie w Twoim sklepie.</span><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="pr"><b class="gt">50%</b><span>kupujących zakłada konto Simply.IN przy zakupie.</span><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
   </div>
   <p class="honest"><b>To nasze liczby, nie obietnica wzrostu u Ciebie.</b> Po instalacji mierzysz konwersję przed i po.</p>
 </div></section>
@@ -1378,9 +1379,9 @@ section.soft>.w,section.net>.w{padding:0 16px}
     <div class="tile sit"><span class="badge ok">Dostępne</span><h3>Klientka pierwszy raz u Ciebie, a płaci jednym kliknięciem</h3><p>Ma konto Simply.IN z innego sklepu, więc u Ciebie nie wypełnia formularza.</p><p class="gain"><b>Dla Ciebie:</b> nowy klient bez porzuconego formularza.</p><div class="phone"><img src="assets/app/app-home.png" alt=""></div></div>
     <div class="tile sit"><span class="badge ok">Dostępne</span><h3>Klient sprawdza paczkę w aplikacji, a nie dzwoni do Ciebie</h3><p>Statusy zamówień ze wszystkich sklepów z Simply.IN w jednym miejscu, z numerem przesyłki.</p><p class="gain"><b>Dla Ciebie:</b> mniej pytań „gdzie jest moja paczka”.</p><div class="phone"><img src="assets/app/app_5.jpg" alt=""></div></div>
     <div class="tile sit"><span class="badge soon">Wkrótce</span><h3>Klient chce zwrócić, a Ty proponujesz wymianę</h3><p>Zwrot zgłasza w aplikacji i nadaje paczkę DHL, DPD, Orlen Paczką albo InPostem. Zanim oddasz pieniądze, proponujesz inny rozmiar albo bon.</p><p class="gain"><b>Dla Ciebie:</b> część zwrotów zostaje sprzedażą.</p><div class="phone"><img src="assets/app/app_4.jpg" alt=""></div></div>
-    <div class="tile tall"><span class="badge new">Nowość</span><h3>Kup teraz z karty produktu</h3><p>Przycisk w kolorach Twojego sklepu. Klient kupuje bez przechodzenia przez koszyk.</p><div class="ktshot"><picture><source media="(min-width:601px) and (max-width:1129px)" srcset="assets/site/sklep-pdp.png"><img src="assets/site/sklep-pdp-kafel.png" alt="Karta produktu z przyciskiem Kup teraz z Simply.IN"></picture></div></div>
+    <div class="tile tall" id="s-kupteraz"><span class="badge new">Nowość</span><h3>Kup teraz z karty produktu</h3><p>Przycisk w kolorach Twojego sklepu. Klient kupuje bez przechodzenia przez koszyk.</p><div class="ktshot"><picture><source media="(min-width:601px) and (max-width:1129px)" srcset="assets/site/sklep-pdp.png"><img src="assets/site/sklep-pdp-kafel.png" alt="Karta produktu z przyciskiem Kup teraz z Simply.IN"></picture></div></div>
     <div class="tile fx"><span class="badge ok">Dostępne</span><h3>Panel sprzedawcy</h3><p>Lejek miesiąca, rozliczenia, zwroty i oferty partnerów w jednym miejscu.</p><div class="pchips"><span>Podłączasz operatora i testujesz połączenie</span><span>Zespół z rolami</span><span>Eksport do CSV i XLSX</span><span>Status zwrotu i pieniędzy osobno</span><span>Tańsze wysyłki z Apaczką</span></div><div class="fun"><div><span>Kupujący w checkoucie</span><i style="width:100%"></i></div><div><span>Założyli konto Simply.IN</span><i style="width:86%"></i></div><div><span>Wrócili i kupili ponownie</span><i style="width:32%"></i></div></div></div>
-    <div class="tile fx"><span class="badge ok">Dostępne</span><h3>Bezpieczeństwo jak w instytucji płatniczej</h3><div class="secv"><div class="ccard"><div class="chip"></div><div class="num">•••• 0747</div><div class="row"><span>TOKEN</span><img src="assets/logos/pay-mastercard.svg" alt="Mastercard"></div></div><ul class="secl"><li><i>✓</i><span><b>PCI DSS</b>, coroczny audyt</span></li><li><i>✓</i><span>Numer karty nie trafia do sklepu</span></li><li><i>✓</i><span><b>RODO</b>, dane za zgodą</span></li></ul></div><div class="slogos"><img src="assets/logos/pay-visa.svg" alt="Visa"><img src="assets/logos/pay-mastercard.svg" alt="Mastercard"><span class="pci"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>PCI DSS</span></div></div>
+    <div class="tile fx"><span class="badge ok">Dostępne</span><h3>Zgodność z RODO i PCI DSS</h3><p>Podlegamy audytowi bezpieczeństwa płatności PCI DSS, temu samemu standardowi co instytucje płatnicze.</p><div class="secv"><div class="ccard"><div class="chip"></div><div class="num">•••• 0747</div><div class="row"><span>TOKEN</span><img src="assets/logos/pay-mastercard.svg" alt="Mastercard"></div></div><ul class="secl"><li><i>✓</i><span><b>PCI DSS</b>, coroczny audyt</span></li><li><i>✓</i><span>Numer karty nie trafia do sklepu</span></li><li><i>✓</i><span><b>RODO</b>, dane za zgodą</span></li></ul></div><div class="slogos"><img src="assets/logos/pay-visa.svg" alt="Visa"><img src="assets/logos/pay-mastercard.svg" alt="Mastercard"><span class="pci"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>PCI DSS</span></div></div>
     <div class="tile fx"><span class="badge ok">Dostępne</span><h3>Apple Pay bez dodatkowego wdrożenia</h3><p>Włączasz w panelu, jeśli Twój operator płatności je obsługuje. Nic nie instalujesz.</p><div class="wallets"><span class="wbtn"><img src="assets/logos/pay-applepay.svg" alt="Apple Pay"></span><span class="wbtn soonw"><img src="assets/logos/pay-googlepay.svg" alt="Google Pay"><em>wkrótce</em></span></div></div>
     <div class="tile fx"><span class="badge soon">Wkrótce</span><h3>Porzucony koszyk wraca do klienta</h3><p>Niedokończone zakupy czekają na klienta w aplikacji Simply.IN.</p><div class="notif"><img src="assets/logos/simply-sygnet.svg" alt=""><div><b>Simply.IN <span>teraz</span></b><span>Kask szosowy Aero wciąż czeka w Twoim koszyku.</span></div></div></div>
     <div class="tile wide"><div><span class="badge ok">Dostępne</span><h3>Faktura na firmę bez przepisywania danych</h3><p>Klient wpisuje NIP, a nazwa i adres firmy uzupełniają się same. Przy kolejnym zakupie dane do faktury czekają już w koncie Simply.IN.</p><p class="gain"><b>Dla Ciebie:</b> zamówienia firmowe bez literówek w danych do faktury.</p></div>
@@ -1397,7 +1398,7 @@ section.soft>.w,section.net>.w{padding:0 16px}
     <p class="lead">Shop Pay pokazał, że jedno konto kupującego w wielu sklepach działa: klient raz zapisuje dane i potem kupuje jednym kliknięciem.</p>
     <p class="lead"><b>Simply.IN robi to dla sklepów na WooCommerce, PrestaShop i Magento, z bramką, którą już masz,</b> i bez wyprowadzania klienta do cudzej aplikacji.</p>
     <p class="claim">Wygodę klient nosi ze sobą. <span class="gt">Klient zostaje u Ciebie.</span></p>
-    <div class="scale"><div><b>5&nbsp;900+</b><span>kupujących z kontem</span></div><div><b>6&nbsp;600+</b><span>zamówień</span></div><div><b>5,2&nbsp;mln&nbsp;zł</b><span>wartości zamówień</span></div></div>
+    <div class="scale"><div><b>10&nbsp;300+</b><span>kupujących z kontem</span></div><div><b>11&nbsp;800+</b><span>zamówień</span></div><div><b>9,6&nbsp;mln+&nbsp;zł</b><span>wartości zamówień</span></div></div>
     <div class="nine"><b class="gt">Ponad 9 na 10</b><span>kont Simply.IN powstaje w checkoutach sklepów, a nie z reklam. Sieć rośnie razem ze sklepami, które ją włączają.</span></div>
   </div>
   <div class="orbit"><div class="ring"></div><div class="ring r2"></div><div class="core">Jedno konto kupującego<small>adres, dostawa, płatność</small></div>
@@ -1430,8 +1431,8 @@ section.soft>.w,section.net>.w{padding:0 16px}
       <div class="irow"><img src="assets/logos/pf-shoper-t.png" alt="Shoper" style="height:22px"><span class="badge soon">Wkrótce</span></div>
       <div class="irow"><img src="assets/logos/pf-idosell.svg" alt="IdoSell" style="height:22px"><span class="badge plan">W planach</span></div>
     </div>
-    <div class="ibox"><h3>Operatorzy płatności</h3><p class="isub">15 operatorów. Wybierasz tego, z którym masz umowę.</p>
-      <div class="ops"><span><img src="assets/logos/psp-paynow.svg" alt="Paynow" style="max-height:24px"></span><span><img src="assets/logos/psp-p24.png" alt="Przelewy24" style="max-height:24px"></span><span><img src="assets/logos/psp-tpay.png" alt="Tpay" style="max-height:18px"></span><span><img src="assets/logos/psp-payu.svg" alt="PayU" style="max-height:20px"></span><span><img src="assets/logos/psp-ingpay.svg" alt="ING Pay" style="max-height:24px"></span><span><img src="assets/logos/psp-autopay.svg" alt="Autopay" style="max-height:19px"></span><span><img src="assets/logos/pay-elavon.svg" alt="Elavon" style="max-height:22px"></span><span><img src="assets/logos/psp-paytel.svg" alt="PayTel" style="max-height:18px"></span><span><img src="assets/logos/psp-adyen.svg" alt="Adyen" style="max-height:48px;height:48px"></span><span><img src="assets/logos/psp-zen.png" alt="ZEN" style="max-height:15px"></span><span><img src="assets/logos/psp-montonio.svg" alt="Montonio" style="max-height:17px"></span><span>PaymentsOS</span><span><img src="assets/logos/psp-paymenterio.svg" alt="Paymenterio" style="max-height:18px"></span><span><img src="assets/logos/psp-coinbase.svg" alt="Coinbase" style="max-height:17px"></span><span><img src="assets/logos/psp-coingate.svg" alt="CoinGate" style="max-height:18px"></span></div>
+    <div class="ibox"><h3>Operatorzy płatności</h3><p class="isub">11 operatorów. Wybierasz tego, z którym masz umowę.</p>
+      <div class="ops"><span><img src="assets/logos/psp-paynow.svg" alt="Paynow" style="max-height:24px"></span><span><img src="assets/logos/psp-p24.png" alt="Przelewy24" style="max-height:24px"></span><span><img src="assets/logos/psp-tpay.png" alt="Tpay" style="max-height:18px"></span><span><img src="assets/logos/psp-payu.svg" alt="PayU" style="max-height:20px"></span><span><img src="assets/logos/psp-ingpay.svg" alt="ING Pay" style="max-height:24px"></span><span><img src="assets/logos/psp-autopay.svg" alt="Autopay" style="max-height:19px"></span><span><img src="assets/logos/pay-elavon.svg" alt="Elavon" style="max-height:22px"></span><span><img src="assets/logos/psp-paytel.svg" alt="PayTel" style="max-height:18px"></span><span><img src="assets/logos/psp-adyen.svg" alt="Adyen" style="max-height:48px;height:48px"></span><span><img src="assets/logos/psp-zen.png" alt="ZEN" style="max-height:15px"></span><span>PaymentsOS</span></div>
     </div>
     <div class="ibox"><h3>Dostawy</h3>
       <div class="dgrid">
@@ -1499,7 +1500,7 @@ section.soft>.w,section.net>.w{padding:0 16px}
 
 <section class="soft" id="s-price"><div class="w">
   <div class="eyebrow">Cennik</div>
-  <h2>Za nowych klientów płacimy Tobie.</h2>
+  <h2>Za nowe konta płacimy Tobie.</h2>
   <p class="lead">Płacisz tylko za zakupy klientów, którzy wracają. Bez abonamentu, bez procentu od obrotu, bez umowy na start.</p>
   <div class="pgrid">
     <div class="pc"><span>Kupujący</span><b>0 zł</b><span>zawsze za darmo</span></div>
@@ -1523,12 +1524,13 @@ section.soft>.w,section.net>.w{padding:0 16px}
     <div><b>Ile za to zapłacę?</b><p>0,49-0,99 zł za zakup jednym kliknięciem powracającego klienta, a przy koszyku poniżej 150 zł stawka jest niższa. Bez abonamentu, opłaty wdrożeniowej i procentu od obrotu. Na start bez prowizji Simply.IN.</p></div>
     <div><b>Czy to bezpieczne dla moich klientów?</b><p>Tak. Dane kart chroni standard PCI DSS z corocznym audytem, a dane klientów przetwarzamy zgodnie z RODO.</p></div>
   </div>
-</div></section>
+</div>
+<div class="w"><a class="xlink" id="s-contact" href="https://simply.in/#kontakt" target="_blank" rel="noopener" style="margin-top:40px"><div><small>Masz inne pytanie przed instalacją?</small><b>Napisz do nas, a odpowiemy i umówimy 15 minut rozmowy.</b></div><span class="btn b1">Napisz do nas →</span></a></div></section>
 
 <div class="w" id="s-final">
   <div class="final"><h2>Dołóż jedno kliknięcie do checkoutu, który już masz.</h2>
     <p>Na start bez prowizji Simply.IN. Włącz i zmierz konwersję przed i po.</p>
-    <div class="ctas" style="margin-top:28px"><a class="btn b1" href="https://merchant.simply.in/register/" target="_blank" rel="noopener">Załóż konto sprzedawcy →</a><a class="btn b2">Umów 15 minut z zespołem</a></div>
+    <div class="ctas" style="margin-top:28px"><a class="btn b1" href="https://merchant.simply.in/register/" target="_blank" rel="noopener">Załóż konto sprzedawcy →</a><a class="btn b2" href="#s-contact" data-scroll="s-contact">Umów 15 minut z zespołem</a></div>
   </div>
   <a class="xlink" data-go="buyer"><div><small>Kupujesz w internecie?</small><b>Zobacz, co Simply.IN daje kupującym.</b></div><span class="btn b2">Simply.IN dla kupujących →</span></a>
 </div>
@@ -1539,11 +1541,11 @@ section.soft>.w,section.net>.w{padding:0 16px}
 <div class="hero mh" id="b-hero">
 <div class="w">
   <div class="mh-top">
-    <a class="mh-new"><b>0 zł</b>Aplikacja i konto za darmo, w App Store i Google Play</a>
+    <a class="mh-new" href="#b-app" data-scroll="b-app"><b>0 zł</b>Aplikacja i konto za darmo, w App Store i Google Play</a>
     <h1>Zakupy jednym kliknięciem.<br><span class="mh-2">W każdym sklepie z&nbsp;Simply.IN.</span></h1>
     <p class="mh-sub">Adres, ulubiona paczkomaszyna i karta czekają w Simply.IN. W sklepie wpisujesz tylko e-mail i potwierdzasz zakup w telefonie. Bez haseł i bez zakładania kolejnych kont.</p>
     <div class="badges"><a href="https://apps.apple.com/pl/app/simply-in/id6476778468" target="_blank" rel="noopener"><img src="assets/logos/badge-apple.svg" alt="Pobierz w App Store"></a><a href="https://play.google.com/store/apps/details?id=simplyin.app" target="_blank" rel="noopener"><img class="gp" src="assets/logos/badge-gplay.png" alt="Pobierz z Google Play"></a></div>
-    <div class="rate"><span>Ponad 5 900 kupujących ma już konto Simply.IN</span></div>
+    <div class="rate"><span>Ponad 10 300 kupujących ma już konto Simply.IN</span></div>
   </div>
 </div>
 <div class="mh-film"><video id="b-video" autoplay muted loop playsinline preload="auto" poster="assets/v2/kup-teraz-poster.jpg"><source src="assets/v2/kup-teraz-petla.webm" type="video/webm"><source src="assets/v2/kup-teraz-petla.mp4" type="video/mp4"></video></div>
@@ -1750,36 +1752,36 @@ section.soft>.w,section.net>.w{padding:0 16px}
       <h3>WooCommerce</h3><p>Wtyczka do WordPressa z WooCommerce. Działa z checkoutem klasycznym i blokowym (WooCommerce Blocks), z Gutenbergiem i z HPOS.</p>
       <div class="compat"><small>Motywy i buildery</small><div><span>Astra</span><span>Elementor</span><span>Avada</span><span>Woodmart</span><span>Kadence</span></div></div>
       <div class="compat"><small>Moduły dostaw</small><div><span>Flexible Shipping</span><span>Apaczka</span><span>DHL</span><span>DPD</span><span>Furgonetka</span><span>InPost</span></div></div>
-      <div class="acts"><a class="btn b1 sm">Pobierz wtyczkę</a></div></div>
+      <div class="acts"><a class="btn b1 sm" href="https://assets.simply.in/files/plugins/woocommerce/simplyin-woo-7.4.36.zip">Pobierz wtyczkę</a></div></div>
     <div class="pcard"><div class="pch"><img src="assets/logos/pf-prestashop.svg" alt="PrestaShop" style="height:15px"><span class="ver">1.7, 8 i 9</span></div>
       <h3>PrestaShop</h3><p>Osobne moduły dla wersji 1.7 oraz dla 8 i 9. Działa z natywnym checkoutem, z motywem Hummingbird i z checkoutami jednostronicowymi.</p>
       <div class="compat"><small>Checkouty</small><div><span>Natywny</span><span>Hummingbird</span><span>The Checkout</span><span>Supercheckout</span></div></div>
       <div class="compat"><small>Moduły dostaw</small><div><span>InPost</span><span>DHL Assistant (SENSBIT)</span><span>DHL</span><span>DPD Poland</span><span>Apaczka: Orlen, UPS i inni</span></div></div>
-      <div class="acts"><a class="btn b1 sm">Pobierz dla 1.7</a><a class="btn b2 sm">Pobierz dla 8 i 9</a></div></div>
+      <div class="acts"><a class="btn b1 sm" href="https://assets.simply.in/files/plugins/prestashop/simplyin-presta-prod-4.0.105.zip">Pobierz dla 1.7</a><a class="btn b2 sm" href="https://assets.simply.in/files/plugins/prestashop8/simplyin-presta8-prod-8.2.46.zip">Pobierz dla 8 i 9</a></div></div>
     <div class="pcard"><div class="pch"><img src="assets/logos/pf-magento.svg" alt="Magento" style="height:34px"><span class="ver">Magento 2.4 · Luma i Hyvä</span></div>
       <h3>Magento</h3><p>Moduł dla Magento 2.4 z motywem Luma, osobny moduł dla Hyvä i GraphQL dla sklepów headless.</p>
       <div class="compat"><small>Moduły dostaw</small><div><span>InPost (Smartmage)</span><span>DPD Poland</span><span>Orlen Paczka</span></div></div>
-      <div class="acts"><a class="btn b1 sm">Pobierz moduł</a></div></div>
+      <div class="acts"><a class="btn b1 sm" href="https://assets.simply.in/files/plugins/magento/simplyin-magento-prod-1.9.25.zip">Pobierz moduł</a></div></div>
     <div class="pcard api"><div class="pch"><i class="apii">&lt;/&gt;</i><span class="ver">REST API</span></div>
       <h3>Własna platforma</h3><p>Podłączasz Simply.IN samodzielnie przez API, z pełną dokumentacją techniczną. Wolisz, żebyśmy pomogli? Napisz przez formularz integracji, a ustalimy szczegóły.</p>
-      <div class="acts"><a class="btn b1 sm" href="https://docs.simply.in" target="_blank" rel="noopener">docs.simply.in</a><a class="btn b2 sm">Formularz integracji</a></div></div>
+      <div class="acts"><a class="btn b1 sm" href="https://docs.simply.in" target="_blank" rel="noopener">docs.simply.in</a><a class="btn b2 sm" href="https://simply.in/integracje/#formularz-integracji" target="_blank" rel="noopener">Formularz integracji</a></div></div>
   </div>
   <div class="soonrow">
-    <div class="sooncard"><img src="assets/logos/pf-shopify.svg" alt="Shopify" style="height:28px"><span class="badge soon">Wkrótce</span><a class="btn b2 sm">Powiadom mnie</a></div>
-    <div class="sooncard"><img src="assets/logos/pf-shoper-t.png" alt="Shoper" style="height:24px"><span class="badge soon">Wkrótce</span><a class="btn b2 sm">Powiadom mnie</a></div>
-    <div class="sooncard"><img src="assets/logos/pf-idosell.svg" alt="IdoSell" style="height:24px"><span class="badge plan">W planach</span><a class="btn b2 sm">Powiadom mnie</a></div>
+    <div class="sooncard"><img src="assets/logos/pf-shopify.svg" alt="Shopify" style="height:28px"><span class="badge soon">Wkrótce</span><a class="btn b2 sm" href="https://simply.in/integracje/#formularz-integracji" target="_blank" rel="noopener">Powiadom mnie</a></div>
+    <div class="sooncard"><img src="assets/logos/pf-shoper-t.png" alt="Shoper" style="height:24px"><span class="badge soon">Wkrótce</span><a class="btn b2 sm" href="https://simply.in/integracje/#formularz-integracji" target="_blank" rel="noopener">Powiadom mnie</a></div>
+    <div class="sooncard"><img src="assets/logos/pf-idosell.svg" alt="IdoSell" style="height:24px"><span class="badge plan">W planach</span><a class="btn b2 sm" href="https://simply.in/integracje/#formularz-integracji" target="_blank" rel="noopener">Powiadom mnie</a></div>
   </div>
 </div></section>
 
 <!-- I3. OPERATORZY -->
 <section class="soft" id="i-psp"><div class="w">
   <div class="eyebrow">Operatorzy płatności</div>
-  <h2>15 operatorów. Zostajesz przy swoim.</h2>
+  <h2>11 operatorów. Zostajesz przy swoim.</h2>
   <p class="lead">Simply.IN działa z operatorem, z którym masz umowę. Płatność idzie przez niego i na Twoich stawkach, a Simply.IN tylko podstawia metodę zapisaną przez klienta.</p>
   <div class="opg">
     <span><img src="assets/logos/psp-paynow.svg" alt="Paynow" style="max-height:30px"></span><span><img src="assets/logos/psp-p24.png" alt="Przelewy24" style="max-height:30px"></span><span><img src="assets/logos/psp-tpay.png" alt="Tpay" style="max-height:26px"></span><span><img src="assets/logos/psp-payu.svg" alt="PayU" style="max-height:26px"></span><span><img src="assets/logos/psp-ingpay.svg" alt="ING Pay" style="max-height:30px"></span>
     <span><img src="assets/logos/psp-autopay.svg" alt="Autopay" style="max-height:24px"></span><span><img src="assets/logos/pay-elavon.svg" alt="Elavon" style="max-height:28px"></span><span><img src="assets/logos/psp-paytel.svg" alt="PayTel" style="max-height:24px"></span><span><img src="assets/logos/psp-adyen.svg" alt="Adyen" style="max-height:60px;height:60px"></span><span><img src="assets/logos/psp-zen.png" alt="ZEN" style="max-height:21px"></span>
-    <span><img src="assets/logos/psp-montonio.svg" alt="Montonio" style="max-height:22px"></span><span>PaymentsOS</span><span><img src="assets/logos/psp-paymenterio.svg" alt="Paymenterio" style="max-height:24px"></span><span><img src="assets/logos/psp-coinbase.svg" alt="Coinbase" style="max-height:22px"></span><span><img src="assets/logos/psp-coingate.svg" alt="CoinGate" style="max-height:24px"></span>
+    <span>PaymentsOS</span>
   </div>
   <div class="methods">
     <span>Metody płatności, które klient zapisuje w Simply.IN</span>
@@ -1864,7 +1866,7 @@ section.soft>.w,section.net>.w{padding:0 16px}
     <h1>Płacisz za transakcję,<br><span class="gt">nie procent od obrotu.</span></h1>
     <p class="hsub">Kupujący nie płaci nic. Ty płacisz za transakcję powracającego klienta, a za każde nowe konto Simply.IN założone w Twoim sklepie to my płacimy Tobie.</p>
     <div class="ctas"><a class="btn b1" href="https://merchant.simply.in/register/" target="_blank" rel="noopener">Załóż konto sprzedawcy →</a><a class="btn b2" data-scroll="p-calc">Policz, ile zapłacisz</a></div>
-    <ul class="hchips"><li>Na start bez prowizji Simply.IN</li><li>Za nowych klientów płacimy Tobie</li></ul>
+    <ul class="hchips"><li>Na start bez prowizji Simply.IN</li><li>Za nowe konta płacimy Tobie</li></ul>
   </div>
   <div class="pflow">
     <div class="pf"><i><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></i><div><small>Kupujący</small><b>0 zł</b><span>zawsze za darmo</span></div></div>
