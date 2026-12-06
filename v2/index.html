@@ -1417,6 +1417,18 @@ section.soft>.w,section.net>.w{padding:0 16px}
 .ctc-card .ctc-f textarea{min-height:92px;padding:10px 12px}
 @media(max-width:900px){#s-faq .faqg>.qa,#s-faq .faqg>.ctc-card{grid-column:auto;grid-row:auto}}
 /* CONTACT-FAQ:end */
+/* FILM-SKLEPY: film dla sklepów 1:46 obok bloku 13 sekund, włączany kliknięciem */
+.vfilm{grid-template-columns:1fr 1.6fr}
+.vfilm .v13-film{position:relative;order:2}
+.vfilm:not(.gra) .v13-film{cursor:pointer}
+.vf-big{position:absolute;left:50%;top:50%;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;border:0;background:var(--blue);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 30px rgba(16,24,40,.28);transition:transform .15s}
+.vf-big:hover{transform:scale(1.06)}
+.vf-big svg{width:28px;height:28px;margin-left:5px;fill:#fff}
+.vfilm.gra .vf-big{display:none}
+.vf-play{border:0;font-family:"Inter Tight","Inter",system-ui,sans-serif;line-height:inherit}
+.vf-play svg{width:14px;height:14px;fill:currentColor}
+@media(max-width:800px){.vfilm{grid-template-columns:1fr}.vfilm .v13-film{order:0}}
+@media(max-width:600px){.vf-big{width:64px;height:64px;margin:-32px 0 0 -32px}.vf-big svg{width:22px;height:22px}}
 </style>
 </head>
 <body data-view="shop">
@@ -1555,6 +1567,12 @@ section.soft>.w,section.net>.w{padding:0 16px}
     <div class="v13-film"><video autoplay muted loop playsinline preload="auto" poster="assets/v2/kup-teraz-poster.jpg"><source src="assets/v2/kup-teraz-petla.webm" type="video/webm"><source src="assets/v2/kup-teraz-petla.mp4" type="video/mp4"></video></div>
     <div class="v13-t"><b>13 sekund</b><p>Tyle wystarczy klientowi z kontem Simply.IN, żeby przejść od koszyka do opłaconego zamówienia. Typowy checkout trwa ok. 90 sekund.</p><a class="btn b1" href="assets/v2/kup-teraz-lektor.mp4" target="_blank" rel="noopener">Obejrzyj z dźwiękiem</a><small class="v13-n">Na filmie: zakup przyciskiem „Kup teraz” prosto z karty produktu.</small></div>
   </div>
+  <!-- FILM-SKLEPY:start -->
+  <div class="v13 vfilm" id="s-film">
+    <div class="v13-film"><video preload="none" poster="assets/v2/film-dla-sklepow-poster.jpg" aria-label="Film dla sklepów: jak działa Simply.IN"><source src="assets/v2/film-dla-sklepow.mp4" type="video/mp4"></video><button type="button" class="vf-big" aria-label="Odtwórz film dla sklepów"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></button></div>
+    <div class="v13-t"><b>2 minuty</b><p>Tyle zajmie Ci film o tym, jak klient kupuje z Simply.IN i co zostaje u Ciebie bez zmian: operator płatności, kurierzy i dane klientów.</p><button type="button" class="btn b1 vf-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>Odtwórz film</button><small class="v13-n">Z lektorką, więc włącz dźwięk.</small></div>
+  </div>
+<!-- FILM-SKLEPY:end -->
   <div class="p2h">Zmierzone u nas</div>
   <div class="proof p2">
     <div class="pr"><b class="gt">97%</b><span>kupujących z kontem Simply.IN dochodzi do opłaconego zamówienia.</span>
@@ -2267,6 +2285,7 @@ section.soft>.w,section.net>.w{padding:0 16px}
 </script>
 <!-- MOBILE-03.12:js:start --><script>/* grafiki w sekcji „haczyk” skalowane do szerokości karty na telefonie */
 (function(){if(!('ResizeObserver' in window))return;var ro=new ResizeObserver(function(es){es.forEach(function(e){var c=e.target,v=c.querySelector('.hk-v');if(!v)return;var w=c.clientWidth;v.style.zoom=(w&&w<600)?(w/600).toFixed(3):'';});});document.querySelectorAll('.hk-c').forEach(function(c){ro.observe(c);});})();</script><!-- MOBILE-03.12:js:end -->
+<!-- FILM-SKLEPY:js --><script>(function(){var c=document.getElementById("s-film");if(!c)return;var v=c.querySelector("video");function g(){if(!v.paused)return;var r=v.play();if(r&&r.catch)r.catch(function(){});}c.querySelectorAll(".vf-big,.vf-play").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();g()})});v.addEventListener("click",function(){if(!v.controls)g()});v.addEventListener("play",function(){c.classList.add("gra");v.controls=true});v.addEventListener("ended",function(){c.classList.remove("gra")});})();</script>
 <!-- LOGIN-DD:js --><script>(function(){var d=document.querySelector('.lgdd');if(!d)return;var b=d.querySelector('.lgn');b.addEventListener('click',function(e){e.stopPropagation();var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)});document.addEventListener('click',function(e){if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false')}});document.addEventListener('keydown',function(e){if(e.key==='Escape'){d.classList.remove('open');b.setAttribute('aria-expanded','false')}})})();</script>
 </body>
 </html>
