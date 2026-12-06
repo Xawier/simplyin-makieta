@@ -478,8 +478,8 @@ a{color:inherit;text-decoration:none}
 .nl a:hover{color:var(--blue)}
 .nl a.on{font-weight:700}
 .nl a.on:after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;border-radius:2px;background:var(--g)}
-.navr a.lgn{font-weight:600;color:var(--navy)}
-.navr a.lgn:hover{color:var(--blue)}
+.navr .lgn{font-weight:600;color:var(--navy)}
+.navr .lgn:hover{color:var(--blue)}
 .btn.sm{padding:10px 16px;font-size:14px}
 .btn.inv{background:#fff;color:var(--navy)}
 .btn.inv2{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
@@ -658,8 +658,8 @@ section.soft,section.net{border-radius:56px;margin-left:24px;margin-right:24px}
 .ft a:hover{color:var(--blue)}
 .copy{font-size:13px;color:var(--mute);padding:0 0 48px}
 /* nagłówek nad gradientem: prawa strona biała, po przewinięciu wraca do granatu */
-.top:not(.sc) .navr a.lgn{color:#fff}
-.top:not(.sc) .navr a.lgn:hover{color:#fff;opacity:.8}
+.top:not(.sc) .navr .lgn{color:#fff}
+.top:not(.sc) .navr .lgn:hover{color:#fff;opacity:.8}
 .top:not(.sc) .navr .btn.b1{background:#fff;color:var(--navy);box-shadow:0 4px 14px rgba(16,24,40,.18)}
 .top:not(.sc) .navr .btn.b1:hover{background:#f1f4f6}
 /* kafel Kup teraz: zrzut nie rozciaga sie ponad swoja wysokosc, na telefonie jedna kolumna */
@@ -981,6 +981,20 @@ section.soft>.w,section.net>.w{padding:0 16px}
 }
 @media(max-width:380px){.stage{zoom:.66}}
 /* MOBILE-03.12:end */
+/* LOGIN-DD:start menu „Zaloguj się” jak na simply.in */
+.lgdd{position:relative}
+.lgdd .lgn{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:6px 0;font:inherit;font-weight:600;cursor:pointer}
+.lgdd .lgn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.lgdd:hover .lgn svg,.lgdd.open .lgn svg{transform:rotate(180deg)}
+.lgm{position:absolute;right:-10px;top:calc(100% + 10px);min-width:232px;padding:6px;background:#fff;border:1px solid #e4e7ec;border-radius:14px;box-shadow:0 14px 36px rgba(16,24,40,.14);display:none;z-index:60}
+.lgm::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.lgdd:hover .lgm,.lgdd.open .lgm{display:block}
+.lgm a{display:block;padding:10px 12px;border-radius:10px;color:var(--navy);text-decoration:none}
+.lgm a:hover{background:#f2f4f7}
+.lgm a b{display:block;font-size:14.5px;font-weight:600;color:var(--navy)}
+.lgm a span{display:block;margin-top:2px;font-size:13px;font-weight:450;color:#667085}
+@media(max-width:600px){.navr .lgdd .lgn{display:inline-flex}.lgm{right:-6px}}
+/* LOGIN-DD:end */
 </style>
 </head>
 <body data-view="shop">
@@ -990,7 +1004,7 @@ section.soft>.w,section.net>.w{padding:0 16px}
     <button role="tab" data-go="shop" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7"/><path d="M10 20v-4h4v4"/></svg>Dla biznesu</button>
     <button role="tab" data-go="buyer" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 14H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Dla kupujących</button>
   </div>
-  <div class="navr"><a class="lgn not-buyer" href="https://merchant.simply.in" target="_blank" rel="noopener">Zaloguj się</a><a class="btn b1 not-buyer" href="https://merchant.simply.in/register/" target="_blank" rel="noopener">Załóż konto sprzedawcy</a><a class="btn b1 only-buyer" data-scroll="b-final">Pobierz aplikację</a></div>
+  <div class="navr"><div class="lgdd"><button type="button" class="lgn" aria-haspopup="true" aria-expanded="false">Zaloguj się<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="lgm" role="menu"><a role="menuitem" href="https://my.simply.in/" target="_blank" rel="noopener"><b>Kupujący</b><span>Twoje dane i zamówienia</span></a><a role="menuitem" href="https://merchant.simply.in/" target="_blank" rel="noopener"><b>Biznes</b><span>Panel sprzedawcy</span></a></div></div><a class="btn b1 not-buyer" href="https://merchant.simply.in/register/" target="_blank" rel="noopener">Załóż konto sprzedawcy</a><a class="btn b1 only-buyer" data-scroll="b-final">Pobierz aplikację</a></div>
 </div></header>
 
 <main class="view" id="v-shop">
@@ -1742,7 +1756,7 @@ section.soft>.w,section.net>.w{padding:0 16px}
 <div class="w"><footer class="ft">
   <div class="ftl"><img src="assets/logos/simply-logo.svg" alt="Simply.IN"><p>Zakupy jednym kliknięciem wewnątrz Twojego checkoutu. Dodatek, nie bramka: bez uzależnienia od dostawcy i bez przebudowy sklepu.</p></div>
   <div><small>Produkt</small><a data-go="shop">Dla biznesu</a><a data-go="buyer">Dla kupujących</a><a data-go="int">Integracje</a><a data-go="price">Cennik</a><a href="https://docs.simply.in" target="_blank" rel="noopener">Dokumentacja API</a></div>
-  <div><small>Konto</small><a href="https://merchant.simply.in" target="_blank" rel="noopener">Panel sprzedawcy</a><a href="https://merchant.simply.in/register/" target="_blank" rel="noopener">Załóż konto sprzedawcy</a><a href="https://apps.apple.com/pl/app/simply-in/id6476778468" target="_blank" rel="noopener">Aplikacja na iOS</a><a href="https://play.google.com/store/apps/details?id=simplyin.app" target="_blank" rel="noopener">Aplikacja na Androida</a></div>
+  <div><small>Konto</small><a href="https://merchant.simply.in" target="_blank" rel="noopener">Panel sprzedawcy</a><a href="https://my.simply.in/" target="_blank" rel="noopener">Konto kupującego</a><a href="https://merchant.simply.in/register/" target="_blank" rel="noopener">Załóż konto sprzedawcy</a><a href="https://apps.apple.com/pl/app/simply-in/id6476778468" target="_blank" rel="noopener">Aplikacja na iOS</a><a href="https://play.google.com/store/apps/details?id=simplyin.app" target="_blank" rel="noopener">Aplikacja na Androida</a></div>
   <div><small>Prawo</small><a href="https://simply.in/terms-b2c/" target="_blank" rel="noopener">Regulamin B2C</a><a href="https://simply.in/terms-b2b/" target="_blank" rel="noopener">Regulamin B2B</a><a href="https://simply.in/privacy-policy/" target="_blank" rel="noopener">Polityka prywatności</a><a href="mailto:DSAcontact@simply.in">Kontakt DSA</a></div>
 </footer><p class="copy">© 2026 Simply.IN</p></div>
 
@@ -1817,5 +1831,6 @@ section.soft>.w,section.net>.w{padding:0 16px}
 </script>
 <!-- MOBILE-03.12:js:start --><script>/* grafiki w sekcji „haczyk” skalowane do szerokości karty na telefonie */
 (function(){if(!('ResizeObserver' in window))return;var ro=new ResizeObserver(function(es){es.forEach(function(e){var c=e.target,v=c.querySelector('.hk-v');if(!v)return;var w=c.clientWidth;v.style.zoom=(w&&w<600)?(w/600).toFixed(3):'';});});document.querySelectorAll('.hk-c').forEach(function(c){ro.observe(c);});})();</script><!-- MOBILE-03.12:js:end -->
+<!-- LOGIN-DD:js --><script>(function(){var d=document.querySelector('.lgdd');if(!d)return;var b=d.querySelector('.lgn');b.addEventListener('click',function(e){e.stopPropagation();var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)});document.addEventListener('click',function(e){if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false')}});document.addEventListener('keydown',function(e){if(e.key==='Escape'){d.classList.remove('open');b.setAttribute('aria-expanded','false')}})})();</script>
 </body>
 </html>
