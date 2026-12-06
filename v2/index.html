@@ -1405,6 +1405,18 @@ section.soft>.w,section.net>.w{padding:0 16px}
 @media(max-width:900px){.ctc{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media(max-width:600px){.ctc-f{padding:20px}.ctc-f .btn{justify-self:stretch;justify-content:center}}
 /* CONTACT:end */
+/* CONTACT-FAQ:start formularz w lewej kolumnie „Pytania sklepów” */
+#s-faq .faqg{grid-template-rows:auto 1fr;row-gap:32px}
+#s-faq .faqg>.qa{grid-column:2;grid-row:1/span 2}
+#s-faq .faqg>.ctc-card{grid-column:1;grid-row:2;align-self:start}
+.ctc-card{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--soft)}
+.ctc-card>b{display:block;font-size:17px;color:var(--navy);letter-spacing:-.01em}
+.ctc-card>p{font-size:14.5px;color:var(--mute);margin-top:6px}
+.ctc-card .ctc-f{margin-top:18px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;gap:12px}
+.ctc-card .ctc-f input[type=text]{padding:10px 12px}
+.ctc-card .ctc-f textarea{min-height:92px;padding:10px 12px}
+@media(max-width:900px){#s-faq .faqg>.qa,#s-faq .faqg>.ctc-card{grid-column:auto;grid-row:auto}}
+/* CONTACT-FAQ:end */
 </style>
 </head>
 <body data-view="shop">
@@ -1705,24 +1717,21 @@ section.soft>.w,section.net>.w{padding:0 16px}
     <div><b>Ile za to zapłacę?</b><p>0,49-0,99 zł za zakup jednym kliknięciem powracającego klienta, a przy koszyku poniżej 150 zł stawka jest niższa. Bez abonamentu, opłaty wdrożeniowej i procentu od obrotu. Na start bez prowizji Simply.IN.</p></div>
     <div><b>Czy to bezpieczne dla moich klientów?</b><p>Tak. Podlegamy audytowi bezpieczeństwa płatności PCI DSS, a dane klientów przetwarzamy zgodnie z RODO.</p></div>
   </div>
+
+  <div class="ctc-card" id="s-contact">
+    <b>Nie ma tu Twojego pytania?</b>
+    <p>Napisz do nas, a odpowiemy i umówimy 15 minut rozmowy, kiedy Ci wygodnie.</p>
+    <form class="ctc-f" action="https://simply.in/#kontakt" method="get" target="_blank">
+      <label>Imię i nazwisko<input type="text" autocomplete="name"></label>
+      <label>E-mail lub nr telefonu<input type="text" autocomplete="email"></label>
+      <label>Wiadomość<textarea rows="3" placeholder="Na jakiej platformie działa Twój sklep i o co chcesz zapytać?"></textarea></label>
+      <label class="ctc-c"><input type="checkbox"><span>Akceptuję <a href="https://simply.in/privacy-policy/" target="_blank" rel="noopener">politykę prywatności</a></span></label>
+      <button class="btn b1" type="submit">Wyślij wiadomość →</button>
+    </form>
+  </div>
 </div>
 </section>
 
-<!-- KONTAKT -->
-<section class="soft" id="s-contact"><div class="w ctc">
-  <div>
-    <div class="eyebrow">Kontakt</div>
-    <h2>Skontaktuj się z nami.</h2>
-    <p class="lead">Masz pytania przed instalacją? Napisz do nas, a odpowiemy i umówimy 15 minut rozmowy, kiedy Ci wygodnie.</p>
-  </div>
-  <form class="ctc-f" action="https://simply.in/#kontakt" method="get" target="_blank">
-    <label>Imię i nazwisko<input type="text" autocomplete="name"></label>
-    <label>E-mail lub nr telefonu<input type="text" autocomplete="email"></label>
-    <label>Wiadomość<textarea rows="4" placeholder="Na jakiej platformie działa Twój sklep i o co chcesz zapytać?"></textarea></label>
-    <label class="ctc-c"><input type="checkbox"><span>Akceptuję <a href="https://simply.in/privacy-policy/" target="_blank" rel="noopener">politykę prywatności</a></span></label>
-    <button class="btn b1" type="submit">Wyślij wiadomość →</button>
-  </form>
-</div></section>
 
 
 <div class="w" id="s-final">

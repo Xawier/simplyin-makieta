@@ -1010,6 +1010,14 @@ section.soft>.w,section.net>.w{padding:0 16px}
 @media(max-width:900px){.ctc{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media(max-width:600px){.ctc-f{padding:20px}.ctc-f .btn{justify-self:stretch;justify-content:center}}
 /* CONTACT:end */
+/* CONTACT-V1:start niższy formularz, tekst na środku wysokości */
+#s-contact .ctc{align-items:center}
+.ctc-f .ctc-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.ctc-f .ctc-end{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.ctc-f .ctc-end .btn{margin-top:0}
+.ctc-f textarea{min-height:104px}
+@media(max-width:600px){.ctc-f .ctc-row{grid-template-columns:minmax(0,1fr)}.ctc-f .ctc-end .btn{flex:1 1 100%}}
+/* CONTACT-V1:end */
 </style>
 </head>
 <body data-view="shop">
@@ -1346,11 +1354,9 @@ section.soft>.w,section.net>.w{padding:0 16px}
     <p class="lead">Masz pytania przed instalacją? Napisz do nas, a odpowiemy i umówimy 15 minut rozmowy, kiedy Ci wygodnie.</p>
   </div>
   <form class="ctc-f" action="https://simply.in/#kontakt" method="get" target="_blank">
-    <label>Imię i nazwisko<input type="text" autocomplete="name"></label>
-    <label>E-mail lub nr telefonu<input type="text" autocomplete="email"></label>
-    <label>Wiadomość<textarea rows="4" placeholder="Na jakiej platformie działa Twój sklep i o co chcesz zapytać?"></textarea></label>
-    <label class="ctc-c"><input type="checkbox"><span>Akceptuję <a href="https://simply.in/privacy-policy/" target="_blank" rel="noopener">politykę prywatności</a></span></label>
-    <button class="btn b1" type="submit">Wyślij wiadomość →</button>
+    <div class="ctc-row"><label>Imię i nazwisko<input type="text" autocomplete="name"></label><label>E-mail lub nr telefonu<input type="text" autocomplete="email"></label></div>
+    <label>Wiadomość<textarea rows="3" placeholder="Na jakiej platformie działa Twój sklep i o co chcesz zapytać?"></textarea></label>
+    <div class="ctc-end"><label class="ctc-c"><input type="checkbox"><span>Akceptuję <a href="https://simply.in/privacy-policy/" target="_blank" rel="noopener">politykę prywatności</a></span></label><button class="btn b1" type="submit">Wyślij wiadomość →</button></div>
   </form>
 </div></section>
 
