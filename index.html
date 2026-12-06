@@ -995,6 +995,21 @@ section.soft>.w,section.net>.w{padding:0 16px}
 .lgm a span{display:block;margin-top:2px;font-size:13px;font-weight:450;color:#667085}
 @media(max-width:600px){.navr .lgdd .lgn{display:inline-flex}.lgm{right:-6px}}
 /* LOGIN-DD:end */
+/* CONTACT:start sekcja „Skontaktuj się z nami” (pola jak formularz na simply.in) */
+.ctc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:64px;align-items:start}
+.ctc-f{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:16px;box-shadow:0 10px 30px rgba(16,24,40,.06)}
+.ctc-f label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--navy)}
+.ctc-f input[type=text],.ctc-f textarea{display:block;width:100%;font:inherit;font-size:15px;font-weight:450;color:var(--ink);background:#fff;border:1px solid #d0d5dd;border-radius:12px;padding:12px 14px;outline:none;transition:border-color .15s,box-shadow .15s}
+.ctc-f textarea{resize:vertical;min-height:124px}
+.ctc-f input[type=text]:focus,.ctc-f textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(45,64,246,.15)}
+.ctc-f textarea::placeholder{color:#98a2b3}
+.ctc-f .ctc-c{display:flex;align-items:flex-start;gap:10px;font-weight:450;color:var(--mute)}
+.ctc-f .ctc-c input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--blue);flex:none}
+.ctc-f .ctc-c a{color:var(--navy);text-decoration:underline;text-underline-offset:2px}
+.ctc-f .btn{justify-self:start;border:0;font-family:inherit;margin-top:4px}
+@media(max-width:900px){.ctc{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:600px){.ctc-f{padding:20px}.ctc-f .btn{justify-self:stretch;justify-content:center}}
+/* CONTACT:end */
 </style>
 </head>
 <body data-view="shop">
@@ -1323,10 +1338,26 @@ section.soft>.w,section.net>.w{padding:0 16px}
   </div>
 </div></section>
 
+<!-- KONTAKT -->
+<section class="soft" id="s-contact"><div class="w ctc">
+  <div>
+    <div class="eyebrow">Kontakt</div>
+    <h2>Skontaktuj się z nami.</h2>
+    <p class="lead">Masz pytania przed instalacją? Napisz do nas, a odpowiemy i umówimy 15 minut rozmowy, kiedy Ci wygodnie.</p>
+  </div>
+  <form class="ctc-f" action="https://simply.in/#kontakt" method="get" target="_blank">
+    <label>Imię i nazwisko<input type="text" autocomplete="name"></label>
+    <label>E-mail lub nr telefonu<input type="text" autocomplete="email"></label>
+    <label>Wiadomość<textarea rows="4" placeholder="Na jakiej platformie działa Twój sklep i o co chcesz zapytać?"></textarea></label>
+    <label class="ctc-c"><input type="checkbox"><span>Akceptuję <a href="https://simply.in/privacy-policy/" target="_blank" rel="noopener">politykę prywatności</a></span></label>
+    <button class="btn b1" type="submit">Wyślij wiadomość →</button>
+  </form>
+</div></section>
+
 <div class="w" id="s-final">
   <div class="final"><h2>Dołóż jedno kliknięcie do checkoutu, który już masz.</h2>
     <p>Na start bez prowizji Simply.IN. Włącz i zmierz konwersję przed i po.</p>
-    <div class="ctas" style="margin-top:28px"><a class="btn b1" href="https://merchant.simply.in/register/" target="_blank" rel="noopener">Załóż konto sprzedawcy →</a><a class="btn b2">Umów 15 minut z zespołem</a></div>
+    <div class="ctas" style="margin-top:28px"><a class="btn b1" href="https://merchant.simply.in/register/" target="_blank" rel="noopener">Załóż konto sprzedawcy →</a><a class="btn b2" href="#s-contact" data-scroll="s-contact">Umów 15 minut z zespołem</a></div>
   </div>
   <a class="xlink" data-go="buyer"><div><small>Kupujesz w internecie?</small><b>Zobacz, co Simply.IN daje kupującym.</b></div><span class="btn b2">Simply.IN dla kupujących →</span></a>
 </div>
