@@ -1417,22 +1417,19 @@ section.soft>.w,section.net>.w{padding:0 16px}
 .ctc-card .ctc-f textarea{min-height:92px;padding:10px 12px}
 @media(max-width:900px){#s-faq .faqg>.qa,#s-faq .faqg>.ctc-card{grid-column:auto;grid-row:auto}}
 /* CONTACT-FAQ:end */
-/* FILM-SKLEPY: film dla sklepów 1:46 jako osobna sekcja pod logotypami sklepów, włączany kliknięciem */
-#s-film{padding-top:0;scroll-margin-top:72px}
-#s-film .eyebrow,#s-film h2,#s-film .lead{text-align:center;margin-left:auto;margin-right:auto}
-#s-film h2{max-width:900px}
-#s-film .lead{max-width:640px}
-.vfs{position:relative;max-width:1080px;margin:48px auto 0;aspect-ratio:16/9;border-radius:28px;overflow:hidden;background:#f4f6f9;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(16,24,40,.25)}
-.vfs video{display:block;width:100%;height:100%;object-fit:cover}
-#s-film:not(.gra) .vfs{cursor:pointer}
-.vf-big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;padding:12px 26px 12px 12px;border-radius:999px;border:0;background:var(--blue);color:#fff;font-family:"Inter Tight","Inter",system-ui,sans-serif;font-size:17px;font-weight:600;white-space:nowrap;cursor:pointer;box-shadow:0 14px 36px rgba(16,24,40,.3);transition:transform .15s}
-.vf-big:hover{transform:translate(-50%,-50%) scale(1.04)}
-.vf-big i{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#fff}
-.vf-big svg{width:18px;height:18px;margin-left:3px;fill:var(--blue)}
-.vf-big small{font-size:15px;font-weight:500;opacity:.75}
-#s-film.gra .vf-big{display:none}
-@media(max-width:900px){#s-film{padding-bottom:72px}.vfs{margin-top:32px;border-radius:18px}}
-@media(max-width:600px){.vf-big{padding:0;gap:0;font-size:0;width:60px;height:60px;justify-content:center}.vf-big i{width:auto;height:auto;background:transparent}.vf-big svg{width:22px;height:22px;fill:#fff}.vf-big small{display:none}}
+/* FILM-SKLEPY: film dla sklepów 1:46 w hero, obrazek jest okładką, film gra w jego miejscu */
+#s-film{scroll-margin-top:96px}
+.mh-play{position:absolute;right:36px;top:36px;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 24px 10px 10px;border-radius:999px;border:0;background:var(--blue);color:#fff;font-family:"Inter Tight","Inter",system-ui,sans-serif;font-size:16px;font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer;box-shadow:0 14px 36px rgba(16,24,40,.3);transition:transform .15s}
+.mh-play:hover{transform:scale(1.04)}
+.mh-play i{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#fff}
+.mh-play svg{width:16px;height:16px;margin-left:3px;fill:var(--blue)}
+.mh-play small{font-size:14px;font-weight:500;opacity:.75}
+.mh-play-m{display:none}
+.mh-film-v{display:none}
+.mh-stage.gra>*:not(.mh-film-v){display:none!important}
+.mh-stage.gra .mh-film-v{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100%,1174px);height:auto;aspect-ratio:16/9;background:#f1f4f6}
+@media(max-width:800px){.mh-play-in{display:none}.mh-play-m{position:relative;right:auto;top:auto;display:flex;margin:18px auto 0;width:max-content}.mh-play-m:hover{transform:none}
+.mh-stage.gra{height:auto!important;padding:0!important;display:block!important}.mh-stage.gra .mh-film-v{position:static;transform:none;width:100%}.mh-gra .mh-play-m{display:none}}
 /* V13-DZWIEK: klip „Kup teraz” z dźwiękiem odtwarzany w bloku 13 sekund zamiast w nowej karcie */
 .v13-snd{border:0;font-family:"Inter Tight","Inter",system-ui,sans-serif;line-height:inherit}
 .v13-snd svg{width:14px;height:14px;fill:currentColor}
@@ -1468,12 +1465,15 @@ section.soft>.w,section.net>.w{padding:0 16px}
     <div class="mh-plat"><small>Wtyczka do</small><img src="assets/logos/pf-woo.svg" alt="WooCommerce"><img src="assets/logos/pf-prestashop.svg" alt="PrestaShop" style="height:12px"><img src="assets/logos/pf-magento.svg" alt="Magento" style="height:22px"><span>+ API</span><em>Wdrożenie do 10 minut</em></div>
   </div>
 </div>
-<div class="mh-stage">
+<div class="mh-stage" id="s-film">
+  <button type="button" class="mh-play mh-play-in" aria-label="Obejrzyj film dla sklepów, 1:46, z dźwiękiem"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></i>Obejrzyj film <small>1:46, z dźwiękiem</small></button>
+  <video class="mh-film-v" preload="none" poster="assets/v2/film-dla-sklepow-poster.jpg" aria-label="Film dla sklepów: jak działa Simply.IN"><source src="assets/v2/film-dla-sklepow.mp4" type="video/mp4"></video>
   <div class="phone mh-ph"><div class="scr"><img src="assets/site/sklep-pdp.png" alt="Karta produktu z przyciskiem Kup teraz z Simply.IN"></div></div>
   <div class="mh-c1"><img src="assets/logos/simply-sygnet.svg" alt=""><div><b>Kup teraz z Simply.IN</b><span>Prosto z karty produktu, bez koszyka</span></div></div>
   <div class="mh-c2"><span class="lbl">Potwierdza w aplikacji</span><div class="ntf"><img src="assets/logos/simply-sygnet.svg" alt=""><div><b>Simply.IN <span>teraz</span></b><p>Potwierdź zakup w Twoim Sklepie</p><small>249,90 zł · dotknij, aby potwierdzić</small></div></div></div>
   <div class="mh-c3"><span class="lbl">Dane i płatność z konta</span><div class="rcp"><div class="rcp-h"><i></i>Opłacone</div><dl><dt>Produkt</dt><dd>Kask szosowy Aero, M</dd><dt>Dostawa</dt><dd>Paczkomaszyna WAW53AP</dd><dt>Płatność</dt><dd>Mastercard •••• 0747</dd><dt>Razem</dt><dd><b>249,90 zł</b></dd></dl></div></div>
 </div>
+<button type="button" class="mh-play mh-play-m" aria-label="Obejrzyj film dla sklepów, 1:46, z dźwiękiem"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></i>Obejrzyj film <small>1:46, z dźwiękiem</small></button>
 </div>
 
 <div class="w" id="s-stores">
@@ -1489,15 +1489,6 @@ section.soft>.w,section.net>.w{padding:0 16px}
     <img src="assets/logos/store-venus-1.avif" alt="Venus">
   </div>
 </div>
-
-<!-- FILM-SKLEPY:start -->
-<section id="s-film"><div class="w">
-  <div class="eyebrow">Film dla sklepów</div>
-  <h2>2 minuty i wiesz, jak działa Simply.IN.</h2>
-  <p class="lead">Jak klient kupuje jednym kliknięciem i co zostaje u Ciebie bez zmian: operator płatności, kurierzy i dane klientów.</p>
-  <div class="vfs"><video preload="none" poster="assets/v2/film-dla-sklepow-poster.jpg" aria-label="Film dla sklepów: jak działa Simply.IN"><source src="assets/v2/film-dla-sklepow.mp4" type="video/mp4"></video><button type="button" class="vf-big" aria-label="Odtwórz film dla sklepów, 1:46, z dźwiękiem"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></i>Odtwórz film <small>1:46, z dźwiękiem</small></button></div>
-</div></section>
-<!-- FILM-SKLEPY:end -->
 
 <!-- hk:start -->
 <!-- 1a. BEZ HACZYKA: czego dotąd nie dało się mieć naraz -->
@@ -2302,7 +2293,7 @@ section.soft>.w,section.net>.w{padding:0 16px}
 </script>
 <!-- MOBILE-03.12:js:start --><script>/* grafiki w sekcji „haczyk” skalowane do szerokości karty na telefonie */
 (function(){if(!('ResizeObserver' in window))return;var ro=new ResizeObserver(function(es){es.forEach(function(e){var c=e.target,v=c.querySelector('.hk-v');if(!v)return;var w=c.clientWidth;v.style.zoom=(w&&w<600)?(w/600).toFixed(3):'';});});document.querySelectorAll('.hk-c').forEach(function(c){ro.observe(c);});})();</script><!-- MOBILE-03.12:js:end -->
-<!-- FILM-SKLEPY:js --><script>(function(){var c=document.getElementById("s-film");if(!c)return;var v=c.querySelector("video");function g(){if(!v.paused)return;var r=v.play();if(r&&r.catch)r.catch(function(){});}c.querySelector(".vf-big").addEventListener("click",function(e){e.stopPropagation();g()});v.addEventListener("click",function(){if(!v.controls)g()});v.addEventListener("play",function(){c.classList.add("gra");v.controls=true;var o=document.querySelector(".v13.snd video");if(o&&!o.paused)o.pause();});v.addEventListener("ended",function(){c.classList.remove("gra")});})();</script>
+<!-- FILM-SKLEPY:js --><script>(function(){var st=document.getElementById("s-film");if(!st)return;var v=st.querySelector(".mh-film-v"),h=document.getElementById("s-hero");function graj(e){if(e)e.stopPropagation();st.classList.add("gra");h.classList.add("mh-gra");v.controls=true;var o=document.querySelector(".v13.snd video");if(o&&!o.paused)o.pause();var r=v.play();if(r&&r.catch)r.catch(function(){});}function wroc(){st.classList.remove("gra");h.classList.remove("mh-gra");v.controls=false;}document.querySelectorAll(".mh-play").forEach(function(b){b.addEventListener("click",graj)});v.addEventListener("ended",wroc);v.addEventListener("webkitendfullscreen",function(){if(v.paused)wroc()});})();</script>
 <!-- V13-DZWIEK:js --><script>(function(){var bt=document.querySelector(".v13-snd");if(!bt)return;var k=bt.closest(".v13"),v=k.querySelector("video"),SND="assets/v2/kup-teraz-lektor.mp4";function graj(){if(k.classList.contains("snd"))return;var s=document.getElementById("s-film"),fv=s&&s.querySelector("video");if(fv&&!fv.paused)fv.pause();k.classList.add("snd");v.loop=false;v.muted=false;v.src=SND;v.controls=true;var r=v.play();if(r&&r.catch)r.catch(function(){});}function wroc(){k.classList.remove("snd");v.controls=false;v.removeAttribute("src");v.muted=true;v.loop=true;v.load();var r=v.play();if(r&&r.catch)r.catch(function(){});}bt.addEventListener("click",graj);k.querySelector(".v13-mute").addEventListener("click",function(e){e.stopPropagation();graj()});v.addEventListener("click",function(){if(!k.classList.contains("snd"))graj()});v.addEventListener("ended",function(){if(k.classList.contains("snd"))wroc()});})();</script>
 <!-- LOGIN-DD:js --><script>(function(){var d=document.querySelector('.lgdd');if(!d)return;var b=d.querySelector('.lgn');b.addEventListener('click',function(e){e.stopPropagation();var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)});document.addEventListener('click',function(e){if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false')}});document.addEventListener('keydown',function(e){if(e.key==='Escape'){d.classList.remove('open');b.setAttribute('aria-expanded','false')}})})();</script>
 </body>
