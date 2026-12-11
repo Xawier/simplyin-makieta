@@ -2133,7 +2133,7 @@ section.soft>.w,section.net>.w{padding:0 16px}
   <p class="lead">Po jednej stronie opłata za zakupy powracających klientów. Po drugiej zamówienia, które dziś przepadają przy przekierowaniu na stronę operatora, a z Simply.IN zostają opłacone.</p>
   <div class="calc">
     <div class="cin">
-      <div class="rg"><label>Zamówienia przez Simply.IN <output id="o-n"></output></label><input type="range" id="c-n" min="100" max="10000" step="100" value="1000"><small>wszystkie zakupy z Simply.IN w miesiącu</small></div>
+      <div class="rg"><label>Zamówienia z Simply.IN <output id="o-n"></output></label><input type="range" id="c-n" min="100" max="10000" step="100" value="1000"><small>zakupy klientów z kontem Simply.IN w miesiącu</small></div>
       <div class="rg"><label>Z tego klienci powracający <output id="o-r"></output></label><input type="range" id="c-r" min="0" max="100" step="5" value="20"><small>tylko za ich zakupy płacisz Simply.IN</small></div>
       <div class="rg"><label>Średnia wartość zamówienia <output id="o-v"></output></label><input type="range" id="c-v" min="50" max="1500" step="10" value="300"><small>poniżej 150 zł stawka to 0,49 zł, od 150 zł 0,99 zł</small></div>
       <div class="rg"><label>Twoja marża na zamówieniu <output id="o-m"></output></label><input type="range" id="c-m" min="5" max="60" step="5" value="20"><small>tyle zostaje Ci z każdego odzyskanego zamówienia</small></div>
@@ -2148,7 +2148,7 @@ section.soft>.w,section.net>.w{padding:0 16px}
       </div>
     </div>
   </div>
-  <p class="calc-src"><b>Skąd liczba odzyskanych zamówień.</b> W sklepie Surf Inc. przy płatności z przekierowaniem na stronę operatora przepadało 2,2% zamówień, a przy płatności przez Simply.IN 0,7%, czyli 3 razy mniej. Kalkulator przyjmuje tę różnicę: 15 zamówień na każdy 1 000. W Twoim sklepie wynik może być inny, dlatego obok pokazujemy też próg zwrotu. Dla 100 pierwszych sklepów opłata przez pierwsze pół roku wynosi 0 zł.</p>
+  <p class="calc-src"><b>Skąd liczba odzyskanych zamówień.</b> W sklepie Surf Inc. przy płatności przez Simply.IN przepadało 0,7% zamówień, a przy przekierowaniu na stronę operatora 2,2%, czyli 3 razy więcej. Przez Simply.IN płaci tam mniej więcej co drugi klient z kontem, więc kalkulator przyjmuje ostrożnie 1 odzyskane zamówienie na 130. W Twoim sklepie wynik może być inny, dlatego pokazujemy też, ile wystarczy, żeby opłata się zwróciła. Dla 100 pierwszych sklepów opłata przez pierwsze pół roku wynosi 0 zł.</p>
 </div></section>
 
 <!-- P3. BEZ OPŁAT I W CENIE -->
@@ -2225,21 +2225,21 @@ section.soft>.w,section.net>.w{padding:0 16px}
   // kalkulator w cenniku
   function g(id){return document.getElementById(id)}
   function zl(n,d){var s=n.toFixed(d||0).replace('.',',');var p=s.split(',');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return p.join(',')}
-  function odm(k){if(k===1)return'odzyskane zamówienie';var d=k%10,h=k%100;return(d>=2&&d<=4&&!(h>=12&&h<=14))?'odzyskane zamówienia':'odzyskanych zamówień'}
   function calc(){
     var n=+g('c-n').value,r=+g('c-r').value/100,v=+g('c-v').value,m=+g('c-m').value/100;
     g('o-n').textContent=zl(n); g('o-r').textContent=Math.round(r*100)+'%'; g('o-v').textContent=zl(v)+' zł'; g('o-m').textContent=Math.round(m*100)+'%';
     var rate=v<150?.49:.99, ret=n*r, fee=ret*rate;          // oplata tylko za zakupy powracajacych
-    var rec=n*.015, sales=rec*v, gain=sales*m, net=gain-fee;  // 15 na 1000: Surf, 2,2% wobec 0,7% utraconych platnosci
+    var REC=.00765;                                            // Surf: 0,7% wobec 2,2% utraconych platnosci (1,5 pp) x ok. 51% zamowien z kontem oplacanych przez Simply.IN = 1 na 130
+    var rec=n*REC, sales=rec*v, gain=sales*m, net=gain-fee;
     g('r-cost').textContent=zl(fee)+' zł';
     g('n-cost').textContent='Powracający klienci: '+zl(ret)+' × '+zl(rate,2)+' zł';
-    g('r-rec').textContent='ok. '+(rec<10?zl(rec,1):zl(rec))+' w miesiącu';
-    g('n-rec').textContent='To ok. '+zl(sales)+' zł sprzedaży i '+zl(gain)+' zł Twojej marży';
-    var per=v*m, need=per>0?fee/per:0, k=Math.max(1,Math.ceil(need));
+    g('r-rec').textContent='ok. '+(rec<3?zl(rec,1):zl(rec))+' w miesiącu';
+    g('n-rec').textContent='Czyli 1 na 130 zamówień. To ok. '+zl(sales)+' zł sprzedaży i '+zl(gain)+' zł Twojej marży';
+    var per=v*m, need=per>0?fee/per:0, x=fee>0?gain/fee:0;
     if(net>=1){g('l-net').textContent='Wychodzisz na plus';g('r-net').textContent='+'+zl(net)+' zł'}
     else if(net>-1){g('l-net').textContent='Wychodzisz na zero';g('r-net').textContent='0 zł'}
     else{g('l-net').textContent='Opłata jest wyższa o';g('r-net').textContent=zl(-net)+' zł'}
-    g('n-net').textContent=fee<1?'Nie płacisz nic, więc każde odzyskane zamówienie zostaje u Ciebie w całości.':'Próg zwrotu: '+zl(k)+' '+odm(k)+' w miesiącu, czyli 1 na '+zl(Math.floor(n/k))+'.';
+    g('n-net').textContent=fee<1?'Nie płacisz nic, więc każde odzyskane zamówienie zostaje u Ciebie w całości.':'Żeby wyjść na zero, '+(x>=1?'wystarczy':'trzeba')+' odzyskać 1 zamówienie na '+zl(Math.round(n/need))+'. Z pomiaru wychodzi 1 na 130'+(x>=1.05?', czyli '+zl(x,1)+' razy więcej, niż trzeba.':x>.95?'.':', czyli mniej, niż trzeba przy tych ustawieniach.');
     var mx=Math.max(fee,gain,1);
     g('b-fee').style.width=(fee/mx*100)+'%'; g('b-rec').style.width=(gain/mx*100)+'%';
     g('t-fee').textContent=zl(fee)+' zł'; g('t-rec').textContent=zl(gain)+' zł';
