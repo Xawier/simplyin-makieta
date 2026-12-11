@@ -558,6 +558,10 @@ a{color:inherit;text-decoration:none}
 .cbar div{display:grid;grid-template-columns:200px 1fr;gap:6px 14px;align-items:center;font-size:13.5px;color:#dfe5f5;margin-top:12px}
 .cbar i{display:block;height:12px;border-radius:6px;background:var(--g);min-width:8px;transition:width .3s}
 .cbar i.mk{background:#ff9d8f}
+.cbar i.fee{background:#8ea0d6}
+.calc-src{font-size:13.5px;line-height:1.55;color:var(--mute);margin-top:22px;max-width:980px}
+.calc-src b{color:var(--navy);font-weight:650}
+.co.last{border-bottom:0}
 .cbar em{grid-column:2;font-style:normal;font-size:13px;font-weight:650;color:#fff}
 .incl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
 .ibx{border:1px solid var(--line);border-radius:22px;padding:30px;background:#fff}
@@ -1729,7 +1733,7 @@ section.soft>.w,section.net>.w{padding:0 16px}
     <div class="pc hl"><span>Abonament i wdrożenie</span><b class="gt">0 zł</b><span>bez opłat stałych i bez procentu od obrotu</span></div>
   </div>
   <div class="offer"><span class="badge new">100 pierwszych sklepów</span><div><b>Pół roku bez opłat Simply.IN.</b><span class="t">Włącz i zmierz konwersję przed i po.</span></div><a class="btn b1" href="https://merchant.simply.in/register/" target="_blank" rel="noopener">Załóż konto sprzedawcy</a></div>
-  <a class="link" data-go="price">Pełny cennik i kalkulator →</a>
+  <a class="link" data-go="price">Policz, czy Simply.IN się zwraca →</a>
 </div></section>
 
 <!-- 8. PYTANIA SKLEPÓW -->
@@ -2111,7 +2115,7 @@ section.soft>.w,section.net>.w{padding:0 16px}
     <div class="pill"><b>0%</b>Bez abonamentu i bez procentu od obrotu</div>
     <h1>Płacisz za transakcję,<br><span class="gt">nie procent od obrotu.</span></h1>
     <p class="hsub">Kupujący nie płaci nic. Ty płacisz stałą kwotę za transakcję powracającego klienta, bez abonamentu i bez procentu od obrotu.</p>
-    <div class="ctas"><a class="btn b1" href="https://merchant.simply.in/register/" target="_blank" rel="noopener">Załóż konto sprzedawcy →</a><a class="btn b2" data-scroll="p-calc">Policz, ile zapłacisz</a></div>
+    <div class="ctas"><a class="btn b1" href="https://merchant.simply.in/register/" target="_blank" rel="noopener">Załóż konto sprzedawcy →</a><a class="btn b2" data-scroll="p-calc">Policz, czy się zwraca</a></div>
     <ul class="hchips"><li>Bez abonamentu i umowy na start</li><li>Wyłączasz jednym kliknięciem</li></ul>
   </div>
   <div class="pflow">
@@ -2125,23 +2129,26 @@ section.soft>.w,section.net>.w{padding:0 16px}
 <!-- P2. KALKULATOR -->
 <section class="soft" id="p-calc"><div class="w">
   <div class="eyebrow">Kalkulator</div>
-  <h2>Policz, ile zapłacisz w miesiącu.</h2>
-  <p class="lead">Przesuń suwaki pod swój sklep. Opłatę operatora płatności płacisz jak dziś, według swojej umowy.</p>
+  <h2>Policz, czy Simply.IN się zwraca.</h2>
+  <p class="lead">Po jednej stronie opłata za zakupy powracających klientów. Po drugiej zamówienia, które dziś przepadają przy przekierowaniu na stronę operatora, a z Simply.IN zostają opłacone.</p>
   <div class="calc">
     <div class="cin">
-      <div class="rg"><label>Transakcje powracających klientów <output id="o-n"></output></label><input type="range" id="c-n" min="0" max="5000" step="50" value="800"><small>zakupy jednym kliknięciem w miesiącu</small></div>
-      <div class="rg"><label>Średnia wartość zamówienia <output id="o-v"></output></label><input type="range" id="c-v" min="50" max="1500" step="10" value="300"><small>żeby porównać opłatę z prowizją od sprzedaży</small></div>
+      <div class="rg"><label>Zamówienia przez Simply.IN <output id="o-n"></output></label><input type="range" id="c-n" min="100" max="10000" step="100" value="1000"><small>wszystkie zakupy z Simply.IN w miesiącu</small></div>
+      <div class="rg"><label>Z tego klienci powracający <output id="o-r"></output></label><input type="range" id="c-r" min="0" max="100" step="5" value="20"><small>tylko za ich zakupy płacisz Simply.IN</small></div>
+      <div class="rg"><label>Średnia wartość zamówienia <output id="o-v"></output></label><input type="range" id="c-v" min="50" max="1500" step="10" value="300"><small>poniżej 150 zł stawka to 0,49 zł, od 150 zł 0,99 zł</small></div>
+      <div class="rg"><label>Twoja marża na zamówieniu <output id="o-m"></output></label><input type="range" id="c-m" min="5" max="60" step="5" value="20"><small>tyle zostaje Ci z każdego odzyskanego zamówienia</small></div>
     </div>
     <div class="cout">
-      <div class="co"><small>Płacisz Simply.IN</small><b id="r-cost"></b></div>
-      <div class="co"><small>Jeśli jesteś wśród 100 pierwszych sklepów</small><b class="gt">0 zł</b><small class="co-n">przez pierwsze pół roku</small></div>
-      <div class="co last"><small>Opłata Simply.IN jako część wartości tych zamówień</small><b id="r-pct"></b></div>
-      <div class="cbar"><small>Ta sama sprzedaż, inny model opłat</small>
-        <div><span>Simply.IN</span><i id="b-si"></i><em id="t-si"></em></div>
-        <div><span>Prowizja marketplace'u 10-25%</span><i class="mk" id="b-mk"></i><em id="t-mk"></em></div>
+      <div class="co"><small>Płacisz Simply.IN</small><b id="r-cost"></b><small class="co-n" id="n-cost"></small></div>
+      <div class="co"><small>Zamówienia, które przestają przepadać</small><b class="gt" id="r-rec"></b><small class="co-n" id="n-rec"></small></div>
+      <div class="co last"><small id="l-net">Wychodzisz na plus</small><b id="r-net"></b><small class="co-n" id="n-net"></small></div>
+      <div class="cbar"><small>Opłata wobec marży z odzyskanych zamówień</small>
+        <div><span>Opłata Simply.IN</span><i class="fee" id="b-fee"></i><em id="t-fee"></em></div>
+        <div><span>Marża z odzyskanych zamówień</span><i id="b-rec"></i><em id="t-rec"></em></div>
       </div>
     </div>
   </div>
+  <p class="calc-src"><b>Skąd liczba odzyskanych zamówień.</b> W sklepie Surf Inc. przy płatności z przekierowaniem na stronę operatora przepadało 2,2% zamówień, a przy płatności przez Simply.IN 0,7%, czyli 3 razy mniej. Kalkulator przyjmuje tę różnicę: 15 zamówień na każdy 1 000. W Twoim sklepie wynik może być inny, dlatego obok pokazujemy też próg zwrotu. Dla 100 pierwszych sklepów opłata przez pierwsze pół roku wynosi 0 zł.</p>
 </div></section>
 
 <!-- P3. BEZ OPŁAT I W CENIE -->
@@ -2218,16 +2225,26 @@ section.soft>.w,section.net>.w{padding:0 16px}
   // kalkulator w cenniku
   function g(id){return document.getElementById(id)}
   function zl(n,d){var s=n.toFixed(d||0).replace('.',',');var p=s.split(',');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return p.join(',')}
+  function odm(k){if(k===1)return'odzyskane zamówienie';var d=k%10,h=k%100;return(d>=2&&d<=4&&!(h>=12&&h<=14))?'odzyskane zamówienia':'odzyskanych zamówień'}
   function calc(){
-    var n=+g('c-n').value,v=+g('c-v').value;
-    g('o-n').textContent=zl(n); g('o-v').textContent=zl(v)+' zł';
-    var c1=n*.49,c2=n*.99,m1=n*v*.10,m2=n*v*.25;
-    g('r-cost').textContent=zl(c1)+'-'+zl(c2)+' zł';
-    g('r-pct').textContent=zl(49/v,2)+'-'+zl(99/v,2)+'%';
-    g('t-si').textContent=zl(c1)+'-'+zl(c2)+' zł'; g('t-mk').textContent=zl(m1)+'-'+zl(m2)+' zł';
-    var mx=Math.max(m2,1); g('b-si').style.width=(c2/mx*100)+'%'; g('b-mk').style.width='100%';
+    var n=+g('c-n').value,r=+g('c-r').value/100,v=+g('c-v').value,m=+g('c-m').value/100;
+    g('o-n').textContent=zl(n); g('o-r').textContent=Math.round(r*100)+'%'; g('o-v').textContent=zl(v)+' zł'; g('o-m').textContent=Math.round(m*100)+'%';
+    var rate=v<150?.49:.99, ret=n*r, fee=ret*rate;          // oplata tylko za zakupy powracajacych
+    var rec=n*.015, sales=rec*v, gain=sales*m, net=gain-fee;  // 15 na 1000: Surf, 2,2% wobec 0,7% utraconych platnosci
+    g('r-cost').textContent=zl(fee)+' zł';
+    g('n-cost').textContent='Powracający klienci: '+zl(ret)+' × '+zl(rate,2)+' zł';
+    g('r-rec').textContent='ok. '+(rec<10?zl(rec,1):zl(rec))+' w miesiącu';
+    g('n-rec').textContent='To ok. '+zl(sales)+' zł sprzedaży i '+zl(gain)+' zł Twojej marży';
+    var per=v*m, need=per>0?fee/per:0, k=Math.max(1,Math.ceil(need));
+    if(net>=1){g('l-net').textContent='Wychodzisz na plus';g('r-net').textContent='+'+zl(net)+' zł'}
+    else if(net>-1){g('l-net').textContent='Wychodzisz na zero';g('r-net').textContent='0 zł'}
+    else{g('l-net').textContent='Opłata jest wyższa o';g('r-net').textContent=zl(-net)+' zł'}
+    g('n-net').textContent=fee<1?'Nie płacisz nic, więc każde odzyskane zamówienie zostaje u Ciebie w całości.':'Próg zwrotu: '+zl(k)+' '+odm(k)+' w miesiącu, czyli 1 na '+zl(Math.floor(n/k))+'.';
+    var mx=Math.max(fee,gain,1);
+    g('b-fee').style.width=(fee/mx*100)+'%'; g('b-rec').style.width=(gain/mx*100)+'%';
+    g('t-fee').textContent=zl(fee)+' zł'; g('t-rec').textContent=zl(gain)+' zł';
   }
-  if(g('c-n')){['c-n','c-v'].forEach(function(id){g(id).addEventListener('input',calc)}); calc();}
+  if(g('c-n')){['c-n','c-r','c-v','c-m'].forEach(function(id){g(id).addEventListener('input',calc)}); calc();}
 })();
 </script>
 <script>
