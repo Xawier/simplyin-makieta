@@ -1140,6 +1140,23 @@ main.view *{min-width:0}
 .mh-trust{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px;margin-top:18px;font-size:14px;font-weight:500;color:var(--ink)}
 .mh-trust span{display:inline-flex;align-items:center;gap:8px}
 .mh-trust span:before{content:"✓";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(45,64,246,.1);color:var(--blue);font-size:11px;font-weight:700}
+/* PROMO-100: stała belka z ofertą na start (widoki dla biznesu) */
+.promo{background:var(--g);color:#fff;font-size:14px;line-height:1.35;text-align:center}
+.promo .w{display:flex;align-items:center;justify-content:center;min-height:40px;padding-top:6px;padding-bottom:6px}
+.promo a.pgo{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;padding:0 34px}
+.promo a.pgo b{font-weight:700}
+.promo a.pgo u{text-decoration:underline;text-underline-offset:3px;font-weight:700;white-space:nowrap}
+.promo .pt-s{display:none}
+.promo .px{position:absolute;right:24px;top:50%;transform:translateY(-50%);width:26px;height:26px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font:inherit;font-size:17px;line-height:1;cursor:pointer}
+.promo .px:hover{background:rgba(255,255,255,.3)}
+body[data-view=buyer] .promo,body.promo-off .promo{display:none}
+body:not([data-view=buyer]):not(.promo-off) .view{padding-top:var(--ph,40px)}
+@media(max-width:700px){.promo{font-size:13px}.promo .w{min-height:36px;padding-left:10px;padding-right:10px}.promo a.pgo{padding:0 30px 0 0;gap:4px}.promo .pt-l{display:none}.promo .pt-s{display:inline}.promo .px{right:8px;width:24px;height:24px;font-size:15px}}
+.mh-trust span.hot{padding:6px 14px 6px 6px;border-radius:999px;border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--g) border-box;font-weight:700;color:var(--navy);box-shadow:0 10px 24px -14px rgba(42,95,242,.55)}
+.mh-trust span.hot:before{content:"0 zł";width:auto;height:auto;padding:3px 8px;border-radius:999px;background:var(--g);color:#fff;font-size:11.5px;font-weight:750;white-space:nowrap;flex-shrink:0}
+.mh-trust .hot em,.mh-trust .hot i{font-style:normal}.mh-trust .hot i{white-space:nowrap}
+@media(max-width:700px){.mh-trust span.hot{font-size:13.5px;text-align:left;line-height:1.3;padding:6px 12px 6px 6px}}
+/* /PROMO-100 */
 .p2h{margin-top:56px;font-size:14px;font-weight:600;color:var(--blue)}
 .proof.p2{grid-template-columns:1fr 1fr;margin-top:14px}
 .scale{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:30px}
@@ -1449,7 +1466,7 @@ section.soft>.w,section.net>.w{padding:0 16px}
 </style>
 </head>
 <body data-view="shop">
-<header class="top" id="top"><div class="w bar">
+<header class="top" id="top"><div class="promo" id="promo"><div class="w"><a class="pgo" href="https://merchant.simply.in/register/" target="_blank" rel="noopener"><b class="pt-l">Oferta na start: 100 pierwszych sklepów korzysta z Simply.IN pół roku bez opłat.</b><b class="pt-s">100 pierwszych sklepów: pół roku bez&nbsp;opłat&nbsp;›</b><u class="pt-l">Załóż konto sprzedawcy ›</u></a><button type="button" class="px" aria-label="Zamknij">×</button></div></div><div class="w bar">
   <div class="bl"><a class="logo" data-go="shop"><img src="assets/logos/simply-logo.svg" alt="Simply.IN"></a><div class="nl"><a data-go="int">Integracje</a><a data-go="price">Cennik</a></div></div>
   <div class="seg" role="tablist" aria-label="Wybierz stronę"><i class="thumb"></i>
     <button role="tab" data-go="shop" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7"/><path d="M10 20v-4h4v4"/></svg>Dla biznesu</button>
@@ -1467,7 +1484,7 @@ section.soft>.w,section.net>.w{padding:0 16px}
     <h1>Jedno kliknięcie z&nbsp;przodu.<br><span class="mh-2">Twoja bramka pod&nbsp;spodem.</span></h1>
     <p class="mh-sub">Simply.IN rozpoznaje kupującego po e-mailu i podstawia adres, dostawę i zapisaną płatność, nawet jeśli konto założył w innym sklepie. Pieniądze idą przez Twojego operatora, a klient nie wychodzi z Twojej strony.</p>
     <div class="mh-ctas"><a class="btn b1" href="https://merchant.simply.in/register/" target="_blank" rel="noopener">Załóż konto sprzedawcy</a><a class="btn mh-b2" href="#s-contact" data-scroll="s-contact">Umów 15 minut z zespołem</a></div>
-    <div class="mh-trust"><span>100 pierwszych sklepów: pół roku bez opłat</span><span>Bez abonamentu i procentu od obrotu</span><span>Wyłączasz jednym kliknięciem</span></div>
+    <div class="mh-trust"><span class="hot"><em>100 pierwszych sklepów: <i>pół roku bez opłat</i></em></span><span>Bez abonamentu i procentu od obrotu</span><span>Wyłączasz jednym kliknięciem</span></div>
     <div class="mh-plat"><small>Wtyczka do</small><img src="assets/logos/pf-woo.svg" alt="WooCommerce"><img src="assets/logos/pf-prestashop.svg" alt="PrestaShop" style="height:12px"><img src="assets/logos/pf-magento.svg" alt="Magento" style="height:22px"><span>+ API</span><em>Wdrożenie do 10 minut</em></div>
   </div>
 </div>
@@ -2217,9 +2234,16 @@ section.soft>.w,section.net>.w{padding:0 16px}
     if(push){history.replaceState(null,'',H[v]);window.scrollTo(0,0);}
   }
   document.querySelectorAll('[data-go]').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();setView(el.getAttribute('data-go'),true)})});
-  document.querySelectorAll('[data-scroll]').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById(el.getAttribute('data-scroll'));if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-90,behavior:'smooth'})})});
+  document.querySelectorAll('[data-scroll]').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById(el.getAttribute('data-scroll'));if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-top.offsetHeight-12,behavior:'smooth'})})});
   function fromHash(){var v='shop';for(var k in H){if(H[k]===location.hash)v=k}setView(v,false)}
   window.addEventListener('hashchange',fromHash); fromHash();
+  (function(){var pr=document.getElementById('promo');if(!pr)return;
+    try{if(sessionStorage.getItem('si_promo_off'))b.classList.add('promo-off')}catch(e){}
+    function ph(){if(pr.offsetHeight)document.documentElement.style.setProperty('--ph',pr.offsetHeight+'px')}
+    ph();window.addEventListener('resize',ph);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ph);
+    pr.querySelector('.px').addEventListener('click',function(){b.classList.add('promo-off');try{sessionStorage.setItem('si_promo_off','1')}catch(e){}});
+    b.addEventListener('click',function(){setTimeout(ph,0)});
+  })();
   function onScroll(){top.classList.toggle('sc',window.scrollY>12)}
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
   // kalkulator w cenniku
@@ -2303,7 +2327,7 @@ section.soft>.w,section.net>.w{padding:0 16px}
 </script>
 <!-- MOBILE-03.12:js:start --><script>/* grafiki w sekcji „haczyk” skalowane do szerokości karty na telefonie */
 (function(){if(!('ResizeObserver' in window))return;var ro=new ResizeObserver(function(es){es.forEach(function(e){var c=e.target,v=c.querySelector('.hk-v');if(!v)return;var w=c.clientWidth;v.style.zoom=(w&&w<600)?(w/600).toFixed(3):'';});});document.querySelectorAll('.hk-c').forEach(function(c){ro.observe(c);});})();</script><!-- MOBILE-03.12:js:end -->
-<!-- FILM-SKLEPY:js --><script>(function(){var st=document.getElementById("s-film");if(!st)return;var v=st.querySelector(".mh-film-v"),h=document.getElementById("s-hero");function fit(){if(!st.classList.contains("gra"))return;var w=st.clientWidth*9/16,m=innerWidth>800?Math.max(innerHeight-110,320):w;st.style.height=Math.round(Math.min(w,m))+"px";}function graj(e){if(e)e.stopPropagation();st.classList.add("gra");h.classList.add("mh-gra");fit();v.controls=true;setTimeout(function(){var r=st.getBoundingClientRect(),top=r.top+scrollY-90;if(r.top<80||r.bottom>innerHeight)window.scrollTo({top:Math.max(0,top),behavior:"smooth"});},420);var o=document.querySelector(".v13.snd video");if(o&&!o.paused)o.pause();var r=v.play();if(r&&r.catch)r.catch(function(){});}function wroc(){st.style.height="";st.classList.remove("gra");h.classList.remove("mh-gra");v.controls=false;}window.addEventListener("resize",fit);document.querySelectorAll(".mh-play").forEach(function(b){b.addEventListener("click",graj)});v.addEventListener("ended",wroc);v.addEventListener("webkitendfullscreen",function(){if(v.paused)wroc()});})();</script>
+<!-- FILM-SKLEPY:js --><script>(function(){var st=document.getElementById("s-film");if(!st)return;var v=st.querySelector(".mh-film-v"),h=document.getElementById("s-hero");function fit(){if(!st.classList.contains("gra"))return;var w=st.clientWidth*9/16,hh=(document.getElementById("top")||{offsetHeight:78}).offsetHeight,m=innerWidth>800?Math.max(innerHeight-hh-32,320):w;st.style.height=Math.round(Math.min(w,m))+"px";}function graj(e){if(e)e.stopPropagation();st.classList.add("gra");h.classList.add("mh-gra");fit();v.controls=true;setTimeout(function(){var r=st.getBoundingClientRect(),hh=(document.getElementById("top")||{offsetHeight:78}).offsetHeight,top=r.top+scrollY-hh-12;if(r.top<hh+2||r.bottom>innerHeight)window.scrollTo({top:Math.max(0,top),behavior:"smooth"});},420);var o=document.querySelector(".v13.snd video");if(o&&!o.paused)o.pause();var r=v.play();if(r&&r.catch)r.catch(function(){});}function wroc(){st.style.height="";st.classList.remove("gra");h.classList.remove("mh-gra");v.controls=false;}window.addEventListener("resize",fit);document.querySelectorAll(".mh-play").forEach(function(b){b.addEventListener("click",graj)});v.addEventListener("ended",wroc);v.addEventListener("webkitendfullscreen",function(){if(v.paused)wroc()});})();</script>
 <!-- V13-DZWIEK:js --><script>(function(){var bt=document.querySelector(".v13-snd");if(!bt)return;var k=bt.closest(".v13"),v=k.querySelector("video"),SND="assets/v2/kup-teraz-lektor.mp4";function graj(){if(k.classList.contains("snd"))return;var s=document.getElementById("s-film"),fv=s&&s.querySelector("video");if(fv&&!fv.paused)fv.pause();k.classList.add("snd");v.loop=false;v.muted=false;v.src=SND;v.controls=true;var r=v.play();if(r&&r.catch)r.catch(function(){});}function wroc(){k.classList.remove("snd");v.controls=false;v.removeAttribute("src");v.muted=true;v.loop=true;v.load();var r=v.play();if(r&&r.catch)r.catch(function(){});}bt.addEventListener("click",graj);k.querySelector(".v13-mute").addEventListener("click",function(e){e.stopPropagation();graj()});v.addEventListener("click",function(){if(!k.classList.contains("snd"))graj()});v.addEventListener("ended",function(){if(k.classList.contains("snd"))wroc()});})();</script>
 <!-- LOGIN-DD:js --><script>(function(){var d=document.querySelector('.lgdd');if(!d)return;var b=d.querySelector('.lgn');b.addEventListener('click',function(e){e.stopPropagation();var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)});document.addEventListener('click',function(e){if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false')}});document.addEventListener('keydown',function(e){if(e.key==='Escape'){d.classList.remove('open');b.setAttribute('aria-expanded','false')}})})();</script>
 </body>
